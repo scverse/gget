@@ -68,6 +68,7 @@ gget opentargets ENSG00000169194 -r diseases -l 1
 import gget
 gget.opentargets('ENSG00000169194', resource='diseases', limit=1)
 ```
+
 &rarr; Returns the top disease associated with the gene ENSG00000169194.
 
   | score              | disease.id    | disease.name       | disease.description                                                   |
