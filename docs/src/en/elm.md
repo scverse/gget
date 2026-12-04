@@ -70,6 +70,7 @@ gget elm -o gget_elm_results --uniprot Q02410 -e
 gget.setup(“elm”)      # Downloads/updates local ELM database
 ortholog_df, regex_df = gget.elm("Q02410", uniprot=True, expand=True)
 ```
+
 &rarr; Returns two data frames (or JSON formatted dictionaries for command line) containing extensive information about linear motifs associated with orthologous proteins and motifs found in the input sequence directly based on their regex expressions:
 
 ortholog_df:

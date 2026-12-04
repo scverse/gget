@@ -9,6 +9,7 @@
 ```bash
 uv pip install gget
 ```
+
 or
 
 ```bash
@@ -64,6 +65,7 @@ git clone https://github.com/scverse/gget.git
 cd gget
 uv pip install .
 ```
+
 or
 
 ```bash

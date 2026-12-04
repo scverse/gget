@@ -50,6 +50,7 @@ gget archs4 ACE2
 # Python
 gget.archs4("ACE2")
 ```
+
 &rarr; Returns the 100 most correlated genes to ACE2:
 
   | gene_symbol | pearson_correlation |
@@ -67,6 +68,7 @@ gget archs4 -w tissue ACE2
 # Python
 gget.archs4("ACE2", which="tissue")
 ```
+
 &rarr; Returns the tissue expression of ACE2 (by default, human data is used):
 
   | id                                                           | min      | q1       | median   | q3       | max      |
