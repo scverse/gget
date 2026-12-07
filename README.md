@@ -159,3 +159,7 @@ gget$virus("Zika virus", host="Homo sapiens", nuc_completeness="complete")
     <img height="100" alt="logo-okfn" src="https://github.com/user-attachments/assets/452ae8d8-69f0-4d0d-848c-ddfb40357eb2" />
   </a>
 </p>
+
+## Related MCP server
+
+- [ClinicalTrials.gov Biotech Studies MCP](https://mcpstamp.com/free-servers/clinicaltrials-gov-biotech-studies-mcp/) lets AI agents search live clinical trial protocols and recruitment status with zero API keys.
