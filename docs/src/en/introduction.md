@@ -79,15 +79,9 @@ Read the article here: [https://doi.org/10.1093/bioinformatics/btac836](https://
 <br>  
 
 <div style="display: flex; justify-content: center;">
-  <iframe
-    width="560"
-    height="315"
-    src="https://www.youtube.com/embed/cVR0k6Mt97o?si=BJwRyaymmxF9w65f"
-    title="YouTube video player"
-    frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    allowfullscreen>
-  </iframe>
+  <a href="https://www.youtube.com/watch?v=cVR0k6Mt97o">
+    <img src="/gget/assets/gget-prototype-fund-video.jpg" width="560" alt="Watch the gget project video on YouTube">
+  </a>
 </div>
 
 <br>  
