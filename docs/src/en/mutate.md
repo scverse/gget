@@ -86,6 +86,7 @@ gget mutate ATCGCTAAGCT -m 'c.4G>T'
 # Python
 gget.mutate("ATCGCTAAGCT", "c.4G>T")
 ```
+
 &rarr; Returns ATCTCTAAGCT.
 
 <br/><br/>
@@ -99,6 +100,7 @@ gget mutate ATCGCTAAGCT TAGCTA -m 'c.4G>T' 'c.1_3inv' -o mut_fasta.fa
 # Python
 gget.mutate(["ATCGCTAAGCT", "TAGCTA"], ["c.4G>T", "c.1_3inv"], out="mut_fasta.fa")
 ```
+
 &rarr; Saves 'mut_fasta.fa' file containing:
 
 ```
@@ -119,6 +121,7 @@ gget mutate ATCGCTAAGCT TAGCTA -m 'c.1_3inv' -k 3
 # Python
 gget.mutate(["ATCGCTAAGCT", "TAGCTA"], "c.1_3inv", k=3)
 ```
+
 &rarr; Returns ['CTAGCT', 'GATCTA'].
 
 # References
