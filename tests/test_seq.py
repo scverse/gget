@@ -14,8 +14,6 @@ sleep_time = 10
 
 # todo convert to json loading once wormbase & flybase IDs are fixed. At that point, the json test framework will need a way to handle the ANY values
 class TestSeq(unittest.TestCase):
-    maxDiff = None  # temporary: print full cDNA diffs so the isoform fixtures can be regenerated
-
     def test_seq_gene(self):
         test = "test1"
         expected_result = seq_dict[test]["expected_result"]
