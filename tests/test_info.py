@@ -320,3 +320,54 @@ class TestInfoExpandFallback(unittest.TestCase):
             info("ENSTGUEE00000179311", ncbi=False, uniprot=False, pdb=False, verbose=False)
 
         self.assertEqual(queries, [{"ids": ["ENSTGUEE00000179311"]}])
+
+
+class TestNcbiGeneInfo(unittest.TestCase):
+    """Network-free tests for the NCBI E-utilities lookup used by gget info."""
+
+    @staticmethod
+    def _response(payload, status_code=200):
+        from unittest.mock import Mock
+
+        response = Mock()
+        response.status_code = status_code
+        response.json.return_value = payload
+        return response
+
+    def test_returns_id_summary_and_synonyms(self):
+        from unittest.mock import patch
+
+        from gget.gget_info import _get_ncbi_gene_info
+
+        search = self._response({"esearchresult": {"idlist": ["83901"]}})
+        summary = self._response(
+            {"result": {"83901": {"summary": "Keratin associated protein.", "otheraliases": "KAP9.8, KRTAP9.8"}}}
+        )
+        with patch("gget.gget_info.requests.get", side_effect=[search, summary]):
+            self.assertEqual(
+                _get_ncbi_gene_info("ENSG00000187272"),
+                ("83901", "Keratin associated protein.", ["KAP9.8", "KRTAP9.8"]),
+            )
+
+    def test_ambiguous_or_missing_match_returns_no_data(self):
+        import math
+        from unittest.mock import patch
+
+        from gget.gget_info import _get_ncbi_gene_info
+
+        for idlist in [[], ["1", "2"]]:
+            search = self._response({"esearchresult": {"idlist": idlist}})
+            with patch("gget.gget_info.requests.get", return_value=search):
+                gene_id, description, synonyms = _get_ncbi_gene_info("ENSG00000000000")
+            self.assertTrue(math.isnan(gene_id))
+            self.assertTrue(math.isnan(description))
+            self.assertIsNone(synonyms)
+
+    def test_error_status_raises(self):
+        from unittest.mock import patch
+
+        from gget.gget_info import _get_ncbi_gene_info
+
+        with patch("gget.gget_info.requests.get", return_value=self._response({}, status_code=500)):
+            with self.assertRaises(RuntimeError):
+                _get_ncbi_gene_info("ENSG00000187272")
