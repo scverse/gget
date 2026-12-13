@@ -16,12 +16,12 @@ Alternativamente: use la bandera `--ensembl` para ingresar IDs tipo Ensembl, p. 
 `-db` `--database`\
 Base de datos que será utilizada como referencia para el análisis de enriquecimiento.\
 Admite cualquier base de datos enumerada [aquí](https://maayanlab.cloud/Enrichr/#libraries) o uno de los siguientes accesos directos:\
-'pathway'       (KEGG_2021_Human)\
-'transcription'     (ChEA_2016)\
-'ontology'      (GO_Biological_Process_2021)\
-'diseases_drugs'   (GWAS_Catalog_2019)\
-'celltypes'      (PanglaoDB_Augmented_2021)\
-'kinase_interactions'   (KEA_2015)
+'pathway'       (KEGG_2021_Human)\
+'transcription'     (ChEA_2016)\
+'ontology'      (GO_Biological_Process_2021)\
+'diseases_drugs'   (GWAS_Catalog_2019)\
+'celltypes'      (PanglaoDB_Augmented_2021)\
+'kinase_interactions'   (KEA_2015)
 
 **Parámetros opcionales**\
 `-s` `--species`\
@@ -236,7 +236,7 @@ Si utiliza `gget enrichr` en una publicación, favor de citar los siguientes art
 
 - Kuleshov MV, Jones MR, Rouillard AD, Fernandez NF, Duan Q, Wang Z, Koplev S, Jenkins SL, Jagodnik KM, Lachmann A, McDermott MG, Monteiro CD, Gundersen GW, Ma'ayan A. Enrichr: a comprehensive gene set enrichment analysis web server 2016 update. Nucleic Acids Research. 2016; gkw377. doi: [10.1093/nar/gkw377](https://doi.org/10.1093/nar/gkw377)
 
-- Xie Z, Bailey A, Kuleshov MV, Clarke DJB., Evangelista JE, Jenkins SL, Lachmann A, Wojciechowicz ML, Kropiwnicki E, Jagodnik KM, Jeon M, & Ma'ayan A. Gene set knowledge discovery with Enrichr. Current Protocols, 1, e90. 2021. doi: [10.1002/cpz1.90](https://doi.org/10.1002/cpz1.90).
+- Xie Z, Bailey A, Kuleshov MV, Clarke DJB., Evangelista JE, Jenkins SL, Lachmann A, Wojciechowicz ML, Kropiwnicki E, Jagodnik KM, Jeon M, & Ma’ayan A. Gene set knowledge discovery with Enrichr. Current Protocols, 1, e90. 2021. doi: [10.1002/cpz1.90](https://doi.org/10.1002/cpz1.90).
 
 Si trabaja con conjuntos de datos no humanos/ratón, cite también:
 

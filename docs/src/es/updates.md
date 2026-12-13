@@ -229,19 +229,19 @@
 - Documentación actualizada de [`gget muscle`](./muscle.md) para agregar un tutorial sobre cómo visualizar secuencias con diferentes longitudes de nombres de secuencia + ligero cambio en la visualización devuelta para que sea un poco más sólida ante diferentes nombres de secuencia
 - [`gget muscle`](./muscle.md) ahora también permite una lista de secuencias como entrada (como alternativa a proporcionar la ruta a un archivo FASTA)
 - Permitir filtro de genes faltante para [`gget cellxgene`](cellxgene.md) (corrige [error](https://github.com/scverse/gget/issues/110))
-- [`gget seq`](./seq.md): permite nombres de genes faltantes (correccione [https://github.com/scverse/gget/issues/107](https://github.com/scverse/gget /números/107))
-- Nuevos argumentos para [`gget enrichr`](enrichr.md): use el argumento `kegg_out` y `kegg_rank` para crear una imagen de la vía KEGG con los genes del análisis de enriquecimiento resaltados (gracias a [este PR](https ://github.com/scverse/gget/pull/106) por [Noriaki Sato](https://github.com/noriakis))
+- [`gget seq`](./seq.md): permite nombres de genes faltantes (correccione [https://github.com/scverse/gget/issues/107](https://github.com/scverse/gget/issues/107))
+- Nuevos argumentos para [`gget enrichr`](enrichr.md): use el argumento `kegg_out` y `kegg_rank` para crear una imagen de la vía KEGG con los genes del análisis de enriquecimiento resaltados (gracias a [este PR](https://github.com/scverse/gget/pull/106) por [Noriaki Sato](https://github.com/noriakis))
 - Nuevos módulos: [`gget elm`](elm.md) y [`gget Diamond`](diamond.md)
 
 **Versión ≥ 0.27.9** (7 de agosto de 2023):
 
 - Nuevos argumentos para [`gget enrichr`](enrichr.md): use el argumento `background_list` para proporcionar una lista de genes 'background'
-- [`gget search`](search.md) ahora también busca sinónimos [Ensembl](https://ensembl.org/) (además de nombres y descripciones de genes) para obtener resultados de búsqueda más completos (gracias a [Samuel Klein](https://github.com/KleinSamuel) por la [sugerencia](https://github.com/scverse/gget/issu90))
+- [`gget search`](search.md) ahora también busca sinónimos [Ensembl](https://ensembl.org/) (además de nombres y descripciones de genes) para obtener resultados de búsqueda más completos (gracias a [Samuel Klein](https://github.com/KleinSamuel) por la [sugerencia](https://github.com/scverse/gget/issues/90))
 
 **Versión ≥ 0.27.8** (12 de julio de 2023):
 
 - Nuevo argumento para [`gget search`](search.md): especifique la versión de Ensembl desde la cual se obtiene la información con `-r` `--release`
-- Se corrigió un [error](https://github.com/scverse/gget/issu91) en [`gget pdb`](pdb.md) (este error se introdujo en la versión 0.27.5)
+- Se corrigió un [error](https://github.com/scverse/gget/issues/91) en [`gget pdb`](pdb.md) (este error se introdujo en la versión 0.27.5)
 
 **Versión ≥ 0.27.7** (15 de mayo de 2023):
 
@@ -293,7 +293,7 @@
 
 **Versión ≥ 0.3.10** (2 de septiembre de 2022):
 
-- [`gget alphafold`](alphafold.md) ahora también devuelve valores pLDDT para generar gráficos sin volver a ejecutar el programa (consulte también las [preguntas frecuentes de gget alphafold](https://github.com/scverse/gget/discusion39))
+- [`gget alphafold`](alphafold.md) ahora también devuelve valores pLDDT para generar gráficos sin volver a ejecutar el programa (consulte también las [preguntas frecuentes de gget alphafold](https://github.com/scverse/gget/discussions/39))
 
 **Versión ≥ 0.3.9** (25 de agosto de 2022):
 

@@ -17,14 +17,14 @@ Secuencia de aminoácidos o Uniprot Acc (str).\
 Al proporcionar una Uniprot Acc, use la bandera `--uniprot` (Python: `uniprot=True`).
 
 **Parámetros optionales**\
-`-s` `sensitivity`\
+`-s` `--sensitivity`\
 Sensibilidad de la alineación DIAMOND (str). Por defecto: "very-sensitive" (muy sensible).\
 Uno de los siguientes: fast, mid-sensitive, sensitive, more-sensitive, very-sensitive, or ultra-sensitive.
 
-`-t` `threads`\
+`-t` `--threads`\
 Número de hilos de procesamiento utilizados en la alineación de secuencias con DIAMOND (int). Por defecto: 1.
 
-`-bin` `diamond_binary`\
+`-bin` `--diamond_binary`\
 Ruta al binario DIAMOND (str). Por defecto: None -> Utiliza el binario DIAMOND instalado automáticamente con `gget`.
 
 `-o` `--out`\

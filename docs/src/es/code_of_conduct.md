@@ -81,4 +81,4 @@ disponible en https://www.contributor-covenant.org/es/version/2/1/code_of_conduc
 Las Guías de Impacto en la Comunidad están inspiradas en la [escalera de aplicación del código de conducta de Mozilla](https://github.com/mozilla/diversity).
 
 Para respuestas a las preguntas frecuentes de este código de conducta, consulta las FAQ en
-[https://www.contributor-covenant.org/faq](https://www.contributor-covenant.org/faq). Hay traducciones disponibles en [https://www.contributor-covenant.org/translations](https://www.contributor-covenant.org/translations)https://www.contributor-covenant.org/translations
+[https://www.contributor-covenant.org/faq](https://www.contributor-covenant.org/faq). Hay traducciones disponibles en [https://www.contributor-covenant.org/translations](https://www.contributor-covenant.org/translations)
