@@ -2,7 +2,7 @@
 
 > Parámetros de Python són iguales a los parámetros largos (`--parámetro`) de Terminal, si no especificado de otra manera. Banderas son parámetros de verdadero o falso (True/False) en Python. El manuál para cualquier modulo de gget se puede llamar desde la Terminal con la bandera `-h` `--help`.
 
-> ⚠️ `gget alphafold` ya no se mantiene activamente.** Para predicciones actualizadas de AlphaFold, recomendamos [ColabFold](https://github.com/sokrypton/ColabFold) (para AlphaFold 2) o el [AlphaFold Server](https://alphafoldserver.com/) (para AlphaFold 3).
+> ⚠️ **`gget alphafold` ya no se mantiene activamente.** Para predicciones actualizadas de AlphaFold, recomendamos [ColabFold](https://github.com/sokrypton/ColabFold) (para AlphaFold 2) o el [AlphaFold Server](https://alphafoldserver.com/) (para AlphaFold 3).
 
 # gget alphafold 🪢
 

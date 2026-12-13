@@ -9,7 +9,7 @@ Return format: Saves mutated sequences in FASTA format (or returns a list contai
 
 This module was written by [Joseph Rich](https://github.com/josephrich98).
 
-** Update: The more complex functionality of gget mutate has been ported to https://github.com/pachterlab/kvar. kvar expands on this functionality in the context of screening for variants/mutations in sequencing data. If this sounds interesting to you, please check it out! **
+**Update: The more complex functionality of gget mutate has been ported to https://github.com/pachterlab/kvar. kvar expands on this functionality in the context of screening for variants/mutations in sequencing data. If this sounds interesting to you, please check it out!**
 
 **Positional argument**\
 `sequences`\

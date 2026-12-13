@@ -4,7 +4,7 @@
 
 # gget virus 🦠
 
-Download viral nucleotide sequences, along with rich, linked metadata, from across the International Nucleotide Sequence Database Collaboration ([INSDC](https://www.insdc.org/)), including NCBI, [ENA](ebi.ac.uk/ena/browser/), and [DDBJ](https://www.ddbj.nig.ac.jp/index-e.html) (accessed via [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/)), with the option to further enrich results using metadata from NCBI GenBank (e.g. gene and protein annotations). `gget virus` applies sequential server-side and local filters to efficiently download customized datasets.
+Download viral nucleotide sequences, along with rich, linked metadata, from across the International Nucleotide Sequence Database Collaboration ([INSDC](https://www.insdc.org/)), including NCBI, [ENA](https://www.ebi.ac.uk/ena/browser/), and [DDBJ](https://www.ddbj.nig.ac.jp/index-e.html) (accessed via [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/)), with the option to further enrich results using metadata from NCBI GenBank (e.g. gene and protein annotations). `gget virus` applies sequential server-side and local filters to efficiently download customized datasets.
 
 Return format: FASTA, CSV, and JSONL files saved to an output folder.
 
@@ -18,7 +18,7 @@ This module was written by [Ferdous Nasri](https://github.com/ferbsx).
 `virus`\
 Virus taxon name (e.g. 'Zika virus'), taxon ID (e.g. '2697049'), NCBI accession number (e.g. 'NC\_045512.2'), space-separated list of accessions (e.g. 'NC\_045512.2 MN908947.3 MT020781.1'), or path to a text file containing accession numbers (one per line) (e.g. 'path/to/text.txt').
 
-Add `--is_accession` when passing an NCBI accession number. Add `--is_sars_cov2` or `is_alphainfluenza` for optimized download of SARS-CoV2 or Alphainfluenza sequences, respectively.
+Add `--is_accession` when passing an NCBI accession number. Add `--is_sars_cov2` or `--is_alphainfluenza` for optimized download of SARS-CoV2 or Alphainfluenza sequences, respectively.
 
 For SARS-CoV-2 and Alphainfluenza cached downloads, supports:
 
