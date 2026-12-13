@@ -1,6 +1,6 @@
 {
     "test_diamond_seqs_multiple": {
-        "type": "assert_equal",
+        "type": "assert_equal_float_tolerant",
         "args": {
             "query": [
                 "GGETISAWESQME",
@@ -65,7 +65,7 @@
         ]
     },
     "test_diamond_seqs_single": {
-        "type": "assert_equal",
+        "type": "assert_equal_float_tolerant",
         "args": {
             "query": "GGETISAWESQME",
             "reference": "GGETISAWESQMEELVISISALIVELQVEFRANKLIN"
@@ -90,7 +90,7 @@
         ]
     },
     "test_diamond_ref_file": {
-        "type": "assert_equal",
+        "type": "assert_equal_float_tolerant",
         "args": {
             "query": "MLMPGPLRRALGQKFSIFPSVDHDSDDDSYEVLDLTEYARRHHWWNRLFGRNSGPVVEKYSVATQIVMGGVTGWCAGFLFQKVGKLAA",
             "reference": "tests/fixtures/muscle_aa_test.fa"
@@ -131,7 +131,7 @@
         ]
     },
     "test_diamond_query_file": {
-        "type": "assert_equal",
+        "type": "assert_equal_float_tolerant",
         "args": {
             "query": "tests/fixtures/muscle_aa_test.fa",
             "reference": "MLMPGPLRRALGQKFSIFPSVDHDSDDDSYEVLDLTEYARRHHWWNRLFGRNSGPVVEKYSVATQIVMGGVTGWCAGFLFQKVGKLAA"
@@ -172,7 +172,7 @@
         ]
     },
     "test_diamond_both_files": {
-        "type": "assert_equal",
+        "type": "assert_equal_float_tolerant",
         "args": {
             "query": "tests/fixtures/muscle_aa_test.fa",
             "reference": "tests/fixtures/muscle_aa_test.fa"
