@@ -2669,7 +2669,7 @@ def process_cached_download(zip_file: str, virus_type: str = "virus") -> tuple[s
                                     metadata["submitterInstitution"] = submitter_info.get("affiliation")
 
                                     # Write transformed record to temp JSONL (one line per record)
-                                    out_jsonl.write(json.dumps(metadata) + "\\n")
+                                    out_jsonl.write(json.dumps(metadata) + "\n")
 
                             pbar.close()
 
@@ -2746,7 +2746,7 @@ def process_cached_download(zip_file: str, virus_type: str = "virus") -> tuple[s
                                             "length": sequence_length,
                                             "source": "cached_fasta_header",
                                         }
-                                        out_jsonl.write(json.dumps(metadata) + "\\n")
+                                        out_jsonl.write(json.dumps(metadata) + "\n")
                                         cached_metadata_record_count += 1
 
                                     # Parse new header
@@ -2768,7 +2768,7 @@ def process_cached_download(zip_file: str, virus_type: str = "virus") -> tuple[s
                                     "length": sequence_length,
                                     "source": "cached_fasta_header",
                                 }
-                                out_jsonl.write(json.dumps(metadata) + "\\n")
+                                out_jsonl.write(json.dumps(metadata) + "\n")
                                 cached_metadata_record_count += 1
 
                             pbar.close()
