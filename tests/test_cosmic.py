@@ -99,3 +99,62 @@ class TestCosmicWorkflow(
             os.rmdir(cls.tarred_folder)
 
         super().tearDownClass()
+
+
+# Offline tests for saving query results with 'out' (no COSMIC download needed)
+_LOCAL_COSMIC_TSV = (
+    "GENE_NAME\tACCESSION_NUMBER\tLEGACY_MUTATION_ID\tMutation CDS\tMutation AA\tGENOMIC_MUTATION_ID\n"
+    "EGFR\tENST00000275493.2\tCOSM6224\tc.2573T>G\tp.L858R\tCOSV51765161\n"
+    "KRAS\tENST00000256078.4\tCOSM516\tc.34G>T\tp.G12C\tCOSV55497469\n"
+)
+
+
+def _write_local_cosmic_tsv(tmp_path):
+    tsv_path = tmp_path / "CancerMutationCensus_AllData_local_GRCh37.tsv"
+    tsv_path.write_text(_LOCAL_COSMIC_TSV)
+    return str(tsv_path)
+
+
+def test_cosmic_query_out_file_path_json(tmp_path):
+    tsv_path = _write_local_cosmic_tsv(tmp_path)
+    out_file = tmp_path / "nested" / "results.json"
+
+    result = cosmic("EGFR", cosmic_tsv_path=tsv_path, json=True, out=str(out_file), verbose=False)
+
+    assert result is None
+    assert out_file.is_file()
+    with open(out_file) as f:
+        saved = json.load(f)
+    assert [row["GENE_NAME"] for row in saved] == ["EGFR"]
+
+
+def test_cosmic_query_out_file_path_csv(tmp_path):
+    tsv_path = _write_local_cosmic_tsv(tmp_path)
+    out_file = tmp_path / "results.csv"
+
+    result = cosmic("KRAS", cosmic_tsv_path=tsv_path, out=str(out_file), verbose=False)
+
+    assert result is None
+    assert out_file.is_file()
+    assert "KRAS" in out_file.read_text()
+
+
+def test_cosmic_query_out_existing_directory(tmp_path):
+    tsv_path = _write_local_cosmic_tsv(tmp_path)
+    out_dir = tmp_path / "out_dir"
+    out_dir.mkdir()
+
+    cosmic("EGFR", cosmic_tsv_path=tsv_path, json=True, out=str(out_dir), verbose=False)
+    cosmic("EGFR", cosmic_tsv_path=tsv_path, out=str(out_dir), verbose=False)
+
+    assert (out_dir / "gget_cosmic_cancer_EGFR.json").is_file()
+    assert (out_dir / "gget_cosmic_cancer_EGFR.csv").is_file()
+
+
+def test_cosmic_query_out_directory_with_trailing_separator(tmp_path):
+    tsv_path = _write_local_cosmic_tsv(tmp_path)
+    out_dir = tmp_path / "new_dir"
+
+    cosmic("EGFR", cosmic_tsv_path=tsv_path, json=True, out=str(out_dir) + os.sep, verbose=False)
+
+    assert (out_dir / "gget_cosmic_cancer_EGFR.json").is_file()
