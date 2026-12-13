@@ -2625,6 +2625,7 @@ def process_cached_download(zip_file: str, virus_type: str = "virus") -> tuple[s
                                     # Extract virus info
                                     virus_info = report.get("virus", {})
                                     metadata["virusName"] = virus_info.get("organismName")
+                                    metadata["virusLineage"] = _lineage_to_str(virus_info.get("lineage"))
                                     metadata["virusTaxId"] = virus_info.get("taxId")
                                     metadata["virusPangolinClassification"] = virus_info.get("pangolinClassification")
 
@@ -4501,7 +4502,6 @@ def _load_metadata_dict_from_temp_jsonl(temp_file_path: str) -> dict[str, Any]:
                     "labHost": report.get("is_lab_host", False),
                     "location": report.get("location", {}).get("geographic_location", None),
                     "region": report.get("location", {}).get("geographic_region", None),
-                    "submitter": report.get("submitters", [{}])[0] if report.get("submitters") else {},
                     "sourceDatabase": report.get("source_database", ""),
                     "isolateName": report.get("isolate", {}).get("name", ""),
                     "isolate": {
@@ -4510,6 +4510,7 @@ def _load_metadata_dict_from_temp_jsonl(temp_file_path: str) -> dict[str, Any]:
                     },
                     "virusTaxId": report.get("virus", {}).get("tax_id", None),
                     "virusName": report.get("virus", {}).get("organism_name", ""),
+                    "virusLineage": _lineage_to_str(report.get("virus", {}).get("lineage")),
                     "isAnnotated": report.get("is_annotated", False),
                     "releaseDate": report.get("release_date", ""),
                     "proteinCount": report.get("protein_count"),
@@ -4571,6 +4572,9 @@ def _load_cached_metadata_from_jsonl(jsonl_path: str) -> dict[str, Any]:
 
             accession = metadata.get("accession")
             if accession:
+                if metadata.get("virusLineage"):
+                    # Share one copy of the lineage string across records (see _lineage_to_str)
+                    metadata["virusLineage"] = sys.intern(metadata["virusLineage"])
                 metadata_dict[accession] = metadata
                 processed_count += 1
 
@@ -4752,6 +4756,9 @@ def _stream_filter_cached_metadata_from_jsonl(
                         skip = True
 
             if not skip:
+                if metadata.get("virusLineage"):
+                    # Share one copy of the lineage string across records (see _lineage_to_str)
+                    metadata["virusLineage"] = sys.intern(metadata["virusLineage"])
                 metadata_dict[accession] = metadata
 
             # Log progress every 1M records
@@ -4813,7 +4820,6 @@ def load_metadata_from_api_reports(api_reports: list[dict[str, Any]]) -> dict[st
                 "labHost": report.get("is_lab_host", False),  # Alternative field name (top-level field)
                 "location": report.get("location", {}).get("geographic_location", None),  # Geographic location details
                 "region": report.get("location", {}).get("geographic_region", None),  # Broad region
-                "submitter": report.get("submitters", [{}])[0] if report.get("submitters") else {},
                 "sourceDatabase": report.get("source_database", ""),  # GenBank, RefSeq, etc.
                 # "isolate_info": report.get("isolate", {}),  # Sample/isolate details
                 "isolateName": report.get("isolate", {}).get("name", ""),  # Isolate name
@@ -4824,6 +4830,7 @@ def load_metadata_from_api_reports(api_reports: list[dict[str, Any]]) -> dict[st
                 },
                 "virusTaxId": report.get("virus", {}).get("tax_id", None),  # Virus taxonomy and classification
                 "virusName": report.get("virus", {}).get("organism_name", ""),  # Virus name
+                "virusLineage": _lineage_to_str(report.get("virus", {}).get("lineage")),  # "Viruses; Riboviria; ..."
                 "isAnnotated": report.get("is_annotated", False),  # Whether sequence is annotated
                 "releaseDate": report.get("release_date", ""),  # When sequence was released
                 # "sraAccessions": report.get("sra_accessions", []),  # SRA read data accessions
@@ -5602,6 +5609,55 @@ def merge_metadata_csvs(genbank_csv_path: str, standard_csv_path: str) -> bool:
         return False
 
 
+def _lineage_to_str(lineage: Any) -> str | None:
+    """Turn an NCBI lineage list (``[{"name": "Viruses", ...}, ...]``) into ``"Viruses; Riboviria; ..."``.
+
+    Records from one download usually share the same lineage, so the string is
+    interned to keep a single copy in memory however many records hold it.
+    """
+    if not isinstance(lineage, list):
+        return None
+    names = [str(item["name"]) for item in lineage if isinstance(item, dict) and item.get("name")]
+    return sys.intern("; ".join(names)) if names else None
+
+
+def _metadata_csv_values(metadata: dict[str, Any]) -> dict[str, Any]:
+    """Read the CSV values whose metadata keys were renamed, falling back to the older nested keys.
+
+    The metadata dicts store ``virusName``, ``virusLineage``, ``hostName``,
+    ``isolateName``, ``isolate.collectionDate`` and ``submitterName`` /
+    ``submitterInstitution`` / ``submitterCountry``. Older dicts kept the raw
+    ``virus``, ``host``, ``isolate`` and ``submitter`` objects from the NCBI report.
+    """
+
+    def _as_dict(value: Any) -> dict[str, Any]:
+        return value if isinstance(value, dict) else {}
+
+    virus = _as_dict(metadata.get("virus"))
+    host = _as_dict(metadata.get("host"))
+    isolate = _as_dict(metadata.get("isolate"))
+    submitter = _as_dict(metadata.get("submitter"))
+
+    submitter_names = metadata.get("submitterName") or submitter.get("names")
+    if isinstance(submitter_names, list):
+        submitter_names = ", ".join(str(name) for name in submitter_names if name)
+
+    virus_lineage = metadata.get("virusLineage") or virus.get("lineage")
+    if isinstance(virus_lineage, list):
+        virus_lineage = _lineage_to_str(virus_lineage)
+
+    return {
+        "Organism Name": metadata.get("virusName") or virus.get("organism_name") or pd.NA,
+        "Submitters": submitter_names or pd.NA,
+        "Organization": metadata.get("submitterInstitution") or submitter.get("affiliation") or pd.NA,
+        "Submitter Country": metadata.get("submitterCountry") or submitter.get("country") or pd.NA,
+        "Isolate": metadata.get("isolateName") or isolate.get("name") or pd.NA,
+        "Virus Lineage": virus_lineage or pd.NA,
+        "Host": metadata.get("hostName") or host.get("organism_name") or pd.NA,
+        "Collection Date": isolate.get("collectionDate") or isolate.get("collection_date") or pd.NA,
+    }
+
+
 def save_metadata_to_csv(
     filtered_metadata: list[dict[str, Any]], protein_headers: list[Any], output_metadata_file: str
 ) -> None:
@@ -5681,23 +5737,22 @@ def save_metadata_to_csv(
 
     def _build_row(i, metadata):
         """Build a single row dictionary from metadata."""
+        renamed = _metadata_csv_values(metadata)
         return {
             # Primary identifiers
             "accession": metadata.get("accession", pd.NA),
-            "Organism Name": metadata.get("virus", {}).get("organism_name", pd.NA),
+            "Organism Name": renamed["Organism Name"],
             # Database and submission information
             "GenBank/RefSeq": metadata.get("sourceDatabase", pd.NA),
-            "Submitters": ", ".join(metadata.get("submitter", {}).get("names", []))
-            if metadata.get("submitter", {}).get("names")
-            else pd.NA,
-            "Organization": metadata.get("submitter", {}).get("affiliation", pd.NA),
-            "Submitter Country": metadata.get("submitter", {}).get("country", pd.NA),
+            "Submitters": renamed["Submitters"],
+            "Organization": renamed["Organization"],
+            "Submitter Country": renamed["Submitter Country"],
             "Release date": metadata.get("releaseDate", "").split("T")[0] if metadata.get("releaseDate") else pd.NA,
             # Sample and isolate information
-            "Isolate": metadata.get("isolate", {}).get("name", pd.NA),
-            "Sample Name": metadata.get("isolate", {}).get("name", pd.NA),
+            "Isolate": renamed["Isolate"],
+            "Sample Name": renamed["Isolate"],
             # Virus classification
-            "Virus Lineage": metadata.get("virus", {}).get("lineage", []),
+            "Virus Lineage": renamed["Virus Lineage"],
             # Sequence characteristics
             "Length": metadata.get("length", pd.NA),
             "Nuc Completeness": metadata.get("completeness", pd.NA),
@@ -5708,12 +5763,12 @@ def save_metadata_to_csv(
             "Geographic Region": metadata.get("region", pd.NA),
             "Geographic Location": metadata.get("location", pd.NA),
             # Host information
-            "Host": metadata.get("host", {}).get("organism_name", pd.NA),
+            "Host": renamed["Host"],
             "Host Lineage": metadata.get("host", {}).get("lineage", []),
             "Lab Host": metadata.get("labHost", pd.NA),
             # Sample source information
             "Tissue/Specimen/Source": metadata.get("isolate", {}).get("source", pd.NA),
-            "Collection Date": metadata.get("isolate", {}).get("collection_date", pd.NA),
+            "Collection Date": renamed["Collection Date"],
             # Annotation and quality information
             "Annotated": metadata.get("isAnnotated", pd.NA),
             # Associated database records
@@ -7391,6 +7446,7 @@ def save_genbank_metadata_to_csv(
         # Extract publication information (use first reference if available)
         references = genbank_data.get("references", [])
         first_ref = references[0] if references else {}
+        renamed = _metadata_csv_values(metadata)
 
         # Build the row dictionary with the same column structure as save_metadata_to_csv
         row = {
@@ -7400,11 +7456,9 @@ def save_genbank_metadata_to_csv(
             "Organism Name": genbank_data.get("organism", pd.NA),
             "GenBank/RefSeq": metadata.get("sourceDatabase", pd.NA),
             # Submission information
-            "Submitters": metadata.get("submitter", {}).get("names", [])
-            if metadata.get("submitter", {}).get("names")
-            else pd.NA,
-            "Organization": metadata.get("submitter", {}).get("affiliation", pd.NA),
-            "Submitter Country": metadata.get("submitter", {}).get("country", pd.NA),
+            "Submitters": renamed["Submitters"],
+            "Organization": renamed["Organization"],
+            "Submitter Country": renamed["Submitter Country"],
             "Release date": metadata.get("releaseDate", "").split("T")[0] if metadata.get("releaseDate") else pd.NA,
             # Sample and isolate information
             "Isolate": genbank_data.get("isolate", pd.NA),
