@@ -11,10 +11,15 @@ from .utils import dig, http_json, set_up_logger
 
 logger = set_up_logger()  # export GGET_LOGLEVEL=DEBUG
 
+# `associatedDiseases` and `interactions` are paginated upstream: without a `page` argument
+# the API returns only its small default first page.
+# The page index/size are GraphQL variables so that `opentargets()` can walk through every
+# page (see `_PAGINATED_RESOURCES`); `count` is the total number of rows available.
 QUERY_STRING_DISEASES = """
-query target($ensemblId: String!) {
+query target($ensemblId: String!, $index: Int!, $size: Int!) {
   target(ensemblId: $ensemblId) {
-    associatedDiseases {
+    associatedDiseases(page: { index: $index, size: $size }) {
+      count
       rows {
         score
         disease {
@@ -146,7 +151,8 @@ query target($ensemblId: String!, $size: Int!) {
 """
 
 # OpenTargets caps a single GraphQL page at 3000 rows.
-MAX_EXPRESSION_PAGE_SIZE = 3000
+MAX_PAGE_SIZE = 3000
+MAX_EXPRESSION_PAGE_SIZE = MAX_PAGE_SIZE
 
 QUERY_STRING_DEPMAP = """
 query target($ensemblId: String!) {
@@ -168,9 +174,10 @@ query target($ensemblId: String!) {
 """
 
 QUERY_STRING_INTERACTIONS = """
-query target($ensemblId: String!) {
+query target($ensemblId: String!, $index: Int!, $size: Int!) {
   target(ensemblId: $ensemblId) {
-    interactions {
+    interactions(page: { index: $index, size: $size }) {
+      count
       rows {
         score
         count
@@ -198,6 +205,13 @@ query target($ensemblId: String!) {
   }
 }
 """
+
+# Resources whose rows are fetched page by page until all rows (or `limit` rows) have been
+# retrieved, mapped to the name of their paginated `{ count rows }` field on `target`.
+_PAGINATED_RESOURCES = {
+    "diseases": "associatedDiseases",
+    "interactions": "interactions",
+}
 
 OPENTARGETS_RESOURCES = {
     "diseases",
@@ -258,6 +272,25 @@ def _collapse_singletons(obj: Any) -> Any:
     # Base case
     # -------------------------
     return obj
+
+
+def _query_target(query_string: str, variables: dict[str, Any], verbose: bool) -> Any:
+    """POST one GraphQL query to OpenTargets and return the `data.target` object."""
+    api_response = http_json(
+        "POST",
+        OPENTARGETS_GRAPHQL_API,
+        context="OpenTargets GraphQL",
+        json={"query": query_string, "variables": variables},
+        timeout=DEFAULT_REQUESTS_TIMEOUT,
+    )
+
+    if "errors" in api_response:
+        raise ValueError(api_response["errors"])
+
+    if verbose:
+        logger.debug(f"Raw API response:\n{json_.dumps(api_response, indent=2)}")
+
+    return dig(api_response, "data", "target", context="OpenTargets GraphQL")
 
 
 def _make_hashable(x: Any) -> Any:
@@ -371,32 +404,44 @@ def opentargets(
             f"'resource' argument specified as {resource}. Expected one of: {', '.join(OPENTARGETS_RESOURCES)}"
         )
 
-    variables = {"ensemblId": ensembl_id}
+    variables: dict[str, Any] = {"ensemblId": ensembl_id}
     if resource == "expression":
         variables["size"] = expression_page_size
+    elif resource in _PAGINATED_RESOURCES:
+        # Request only `limit` rows when that fits in one page; otherwise use the max page size
+        # and fetch further pages below.
+        page_size = min(limit, MAX_PAGE_SIZE) if limit is not None else MAX_PAGE_SIZE
+        variables["index"] = 0
+        variables["size"] = page_size
 
     if verbose:
         logger.info(f"Querying OpenTargets for {resource} associated with {ensembl_id}...")
         logger.debug(f"GraphQL query string:\n{query_string}\n\nWith variables:\n{variables}")
 
-    api_response = http_json(
-        "POST",
-        OPENTARGETS_GRAPHQL_API,
-        context="OpenTargets GraphQL",
-        json={"query": query_string, "variables": variables},
-        timeout=DEFAULT_REQUESTS_TIMEOUT,
-    )
+    api_target = _query_target(query_string, variables, verbose)
 
-    if "errors" in api_response:
-        raise ValueError(api_response["errors"])
-
-    if verbose:
-        logger.debug(f"Raw API response:\n{json_.dumps(api_response, indent=2)}")
-
-    # if json:
-    #     return api_response
-
-    api_target = dig(api_response, "data", "target", context="OpenTargets GraphQL")
+    # Page through paginated resources: keep requesting the next page until all `count` rows
+    # (or `limit` rows) have been fetched, or the API returns a short/empty page.
+    if resource in _PAGINATED_RESOURCES and isinstance(api_target, dict):
+        connection = api_target.get(_PAGINATED_RESOURCES[resource])
+        if isinstance(connection, dict):
+            all_rows = list(connection.get("rows") or [])
+            total = connection.get("count")
+            last_page_len = len(all_rows)
+            while (
+                last_page_len >= page_size > 0
+                and (limit is None or len(all_rows) < limit)
+                and (not isinstance(total, int) or len(all_rows) < total)
+            ):
+                variables["index"] += 1
+                if verbose:
+                    logger.debug(f"Fetching page {variables['index']} of {resource} for {ensembl_id}...")
+                next_target = _query_target(query_string, variables, verbose)
+                next_connection = (next_target or {}).get(_PAGINATED_RESOURCES[resource]) or {}
+                page_rows = next_connection.get("rows") or []
+                all_rows.extend(page_rows)
+                last_page_len = len(page_rows)
+            connection["rows"] = all_rows
 
     # Warn when the gene has more baseline-expression biosamples upstream than a single
     # API page can return (only possible when the user did not set an explicit limit;

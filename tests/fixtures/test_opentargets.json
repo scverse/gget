@@ -66,7 +66,7 @@
       "ensembl_id": "ENSG00000169194",
       "resource": "interactions"
     },
-    "expected_result": "fa95d278c2d31ded3731e154d65fcda5"
+    "expected_result": "9f93073e1468beb97ea9875a14de72b5"
   },
   "test_opentargets_interactions_simple_filter": {
     "type": "assert_equal",
