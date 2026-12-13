@@ -1,0 +1,29 @@
+/* Play icon over static video thumbnails (an <img> inside a link to a YouTube
+   video). The thumbnails replace embedded players so the docs load nothing from
+   Google; the icon is drawn with CSS and an inline SVG. */
+a[href^="https://www.youtube.com/watch"]:has(> img) {
+	position: relative;
+	display: inline-block;
+	line-height: 0;
+}
+
+a[href^="https://www.youtube.com/watch"]:has(> img)::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 72px;
+	height: 72px;
+	transform: translate(-50%, -50%);
+	border-radius: 50%;
+	background:
+		rgba(0, 0, 0, 0.6)
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E")
+		no-repeat center / 44px 44px;
+	pointer-events: none;
+	transition: background-color 0.15s ease;
+}
+
+a[href^="https://www.youtube.com/watch"]:has(> img):hover::after {
+	background-color: rgba(0, 0, 0, 0.8);
+}
