@@ -62,8 +62,8 @@ GET_ENRICHR_URLS = {
 GET_ENRICHR_URLS["human"] = GET_ENRICHR_URL
 
 # ARCHS4 API endpoints
-GENECORR_URL = "https://maayanlab.cloud/matrixapi/coltop"
-EXPRESSION_URL = "https://maayanlab.cloud/archs4/search/loadExpressionTissue.php?"
+GENECORR_URL = "https://archs4.org/matrixapi/coltop"
+EXPRESSION_URL = "https://archs4.org/search/loadExpressionTissue.php?"
 
 # Download links for ELM database
 ELM_INSTANCES_FASTA_DOWNLOAD = "http://elm.eu.org/instances.fasta?q=*&taxon=&instance_logic="
