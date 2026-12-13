@@ -171,7 +171,6 @@ def info(
     # Set synonyms found by each database initially to none
     ncbi_synonyms = None
     df_uniprot = None
-    df_pdb = pd.DataFrame()
     df_ncbi = pd.DataFrame()
 
     # Rename pdb, uniprot, ncbi arguments
@@ -284,6 +283,10 @@ def info(
         df_temp = pd.DataFrame()
 
         for ens_id in ens_ids_clean_2:
+            # PDB results are built fresh for every ID (reusing one frame across IDs mixed up
+            # the IDs' rows and raised a ValueError from the third ID on)
+            df_pdb = pd.DataFrame()
+
             if fetch_uniprot is True:
                 try:
                     # Get gene names and descriptions from UniProt
@@ -356,17 +359,11 @@ def info(
                         logger.warning(
                             f"The PDBe server request for Ensembl ID '{ens_id}' returned the following error:\n{e}"
                         )
-                    continue
+                    # Keep the UniProt/NCBI results for this ID and leave its PDB IDs empty
+                    pdb_ids = None
 
-                # Add pdb_ids to data frame
-                if pdb_ids:
-                    df_pdb["pdb_id"] = [pdb_ids]
-                else:
-                    df_pdb["pdb_id"] = [np.nan]
-
-                # Transpose pdb df and add Ensembl ID as column name
-                df_pdb = df_pdb.T
-                df_pdb.columns = [ens_id]
+                # Save PDB IDs to a data frame with the Ensembl ID as column name
+                df_pdb = pd.DataFrame({ens_id: [pdb_ids if pdb_ids else np.nan]}, index=["pdb_id"])
 
             ## Handle synonyms
             # If both NCBI and UniProt synonyms available,
@@ -551,8 +548,15 @@ def info(
         all_translations = []
         translation_starts = []
         translation_ends = []
+        # Ensembl's lookup returns a transcript's translation as a single dictionary under
+        # "Translation" (genes have none at the top level; their translations sit under each transcript)
+        translations = df[ens_id].get("Translation")
+        if isinstance(translations, dict):
+            translations = [translations]
         try:
-            for transl_dict in df[ens_id]["Exon"]:
+            if not isinstance(translations, list):
+                raise TypeError("No translation information available.")
+            for transl_dict in translations:
                 try:
                     try:
                         # Add ID with latest version if available
