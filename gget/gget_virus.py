@@ -2670,7 +2670,7 @@ def process_cached_download(zip_file: str, virus_type: str = "virus") -> tuple[s
                                     metadata["submitterInstitution"] = submitter_info.get("affiliation")
 
                                     # Write transformed record to temp JSONL (one line per record)
-                                    out_jsonl.write(json.dumps(metadata) + "\\n")
+                                    out_jsonl.write(json.dumps(metadata) + "\n")
 
                             pbar.close()
 
@@ -2747,7 +2747,7 @@ def process_cached_download(zip_file: str, virus_type: str = "virus") -> tuple[s
                                             "length": sequence_length,
                                             "source": "cached_fasta_header",
                                         }
-                                        out_jsonl.write(json.dumps(metadata) + "\\n")
+                                        out_jsonl.write(json.dumps(metadata) + "\n")
                                         cached_metadata_record_count += 1
 
                                     # Parse new header
@@ -2769,7 +2769,7 @@ def process_cached_download(zip_file: str, virus_type: str = "virus") -> tuple[s
                                     "length": sequence_length,
                                     "source": "cached_fasta_header",
                                 }
-                                out_jsonl.write(json.dumps(metadata) + "\\n")
+                                out_jsonl.write(json.dumps(metadata) + "\n")
                                 cached_metadata_record_count += 1
 
                             pbar.close()
@@ -3083,7 +3083,7 @@ def download_sars_cov2_optimized(
     complete_only: bool | None = None,
     annotated: bool | None = None,
     outdir: str | None = None,
-    lineage: str | None = None,
+    lineage: str | list[str] | None = None,
     accession: str | None = None,
     use_accession: bool = False,
 ) -> tuple[str, list[str], list[str]]:
@@ -3106,7 +3106,9 @@ def download_sars_cov2_optimized(
         complete_only (bool, optional): Whether to download only complete genomes.
         annotated (bool, optional): Whether to download only annotated genomes.
         outdir (str, optional): Output directory for downloaded files.
-        lineage (str, optional): SARS-CoV-2 lineage filter (e.g., 'B.1.1.7', 'P.1').
+        lineage (str or list, optional): SARS-CoV-2 lineage filter (e.g., 'B.1.1.7', 'P.1').
+            The datasets CLI takes one lineage, so with several lineages the package is
+            downloaded without the lineage filter and the lineages are applied locally.
         accession (str, optional): Specific SARS-CoV-2 accession or taxon ID.
         use_accession (bool): Whether to use accession endpoint. Defaults to False.
 
@@ -3119,6 +3121,21 @@ def download_sars_cov2_optimized(
         RuntimeError: If the datasets CLI is not available or download fails.
 
     """
+    # The datasets CLI accepts a single --lineage value. With several lineages, download
+    # without the lineage filter; any-of matching is then applied locally to the metadata
+    # (see _stream_filter_cached_metadata_from_jsonl / filter_cached_metadata_for_unused_filters).
+    lineage_list = [v for v in _as_filter_list(lineage) or [] if v]
+    requested_lineage = ",".join(lineage_list) if lineage_list else None
+    if lineage_list and len(lineage_list) > 1:
+        logger.info(
+            "Multiple lineages requested (%s); downloading without the server-side lineage filter "
+            "and applying it locally.",
+            requested_lineage,
+        )
+        lineage = None
+    else:
+        lineage = lineage_list[0] if lineage_list else None
+
     # Determine filter specificity for logging
     filter_count = sum(1 for param in [host, complete_only, annotated, lineage] if param is not None)
     if filter_count > 0:
@@ -3270,7 +3287,12 @@ def download_sars_cov2_optimized(
     strategies.append(("Strategy 6 (general package)", cmd6, []))
 
     # Use the common download function with all strategies
-    requested_filters_dict = {"complete-only": complete_only, "lineage": lineage, "host": host, "annotated": annotated}
+    requested_filters_dict = {
+        "complete-only": complete_only,
+        "lineage": requested_lineage,
+        "host": host,
+        "annotated": annotated,
+    }
 
     return _download_optimized_cached(
         virus_type="SARS-CoV-2",
@@ -4139,6 +4161,61 @@ def _unzip_file(zip_file_path: str, extract_to_path: str) -> None:
         raise FileNotFoundError(f"ZIP file not found: {zip_file_path}") from e
 
 
+def _as_filter_list(value: Any) -> list[str] | None:
+    """Normalize a filter that accepts one value or a list of values into a list.
+
+    Several gget.virus filters (e.g. segment, genotype, submitter_country) accept
+    either a single string or a list of strings, where any matching value keeps
+    the sequence. This helper lets every place that applies such a filter treat
+    both forms the same way.
+
+    Args:
+        value: None, a single value (usually a string), or a list/tuple/set of values.
+
+    Returns
+    -------
+        list[str] | None: None if the filter is not set (None or an empty list),
+        otherwise a list of the values as strings.
+
+    Example:
+        >>> _as_filter_list("HA")
+        ['HA']
+        >>> _as_filter_list(["HA", "NA"])
+        ['HA', 'NA']
+        >>> _as_filter_list(None) is None
+        True
+
+    """
+    if value is None:
+        return None
+    if isinstance(value, (list, tuple, set)):
+        values = [str(v) for v in value if v is not None]
+        return values or None
+    return [str(value)]
+
+
+def _esearch_any_of(values: list[str], field: str = "") -> str:
+    """Build an NCBI Entrez query term matching any of the given values.
+
+    A single value gives a quoted term (e.g. ``"spike"``); several values give an
+    OR of quoted terms in parentheses (e.g. ``("spike" OR "ORF1ab")``), so the
+    query stays a superset of what the exact local filter keeps.
+
+    Args:
+        values (list[str]): Values to search for.
+        field (str): Optional Entrez field tag appended to each term (e.g. "[Molecule Type]").
+
+    Returns
+    -------
+        str: The Entrez query term.
+
+    """
+    terms = [f'"{v}"{field}' for v in values]
+    if len(terms) == 1:
+        return terms[0]
+    return "(" + " OR ".join(terms) + ")"
+
+
 def _parse_date(date_str: str, filtername: str = "") -> datetime:
     """Parse various date formats into a datetime object.
 
@@ -4513,7 +4590,7 @@ def _stream_filter_cached_metadata_from_jsonl(
     host: str | None = None,
     complete_only: bool | None = None,
     annotated: bool | None = None,
-    lineage: str | None = None,
+    lineage: str | list[str] | None = None,
     geographic_location: str | None = None,
     refseq_only: bool | None = None,
     min_release_date: str | None = None,
@@ -4530,7 +4607,7 @@ def _stream_filter_cached_metadata_from_jsonl(
         host (str, optional): Host organism filter.
         complete_only (bool, optional): Complete genome filter.
         annotated (bool, optional): Annotation filter.
-        lineage (str, optional): Lineage filter.
+        lineage (str or list, optional): Lineage filter. Any matching lineage keeps the record.
         geographic_location (str, optional): Geographic location filter.
         refseq_only (bool, optional): RefSeq only filter.
         min_release_date (str, optional): Minimum release date filter.
@@ -4547,16 +4624,18 @@ def _stream_filter_cached_metadata_from_jsonl(
     if applied_strategy_filters is None:
         applied_strategy_filters = []
 
+    lineage_list = [v for v in _as_filter_list(lineage) or [] if v]
+
     # Determine which filters to actually apply
-    filters_active = {}
+    filters_active: dict[str, Any] = {}
     if "host" not in applied_strategy_filters and host:
         filters_active["host"] = host
     if "complete-only" not in applied_strategy_filters and complete_only:
         filters_active["complete_only"] = True
     if "annotated" not in applied_strategy_filters and annotated:
         filters_active["annotated"] = True
-    if "lineage" not in applied_strategy_filters and lineage:
-        filters_active["lineage"] = lineage
+    if "lineage" not in applied_strategy_filters and lineage_list:
+        filters_active["lineage"] = lineage_list
     if geographic_location:
         filters_active["geographic_location"] = geographic_location
     if refseq_only:
@@ -4635,8 +4714,8 @@ def _stream_filter_cached_metadata_from_jsonl(
 
             # Lineage filter
             if not skip and "lineage" in filters_active:
-                virus_pangolin = metadata.get("virusPangolinClassification", "")
-                if not virus_pangolin or lineage.lower() not in str(virus_pangolin).lower():
+                virus_pangolin = str(metadata.get("virusPangolinClassification", "") or "").lower()
+                if not virus_pangolin or not any(lin.lower() in virus_pangolin for lin in lineage_list):
                     filter_stats["lineage"] += 1
                     skip = True
 
@@ -5800,9 +5879,9 @@ def _esearch_prefilter_genbank(
     virus_taxid: str | int,
     metadata_filtered_accessions: list[str],
     provirus: bool | None = None,
-    has_proteins: str | None = None,
-    genotype: str | None = None,
-    gen_mol_type: str | None = None,
+    has_proteins: str | list[str] | None = None,
+    genotype: str | list[str] | None = None,
+    gen_mol_type: str | list[str] | None = None,
     min_seq_length: int | None = None,
     max_seq_length: int | None = None,
     api_key: str | None = None,
@@ -5817,9 +5896,10 @@ def _esearch_prefilter_genbank(
         virus_taxid (str/int): NCBI taxonomy ID for the virus (e.g. 11676 for HIV-1).
         metadata_filtered_accessions (list): Accessions that passed metadata filters.
         provirus (bool, optional): If True, search for proviral sequences.
-        has_proteins (str, optional): Protein name to search for (e.g. "gag polyprotein").
-        genotype (str, optional): Genotype/subtype to search for.
-        gen_mol_type (str, optional): Molecule type qualifier.
+        has_proteins (str or list, optional): Protein name(s) to search for (e.g. "gag polyprotein").
+            A list is searched as an OR of the names.
+        genotype (str or list, optional): Genotype(s)/subtype(s) to search for (OR of a list).
+        gen_mol_type (str or list, optional): Molecule type qualifier(s) (OR of a list).
         min_seq_length (int, optional): Minimum sequence length.
         max_seq_length (int, optional): Maximum sequence length.
         api_key (str, optional): NCBI API key for higher rate limits.
@@ -5842,19 +5922,23 @@ def _esearch_prefilter_genbank(
     # "proviral" in their GenBank text (title, comment, keywords). Many sequences that ARE proviral (especially complete genomes like AF004394.1, U69593.1) do NOT contain this word in their text. The NCBI Virus web interface uses a different mechanism (structured metadata/mol_type qualifier) to identify proviral sequences.
     # The provirus filter is correctly applied later in filter_genbank_metadata() by checking the actual GenBank XML features/qualifiers.
 
-    # Has_proteins filter: search for protein name
-    if has_proteins:
+    # Has_proteins filter: search for protein name(s)
+    has_proteins_list = [v for v in _as_filter_list(has_proteins) or [] if v]
+    if has_proteins_list:
         # Use broad "All Fields" matching for protein name to ensure superset
         # The exact filtering will happen later on the GenBank XML
-        query_parts.append(f'"{has_proteins}"')
+        # Several names are ORed, since any matching protein keeps the sequence
+        query_parts.append(_esearch_any_of(has_proteins_list))
 
-    # Genotype filter: search for genotype string
-    if genotype:
-        query_parts.append(f'"{genotype}"')
+    # Genotype filter: search for genotype string(s)
+    genotype_list = [v for v in _as_filter_list(genotype) or [] if v]
+    if genotype_list:
+        query_parts.append(_esearch_any_of(genotype_list))
 
     # Molecule type filter
-    if gen_mol_type:
-        query_parts.append(f'"{gen_mol_type}"[Molecule Type]')
+    gen_mol_type_list = [v for v in _as_filter_list(gen_mol_type) or [] if v]
+    if gen_mol_type_list:
+        query_parts.append(_esearch_any_of(gen_mol_type_list, field="[Molecule Type]"))
 
     # Sequence length filter
     if min_seq_length and max_seq_length:
@@ -7446,7 +7530,7 @@ def filter_cached_metadata_for_unused_filters(
     host: str | None = None,
     complete_only: bool | None = None,
     annotated: bool | None = None,
-    lineage: str | None = None,
+    lineage: str | list[str] | None = None,
     geographic_location: str | None = None,
     refseq_only: bool | None = None,
     min_release_date: str | None = None,
@@ -7463,7 +7547,8 @@ def filter_cached_metadata_for_unused_filters(
         host (str, optional): Host organism filter (not applied if in applied_strategy_filters).
         complete_only (bool, optional): Complete genome filter (not applied if in applied_strategy_filters).
         annotated (bool, optional): Annotation filter (not applied if in applied_strategy_filters).
-        lineage (str, optional): Lineage filter for SARS-CoV-2 (not applied if in applied_strategy_filters).
+        lineage (str or list, optional): Lineage filter(s) for SARS-CoV-2 (not applied if in
+            applied_strategy_filters). Any matching lineage keeps the record.
         geographic_location (str, optional): Geographic location filter (API-only, always applied if specified).
         refseq_only (bool, optional): RefSeq only filter (API-only, always applied if specified).
         min_release_date (str, optional): Minimum release date filter (API-only, always applied if specified).
@@ -7493,7 +7578,7 @@ def filter_cached_metadata_for_unused_filters(
     logger.debug("Filters applied during cached strategy: %s", applied_strategy_filters)
 
     # Determine which filters to apply based on what wasn't used in strategy
-    filters_to_apply = {}
+    filters_to_apply: dict[str, Any] = {}
 
     # Server-side filters (only apply if not already applied in strategy)
     if "host" not in applied_strategy_filters and host:
@@ -7508,9 +7593,10 @@ def filter_cached_metadata_for_unused_filters(
         filters_to_apply["annotated"] = annotated
         logger.debug("Will apply annotated filter (not used in cached strategy)")
 
-    if "lineage" not in applied_strategy_filters and lineage:
-        filters_to_apply["lineage"] = lineage
-        logger.debug("Will apply lineage filter: %s (not used in cached strategy)", lineage)
+    lineage_list = [v for v in _as_filter_list(lineage) or [] if v]
+    if "lineage" not in applied_strategy_filters and lineage_list:
+        filters_to_apply["lineage"] = lineage_list
+        logger.debug("Will apply lineage filter: %s (not used in cached strategy)", lineage_list)
 
     # API-only filters (always apply if specified since they're never in cached strategy)
     if geographic_location:
@@ -7583,9 +7669,9 @@ def filter_cached_metadata_for_unused_filters(
 
         # Lineage filter (SARS-CoV-2 specific)
         if "lineage" in filters_to_apply:
-            virus_pangolin = metadata.get("virusPangolinClassification", "")
-            if not virus_pangolin or lineage.lower() not in virus_pangolin.lower():
-                logger.debug("Skipping %s: lineage '%s' does not match '%s'", accession, virus_pangolin, lineage)
+            virus_pangolin = metadata.get("virusPangolinClassification", "") or ""
+            if not virus_pangolin or not any(lin.lower() in virus_pangolin.lower() for lin in lineage_list):
+                logger.debug("Skipping %s: lineage '%s' does not match '%s'", accession, virus_pangolin, lineage_list)
                 filter_stats["lineage"] += 1
                 continue
 
@@ -7665,7 +7751,7 @@ def filter_metadata_only(
     # max_gene_count=None,
     nuc_completeness: str | None = None,
     lab_passaged: bool | None = None,
-    submitter_country: str | None = None,
+    submitter_country: str | list[str] | None = None,
     min_collection_date: str | None = None,
     max_collection_date: str | None = None,
     source_database: str | None = None,
@@ -7675,12 +7761,12 @@ def filter_metadata_only(
     min_protein_count: int | None = None,
     max_protein_count: int | None = None,
     annotated: bool | None = None,
-    segment: Any = None,
+    segment: str | list[str] | None = None,
     vaccine_strain: bool | None = None,
-    submitter_name: str | None = None,
-    submitter_institution: str | None = None,
-    isolate: str | None = None,
-    isolation_source: str | None = None,
+    submitter_name: str | list[str] | None = None,
+    submitter_institution: str | list[str] | None = None,
+    isolate: str | list[str] | None = None,
+    isolation_source: str | list[str] | None = None,
     geographic_location: str | None = None,
     host: str | None = None,
 ) -> tuple[list[str], list[dict[str, Any]], dict[str, int]]:
@@ -7692,7 +7778,9 @@ def filter_metadata_only(
 
     Args:
         metadata_dict (dict): Dictionary mapping accession numbers to metadata.
-        (other args): Filter criteria - same as filter_sequences.
+        (other args): Filter criteria - same as filter_sequences. submitter_country,
+            segment, submitter_name, submitter_institution, isolate and isolation_source
+            accept a single string or a list of strings; any matching value keeps the record.
 
     Returns
     -------
@@ -7780,6 +7868,15 @@ def filter_metadata_only(
         "host": 0,
     }
 
+    # Normalize the filters that accept a single value or a list of values
+    # (any matching value keeps the record)
+    submitter_country_list = _as_filter_list(submitter_country)
+    submitter_name_list = _as_filter_list(submitter_name)
+    submitter_institution_list = _as_filter_list(submitter_institution)
+    isolate_list = _as_filter_list(isolate)
+    isolation_source_list = _as_filter_list(isolation_source)
+    segment_list = _as_filter_list(segment)
+
     logger.info("Processing %d metadata records...", total_sequences)
 
     for accession, metadata in metadata_dict.items():
@@ -7865,7 +7962,7 @@ def filter_metadata_only(
                 continue
 
         # FILTER 6: Submitter country filter
-        if submitter_country is not None:
+        if submitter_country_list is not None:
             submitter_country_value = "_".join((metadata.get("submitterCountry") or "").split(" ")).lower()
 
             if not submitter_country_value:
@@ -7873,21 +7970,19 @@ def filter_metadata_only(
                 filter_stats["submitter_country"] += 1
                 continue
 
-            if submitter_country_value != submitter_country.lower():
+            acceptable_countries = {c.lower() for c in submitter_country_list}
+            if submitter_country_value not in acceptable_countries:
                 logger.debug(
-                    "Skipping %s: submitter country '%s' != required '%s'",
+                    "Skipping %s: submitter country '%s' not in required %s",
                     accession,
                     submitter_country_value,
-                    submitter_country.lower(),
+                    sorted(acceptable_countries),
                 )
                 filter_stats["submitter_country"] += 1
                 continue
 
         # FILTER 7: Submitter name filter
-        if submitter_name is not None:
-            # Convert submitter_name to list if it's a string
-            submitter_name_list = [submitter_name] if isinstance(submitter_name, str) else submitter_name
-
+        if submitter_name_list is not None:
             # Get submitter name from metadata
             metadata_submitter_name = metadata.get("submitterName", "")
 
@@ -7911,12 +8006,7 @@ def filter_metadata_only(
                 continue
 
         # FILTER 8: Submitter institution filter
-        if submitter_institution is not None:
-            # Convert submitter_institution to list if it's a string
-            submitter_institution_list = (
-                [submitter_institution] if isinstance(submitter_institution, str) else submitter_institution
-            )
-
+        if submitter_institution_list is not None:
             # Get submitter institution from metadata
             metadata_submitter_institution = metadata.get("submitterInstitution", "")
 
@@ -7940,10 +8030,7 @@ def filter_metadata_only(
                 continue
 
         # FILTER 9: isolate filter
-        if isolate is not None:
-            # Convert isolate to list if it's a string
-            isolate_list = [isolate] if isinstance(isolate, str) else isolate
-
+        if isolate_list is not None:
             # Get isolate from metadata
             metadata_isolate = metadata.get("isolateName", "")
 
@@ -7964,10 +8051,7 @@ def filter_metadata_only(
                 continue
 
         # FILTER 10: isolation source filter
-        if isolation_source is not None:
-            # Convert isolation_source to list if it's a string
-            isolation_source_list = [isolation_source] if isinstance(isolation_source, str) else isolation_source
-
+        if isolation_source_list is not None:
             # Get isolation source from metadata
             metadata_isolation_source = metadata.get("isolate", {}).get("source", "")
 
@@ -8145,10 +8229,7 @@ def filter_metadata_only(
                 continue
 
         # FILTER 15: Segment filter - simple case-insensitive matching
-        if segment is not None:
-            # Convert segment to list if it's a string
-            segment_list = [segment] if isinstance(segment, str) else segment
-
+        if segment_list is not None:
             # Get segment from metadata
             metadata_segment = metadata.get("segment")
 
@@ -8360,10 +8441,10 @@ def filter_genbank_metadata(
     min_mature_peptide_count: int | None = None,
     max_mature_peptide_count: int | None = None,
     provirus: bool | None = None,
-    genotype: Any = None,
-    has_proteins: Any = None,
-    gen_mol_type: str | None = None,
-    env_source: Any = None,
+    genotype: str | list[str] | None = None,
+    has_proteins: str | list[str] | None = None,
+    gen_mol_type: str | list[str] | None = None,
+    env_source: str | list[str] | None = None,
 ) -> tuple[list[str], dict[str, int]]:
     """Filter accessions based on GenBank-specific metadata fields.
 
@@ -8396,7 +8477,8 @@ def filter_genbank_metadata(
             Can be single string (e.g., 'H5N1') or list (e.g., ['H5N1', 'H3N2']).
         has_proteins (str or list, optional): Required protein/product name(s).
             Filters for sequences containing at least one of the specified proteins.
-        gen_mol_type (str, optional): Required molecule type (e.g., 'genomic RNA').
+        gen_mol_type (str or list, optional): Required molecule type(s) (e.g., 'genomic RNA').
+            Any matching molecule type keeps the sequence.
         env_source (str or list, optional): Environmental source keywords to match.
             Searches isolation_source and note fields for keywords like 'sewage',
             'ocean water', 'sea', etc. when host is empty or not human.
@@ -8434,12 +8516,10 @@ def filter_genbank_metadata(
         return []
 
     # Convert single string filters to lists for uniform processing
-    if isinstance(genotype, str):
-        genotype = [genotype]
-    if isinstance(has_proteins, str):
-        has_proteins = [has_proteins]
-    if isinstance(env_source, str):
-        env_source = [env_source]
+    genotype = _as_filter_list(genotype)
+    has_proteins = _as_filter_list(has_proteins)
+    env_source = _as_filter_list(env_source)
+    gen_mol_type = _as_filter_list(gen_mol_type)
 
     # Environmental source keywords to search for
     env_keywords = [
@@ -8587,8 +8667,6 @@ def filter_genbank_metadata(
                 filter_stats["mol_type"] += 1
                 continue
 
-            gen_mol_type_lower = gen_mol_type.lower().strip()
-
             # Define molecule type mappings for common aliases
             # dsDNA/ssRNA etc are structural classifications while GenBank uses "genomic DNA/RNA"
             mol_type_mappings = {
@@ -8602,19 +8680,23 @@ def filter_genbank_metadata(
                 "genomic rna": ["genomic rna", "rna"],
             }
 
-            # Check if the filter matches directly or via mapping
+            # Check if any requested molecule type matches directly or via mapping
             mol_type_match = False
+            for requested_mol_type in gen_mol_type:
+                gen_mol_type_lower = requested_mol_type.lower().strip()
 
-            # First check direct/partial match
-            if gen_mol_type_lower in mol_type or mol_type in gen_mol_type_lower:
-                mol_type_match = True
-            else:
-                # Check via mappings
-                mapped_values = mol_type_mappings.get(gen_mol_type_lower, [])
-                for mapped_val in mapped_values:
-                    if mapped_val in mol_type:
-                        mol_type_match = True
-                        break
+                # First check direct/partial match
+                if gen_mol_type_lower in mol_type or mol_type in gen_mol_type_lower:
+                    mol_type_match = True
+                else:
+                    # Check via mappings
+                    mapped_values = mol_type_mappings.get(gen_mol_type_lower, [])
+                    for mapped_val in mapped_values:
+                        if mapped_val in mol_type:
+                            mol_type_match = True
+                            break
+                if mol_type_match:
+                    break
 
             if not mol_type_match:
                 logger.debug("Skipping %s: mol_type '%s' != required '%s'", accession, mol_type, gen_mol_type)
@@ -8705,11 +8787,11 @@ def virus(
     min_gene_count: int | None = None,
     max_gene_count: int | None = None,
     nuc_completeness: str | None = None,
-    has_proteins: Any = None,
+    has_proteins: str | list[str] | None = None,
     proteins_complete: bool = False,
     lab_passaged: bool | None = None,
     geographic_location: str | None = None,
-    submitter_country: str | None = None,
+    submitter_country: str | list[str] | None = None,
     min_collection_date: str | None = None,
     max_collection_date: str | None = None,
     source_database: str | None = None,
@@ -8725,21 +8807,21 @@ def virus(
     max_ambiguous_chars: int | None = None,
     is_sars_cov2: bool = False,
     is_alphainfluenza: bool = False,
-    segment: Any = None,
+    segment: str | list[str] | None = None,
     vaccine_strain: bool | None = None,
-    lineage: str | None = None,
+    lineage: str | list[str] | None = None,
     genbank_metadata: bool = False,
     genbank_batch_size: int = GENBANK_DEFAULT_BATCH_SIZE,
     download_all_accessions: bool = False,
     _skip_cache: bool = False,
     provirus: bool | None = None,
-    isolate: str | None = None,
-    genotype: Any = None,
-    isolation_source: str | None = None,
-    env_source: Any = None,
-    submitter_name: str | None = None,
-    submitter_institution: str | None = None,
-    gen_mol_type: str | None = None,
+    isolate: str | list[str] | None = None,
+    genotype: str | list[str] | None = None,
+    isolation_source: str | list[str] | None = None,
+    env_source: str | list[str] | None = None,
+    submitter_name: str | list[str] | None = None,
+    submitter_institution: str | list[str] | None = None,
+    gen_mol_type: str | list[str] | None = None,
     # assembly_completeness=None,
     api_key: str | None = None,
     baseline_metadata: str | None = None,
@@ -9094,7 +9176,7 @@ def virus(
         logger.info("with hierarchical fallback from specific to general cached files.")
 
         # Use the download_sars_cov2_optimized function which handles fallback strategies internally
-        params = {
+        params: dict[str, Any] = {
             "host": host,
             "complete_only": (nuc_completeness == "complete"),
             "annotated": annotated,
@@ -9660,7 +9742,7 @@ def virus(
         logger.info("STEP 4: Applying metadata-only filters")
         logger.info("=" * 60)
 
-        filters = {
+        filters: dict[str, Any] = {
             "min_seq_length": min_seq_length,
             "max_seq_length": max_seq_length,
             # "min_gene_count": min_gene_count,
@@ -9878,7 +9960,7 @@ def virus(
 
                     # Apply GenBank-dependent filters
                     logger.info("Applying GenBank-dependent filters...")
-                    filters_genbank_early = {
+                    filters_genbank_early: dict[str, Any] = {
                         "provirus": provirus,
                         "has_proteins": has_proteins,
                         "genotype": genotype,
@@ -10278,7 +10360,7 @@ def virus(
                             _log_memory_usage("before fallback GenBank filtering")
                             _force_garbage_collection("before fallback filtering")
 
-                            filters_genbank = {
+                            filters_genbank: dict[str, Any] = {
                                 "provirus": provirus,
                                 "has_proteins": has_proteins,
                                 "genotype": genotype,
@@ -10548,8 +10630,8 @@ def virus(
                 if max_ambiguous_chars is not None:
                     cmd_parts.append(f"max_ambiguous_chars={max_ambiguous_chars}")
                 if has_proteins:
-                    if isinstance(has_proteins, list):
-                        cmd_parts.append(f"has_proteins={has_proteins}")
+                    if isinstance(has_proteins, (list, tuple, set)):
+                        cmd_parts.append(f"has_proteins={_as_filter_list(has_proteins)}")
                     else:
                         cmd_parts.append(f"has_proteins='{has_proteins}'")
 
