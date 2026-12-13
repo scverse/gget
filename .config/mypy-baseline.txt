@@ -46,7 +46,6 @@ gget/gget_ref.py:0: error: Item "None" of "str | None" has no attribute "split" 
 gget/gget_ref.py:0: error: Item "None" of "str | None" has no attribute "split"  [union-attr]
 gget/gget_ref.py:0: error: Item "None" of "str | None" has no attribute "split"  [union-attr]
 gget/gget_ref.py:0: error: Item "None" of "str | None" has no attribute "split"  [union-attr]
-gget/gget_opentargets.py:0: error: Incompatible types in assignment (expression has type "int", target has type "str")  [assignment]
 gget/gget_mutate.py:0: error: Argument 1 to "read_fasta" has incompatible type "str | list[str]"; expected "str"  [arg-type]
 gget/gget_mutate.py:0: error: Incompatible types in assignment (expression has type "DataFrame", variable has type "str | list[str]")  [assignment]
 gget/gget_mutate.py:0: error: "str" has no attribute "columns"  [attr-defined]
