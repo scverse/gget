@@ -50,6 +50,7 @@ gget info ENSG00000034713 ENSG00000104853 ENSG00000170296
 # Python
 gget.info(["ENSG00000034713", "ENSG00000104853", "ENSG00000170296"])
 ```
+
 &rarr; Returns extensive information about each requested Ensembl ID:
 
   |                 | uniprot_id | ncbi_gene_id | primary_gene_name | synonyms                                                      | protein_names                                                                                              | ensembl_description                                                                | uniprot_description                                                                                                                                               | ncbi_description                                                                                                                           | biotype        | canonical_transcript | ... |

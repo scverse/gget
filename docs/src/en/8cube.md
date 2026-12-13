@@ -183,6 +183,7 @@ gget 8cube expression Gjb4 --analysis_level Across_tissues --analysis_type Strai
 ```python
 from gget.gget_8cube import specificity, psi_block, gene_expression
 ```
+
 or
 
 ```python

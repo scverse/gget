@@ -102,6 +102,7 @@ gget cbio search esophag ovary ovarian
 import gget
 gget.cbio_search(['esophag', 'ovary', 'ovarian'])
 ```
+
 &rarr; Returns a list of studies with cancer types matching the keywords `esophag`, `ovary`, or `ovarian`.
 
 ```

@@ -39,6 +39,7 @@ gget seq ENSG00000034713 ENSG00000104853 ENSG00000170296
 # Python
 gget.seq(["ENSG00000034713", "ENSG00000104853", "ENSG00000170296"])
 ```
+
 &rarr; Returns the nucleotide sequences of ENSG00000034713, ENSG00000104853, and ENSG00000170296 in FASTA format.
 
 ```bash
@@ -48,6 +49,7 @@ gget seq -t -iso ENSG00000034713
 # Python
 gget.seq("ENSG00000034713", translate=True, isoforms=True)
 ```
+
 &rarr; Returns the amino acid sequences of all known transcripts of ENSG00000034713 in FASTA format.
 
 #### [More examples](https://github.com/pachterlab/gget_examples)

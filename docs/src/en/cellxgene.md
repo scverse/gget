@@ -120,6 +120,7 @@ adata = gget.cellxgene(
 )
 adata
 ```
+
 &rarr; Returns an AnnData object containing the scRNAseq ACE2, ABCA1, and SLC5A1 count matrix of 3322 human lung mucus secreting and neuroendocrine cells from CZ CELLxGENE Discover and their corresponding metadata.
 
 <br/><br/>
@@ -140,6 +141,7 @@ df = gget.cellxgene(
 )
 df
 ```
+
 &rarr; Returns only the metadata from ENSMUSG00000015405 (ACE2) expression datasets corresponding to mouse lung cells.
 
 Also see: [https://chanzuckerberg.github.io/cellxgene-census/notebooks/api_demo/census_gget_demo.html](https://chanzuckerberg.github.io/cellxgene-census/notebooks/api_demo/census_gget_demo.html)
