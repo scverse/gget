@@ -15,7 +15,7 @@ exclude: |
     | tests/fixtures/
     | tests/pytest_results.*\.txt
     | \.github/badges/.*\.json
-    | \.mypy-baseline\.txt
+    | \.config/mypy-baseline\.txt
   )
 repos:
   - repo: https://github.com/biomejs/pre-commit
@@ -39,7 +39,7 @@ repos:
       - id: ruff-format
         types_or: [python, pyi, jupyter]
   # mypy is run through mypy-baseline: the ~550 pre-existing type errors are
-  # grandfathered in .mypy-baseline.txt, so this hook only fails on NEW type
+  # grandfathered in .config/mypy-baseline.txt, so this hook only fails on NEW type
   # errors introduced by a change. Works on pre-commit.ci (which runs
   # --all-files) because the baseline filters by error identity, not by file.
   # To refresh the baseline after fixing errors:
