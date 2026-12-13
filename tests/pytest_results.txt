@@ -1,107 +1,1016 @@
-Pytest results (Python 3.14) - 2026-12-13T20:00:17Z
+Pytest results (Python 3.14) - 2026-12-13T20:08:03Z
 
 ============================= test session starts ==============================
 platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/runner/.local/share/hatch/env/virtual/gget/dY-b3nRT/hatch-test.py3.14/bin/python
 cachedir: .pytest_cache
-Using --randomly-seed=2662481617
+Using --randomly-seed=3504890643
 rootdir: /home/runner/work/gget/gget
 configfile: pyproject.toml
 testpaths: tests
 plugins: rerunfailures-14.0, timeout-2.4.0, xdist-3.9.0, mock-3.17.0, randomly-3.16.0, cov-7.1.0
-collecting ... collected 432 items
+collecting ... collected 449 items
 
-tests/test_compile.py::TestCompilerWindows::test_compiler_windows PASSED [  0%]
-tests/test_8cube.py::TestGeneExpression::test_gene_expression_basic PASSED [  0%]
-tests/test_8cube.py::TestSpecificity::test_specificity_basic PASSED      [  0%]
-tests/test_8cube.py::TestPsiBlock::test_psi_block_basic PASSED           [  0%]
-tests/test_search.py::TestSearch::test_search_transcript_one_sw PASSED   [  1%]
-tests/test_search.py::TestSearch::test_search_transcript_bad_species PASSED [  1%]
-tests/test_search.py::TestSearch::test_search_db PASSED                  [  1%]
-tests/test_search.py::TestSearch::test_search_octopus PASSED             [  1%]
+tests/test_search.py::TestSearch::test_search_gene_two_sw_limit PASSED   [  0%]
+tests/test_search.py::TestSearch::test_search_transcript_bad_andor PASSED [  0%]
+tests/test_search.py::TestSearch::test_search_octopus PASSED             [  0%]
+tests/test_search.py::TestSearch::test_search_release PASSED             [  0%]
+tests/test_search.py::TestSearch::test_search_gene_one_sw_json PASSED    [  1%]
+tests/test_search.py::TestSearch::test_search_gene_bad_species PASSED    [  1%]
+tests/test_search.py::TestSearch::test_search_gene_two_sw_and PASSED     [  1%]
+tests/test_search.py::TestSearch::test_search_transcript_two_sw_or PASSED [  1%]
 tests/test_search.py::TestSearch::test_search_gene_two_sw_or PASSED      [  2%]
-tests/test_search.py::TestSearch::test_search_gene_one_sw_limit PASSED   [  2%]
+tests/test_search.py::TestSearch::test_search_transcript_one_sw PASSED   [  2%]
+tests/test_search.py::TestSearch::test_search_gene_one_sw PASSED         [  2%]
 tests/test_search.py::TestSearch::test_search_transcript_two_sw_and PASSED [  2%]
-tests/test_search.py::TestSearch::test_search_plant PASSED               [  2%]
+tests/test_search.py::TestSearch::test_search_plant_db PASSED            [  2%]
 tests/test_search.py::TestSearch::test_search_gene_bad_andor PASSED      [  3%]
-tests/test_search.py::TestSearch::test_search_transcript_two_sw_or PASSED [  3%]
-tests/test_search.py::TestSearch::test_search_gene_two_sw_and PASSED     [  3%]
-tests/test_search.py::TestSearch::test_search_gene_one_sw_json PASSED    [  3%]
-tests/test_search.py::TestSearch::test_search_gene_two_sw_limit PASSED   [  3%]
-tests/test_search.py::TestSearch::test_search_gene_bad_species PASSED    [  4%]
-tests/test_search.py::TestSearch::test_search_gene_one_sw PASSED         [  4%]
-tests/test_search.py::TestSearch::test_search_release PASSED             [  4%]
-tests/test_search.py::TestSearch::test_search_transcript_bad_andor PASSED [  4%]
-tests/test_search.py::TestSearch::test_search_plant_db PASSED            [  5%]
-tests/test_cellxgene.py::TestCellxgene::test_cellxgene_adata SKIPPED     [  5%]
-tests/test_cellxgene.py::TestCellxgene::test_cellxgene_metadata SKIPPED  [  5%]
-tests/test_cellxgene.py::TestCellxgene::test_cellxgene_metadata_macaca_mulatta SKIPPED [  5%]
-tests/test_cellxgene.py::TestCellxgeneValidation::test_typo_species_raises_valueerror PASSED [  6%]
-tests/test_cellxgene.py::TestCellxgeneValidation::test_invalid_species_raises_valueerror PASSED [  6%]
-tests/test_cellxgene.py::TestCellxgeneValidation::test_supported_species_includes_new_primates PASSED [  6%]
-tests/test_cellxgene.py::TestReprDict::test_repr_dict_ignores_none_layer_key PASSED [  6%]
-tests/test_blat.py::TestBlat::test_blat_nt_json PASSED                   [  6%]
-tests/test_blat.py::TestBlat::test_blat_nt_transDNA PASSED               [  7%]
-tests/test_blat.py::TestBlat::test_blat_bad_fasta PASSED                 [  7%]
-tests/test_blat.py::TestBlat::test_blat_bad_txt PASSED                   [  7%]
-tests/test_blat.py::TestBlat::test_blat_nt_txt PASSED                    [  7%]
-tests/test_blat.py::TestBlat::test_blat_bad_fileformat PASSED            [  8%]
-tests/test_blat.py::TestBlat::test_blat_nt PASSED                        [  8%]
-tests/test_blat.py::TestBlat::test_blat_nt_RNA PASSED                    [  8%]
-tests/test_blat.py::TestBlat::test_blat_nt_protein PASSED                [  8%]
-tests/test_blat.py::TestBlat::test_blat_nt_fasta PASSED                  [  9%]
-tests/test_blat.py::TestBlat::test_blat_bad_seqtype PASSED               [  9%]
-tests/test_blat.py::TestBlat::test_blat_bad_assembly PASSED              [  9%]
-tests/test_blat.py::TestBlat::test_blat_shortseq PASSED                  [  9%]
-tests/test_blat.py::TestBlat::test_blat_nt_DNA PASSED                    [  9%]
-tests/test_blat.py::TestBlat::test_blat_aa PASSED                        [ 10%]
-tests/test_blat.py::TestBlat::test_blat_aa_protein PASSED                [ 10%]
-tests/test_blat.py::TestBlat::test_blat_aa_RNA PASSED                    [ 10%]
-tests/test_utils.py::TestUtils::test_ref_species_options_bad_type PASSED [ 10%]
-tests/test_utils.py::TestUtils::test_find_latest_ens_rel PASSED          [ 11%]
-tests/test_utils.py::TestUtils::test_get_uniprot_info_transcript PASSED  [ 11%]
-tests/test_utils.py::TestUtils::test_search_species_options_bad_type PASSED [ 11%]
-tests/test_utils.py::TestUtils::test_search_species_options PASSED       [ 11%]
-tests/test_utils.py::TestUtils::test_read_fasta PASSED                   [ 12%]
-tests/test_utils.py::TestUtils::test_ref_iv_species_options PASSED       [ 12%]
-tests/test_utils.py::TestUtils::test_get_uniprot_info_gene PASSED        [ 12%]
-tests/test_utils.py::TestUtils::test_aa_colors PASSED                    [ 12%]
-tests/test_utils.py::TestUtils::test_ref_species_options PASSED          [ 12%]
-tests/test_utils.py::TestUtils::test_n_colors PASSED                     [ 13%]
-tests/test_utils.py::TestUtils::test_search_iv_species_options PASSED    [ 13%]
-tests/test_utils.py::TestUtils::test_get_uniprot_seqs PASSED             [ 13%]
-tests/test_utils.py::TestUtils::test_rest_query PASSED                   [ 13%]
-tests/test_utils.py::TestUtils::test_rest_query_bad_type PASSED          [ 14%]
-tests/test_utils.py::TestQueryRetry::test_persistent_connection_error_raises PASSED [ 14%]
-tests/test_utils.py::TestQueryRetry::test_no_retry_on_client_error PASSED [ 14%]
-tests/test_utils.py::TestQueryRetry::test_retries_on_503_then_succeeds PASSED [ 14%]
-tests/test_utils.py::TestQueryRetry::test_exhausts_retries_on_persistent_503 PASSED [ 15%]
-tests/test_utils.py::TestQueryRetry::test_retries_on_connection_error_then_succeeds PASSED [ 15%]
-tests/test_utils.py::TestQueryRetry::test_retry_after_header_used PASSED [ 15%]
-tests/test_cbio.py::TestCbioSearch::test_cbio_search PASSED              [ 15%]
-tests/test_cbio.py::TestCbio::test_cbio_download PASSED                  [ 15%]
-tests/test_cbio.py::TestCbio::test_cbio_download_partially_existing_files PASSED [ 16%]
-tests/test_cbio.py::TestCbio::test_error_cbio_download PASSED            [ 16%]
-tests/test_cosmic.py::TestCosmicWorkflow::test_cosmic_defaults FAILED    [ 16%]
-tests/test_virus.py::TestVirus::test_virus_invalid_is_accession_type PASSED [ 16%]
-tests/test_virus.py::TestVirus::test_parse_partial_date_year_only_max_comparison PASSED [ 17%]
-tests/test_virus.py::TestVirus::test_filter_genbank_metadata_combined PASSED [ 17%]
-tests/test_virus.py::TestVirus::test_save_command_summary_with_error PASSED [ 17%]
-tests/test_virus.py::TestVirus::test_merge_metadata_csvs_no_overwrite PASSED [ 17%]
-tests/test_virus.py::TestVirus::test_retry_helper_exponential_backoff_timing PASSED [ 18%]
-tests/test_virus.py::TestVirus::test_parse_partial_date_year_only_min_comparison PASSED [ 18%]
-tests/test_virus.py::TestVirus::test_filter_cached_complete_only PASSED  [ 18%]
-tests/test_virus.py::TestVirus::test_merge_metadata_csvs_fills_missing PASSED [ 18%]
-tests/test_virus.py::TestVirus::test_unzip_file_valid PASSED             [ 18%]
-tests/test_virus.py::TestVirus::test_filter_metadata_only_combined_filters PASSED [ 19%]
-tests/test_virus.py::TestVirus::test_filter_genbank_metadata_has_proteins PASSED [ 19%]
-tests/test_virus.py::TestVirus::test_get_modified_virus_name_add_space_before_virus PASSED [ 19%]
-tests/test_virus.py::TestVirus::test_virus_with_geographic_location_filter PASSED [ 19%]
-tests/test_virus.py::TestVirus::test_local_name_with_namespace PASSED    [ 20%]
-tests/test_virus.py::TestVirus::test_virus_empty_virus_name PASSED       [ 20%]
-tests/test_virus.py::TestVirus::test_get_datasets_path_uses_bundled_binary PASSED [ 20%]
-tests/test_virus.py::TestVirus::test_check_min_max_invalid_raises PASSED [ 20%]
-tests/test_virus.py::TestVirus::test_filter_metadata_only_lab_passaged_false PASSED [ 21%]
-tests/test_virus.py::TestVirus::test_retry_helper_custom_retryable_exceptions PASSED [ 21%]
-tests/test_virus.py::TestVirus::test_filter_metadata_only_host PASSED    [ 21%]
-tests/test_virus.py::TestVirus::test_unzip_file_bad_zip_raises PASSED    [ 21%]
-tests/test_virus.py::TestVirus::test_virus_host_filter_verification 
+tests/test_search.py::TestSearch::test_search_db PASSED                  [  3%]
+tests/test_search.py::TestSearch::test_search_gene_one_sw_limit PASSED   [  3%]
+tests/test_search.py::TestSearch::test_search_transcript_bad_species PASSED [  3%]
+tests/test_search.py::TestSearch::test_search_plant PASSED               [  4%]
+tests/test_seq.py::TestSeq::test_seq_transcript_gene PASSED              [  4%]
+tests/test_seq.py::TestSeq::test_seq_gene_iso PASSED                     [  4%]
+tests/test_seq.py::TestSeq::test_seq_transcript PASSED                   [  4%]
+tests/test_seq.py::TestSeq::test_seq_gene_transcript_iso PASSED          [  4%]
+tests/test_seq.py::TestSeq::test_seq_transcript_gene_WB PASSED           [  5%]
+tests/test_seq.py::TestSeq::test_seq_transcript_gene_iso PASSED          [  5%]
+tests/test_seq.py::TestSeq::test_seq_missing_uniprot_gene_name PASSED    [  5%]
+tests/test_seq.py::TestSeq::test_seq_transcript_transcript_iso PASSED    [  5%]
+tests/test_seq.py::TestSeq::test_seq_transcript_transcript_WB PASSED     [  6%]
+tests/test_seq.py::TestSeq::test_seq_gene PASSED                         [  6%]
+tests/test_bgee.py::TestBgee::test_bgee_expression FAILED                [  6%]
+tests/test_bgee.py::TestBgee::test_error_bgee_orthologs_no_exist PASSED  [  6%]
+tests/test_bgee.py::TestBgee::test_error_bgee_unknown_type PASSED        [  6%]
+tests/test_bgee.py::TestBgee::test_error_bgee_expression_no_exist PASSED [  7%]
+tests/test_bgee.py::TestBgee::test_bgee_expression_multiple FAILED       [  7%]
+tests/test_bgee.py::TestBgee::test_bgee_orthologs FAILED                 [  7%]
+tests/test_8cube.py::TestSpecificity::test_specificity_basic PASSED      [  7%]
+tests/test_8cube.py::TestGeneExpression::test_gene_expression_basic PASSED [  8%]
+tests/test_8cube.py::TestPsiBlock::test_psi_block_basic PASSED           [  8%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_worm PASSED             [  8%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_background_ensembl PASSED [  8%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_json PASSED             [  8%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_pathway PASSED          [  9%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_kinase_interactions PASSED [  9%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_bad_database_shortcut PASSED [  9%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_celltypes PASSED        [  9%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_transcription PASSED    [ 10%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_bad_gene PASSED         [ 10%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_diseases_drugs PASSED   [ 10%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_mouse_is_human PASSED   [ 10%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_none PASSED             [ 10%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_plot PASSED             [ 11%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_bad_background PASSED   [ 11%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_bad_background_list PASSED [ 11%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_fish PASSED             [ 11%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_fly PASSED              [ 12%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_bad_species PASSED      [ 12%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_yeast PASSED            [ 12%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_ensembl_ids PASSED      [ 12%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_ontology PASSED         [ 12%]
+tests/test_enrichr.py::TestEnrichr::test_enrichr_background PASSED       [ 13%]
+tests/test_g2p.py::TestG2PValidation::test_alignment_requires_explicit_uniprot PASSED [ 13%]
+tests/test_g2p.py::TestG2PValidation::test_invalid_resource_raises PASSED [ 13%]
+tests/test_g2p.py::TestG2PValidation::test_alignment_requires_isoform PASSED [ 13%]
+tests/test_g2p.py::TestG2PValidation::test_residues_wrong_type_raises PASSED [ 14%]
+tests/test_g2p.py::TestG2PValidation::test_missing_both_raises PASSED    [ 14%]
+tests/test_g2p.py::TestG2PValidation::test_residues_on_map_raises PASSED [ 14%]
+tests/test_g2p.py::TestG2P::test_g2p_residues_filter PASSED              [ 14%]
+tests/test_g2p.py::TestG2P::test_g2p_map_has_pdb_list_column PASSED      [ 14%]
+tests/test_g2p.py::TestG2P::test_g2p_invalid_pair_returns_none PASSED    [ 15%]
+tests/test_g2p.py::TestG2P::test_g2p_gene_auto_resolved PASSED           [ 15%]
+tests/test_g2p.py::TestG2P::test_g2p_features PASSED                     [ 15%]
+tests/test_g2p.py::TestG2P::test_g2p_out_writes_to_explicit_path PASSED  [ 15%]
+tests/test_g2p.py::TestG2P::test_g2p_alignment PASSED                    [ 16%]
+tests/test_g2p.py::TestG2P::test_g2p_schema_invariant_across_input_modes PASSED [ 16%]
+tests/test_g2p.py::TestG2P::test_g2p_map PASSED                          [ 16%]
+tests/test_g2p.py::TestG2P::test_g2p_uniprot_auto_resolved PASSED        [ 16%]
+tests/test_g2p.py::TestG2P::test_g2p_residues_single_int PASSED          [ 16%]
+tests/test_compile.py::TestCompilerWindows::test_compiler_windows PASSED [ 17%]
+tests/test_elm.py::TestELM::test_elm_uniprot_aminoacidseq PASSED         [ 17%]
+tests/test_elm.py::TestELM::test_elm_uniprot_id_in_elm PASSED            [ 17%]
+tests/test_elm.py::TestELM::test_elm_uniprot_id_new PASSED               [ 17%]
+tests/test_pdb.py::TestPDB::test_pdb_assembly PASSED                     [ 18%]
+tests/test_pdb.py::TestPDB::test_pdb_pdb PASSED                          [ 18%]
+tests/test_pdb.py::TestPDB::test_pdb_legacy_fallback_to_mmcif PASSED     [ 18%]
+tests/test_pdb.py::TestPDB::test_pdb_mmcif PASSED                        [ 18%]
+tests/test_gpt.py::TestGpt::test_gpt PASSED                              [ 18%]
+tests/test_blat.py::TestBlat::test_blat_bad_assembly PASSED              [ 19%]
+tests/test_blat.py::TestBlat::test_blat_nt_json PASSED                   [ 19%]
+tests/test_blat.py::TestBlat::test_blat_shortseq PASSED                  [ 19%]
+tests/test_blat.py::TestBlat::test_blat_nt PASSED                        [ 19%]
+tests/test_blat.py::TestBlat::test_blat_nt_fasta PASSED                  [ 20%]
+tests/test_blat.py::TestBlat::test_blat_bad_txt PASSED                   [ 20%]
+tests/test_blat.py::TestBlat::test_blat_nt_transDNA PASSED               [ 20%]
+tests/test_blat.py::TestBlat::test_blat_nt_txt PASSED                    [ 20%]
+tests/test_blat.py::TestBlat::test_blat_bad_seqtype PASSED               [ 20%]
+tests/test_blat.py::TestBlat::test_blat_aa_protein PASSED                [ 21%]
+tests/test_blat.py::TestBlat::test_blat_nt_protein PASSED                [ 21%]
+tests/test_blat.py::TestBlat::test_blat_bad_fasta PASSED                 [ 21%]
+tests/test_blat.py::TestBlat::test_blat_aa PASSED                        [ 21%]
+tests/test_blat.py::TestBlat::test_blat_nt_RNA PASSED                    [ 22%]
+tests/test_blat.py::TestBlat::test_blat_bad_fileformat PASSED            [ 22%]
+tests/test_blat.py::TestBlat::test_blat_nt_DNA PASSED                    [ 22%]
+tests/test_blat.py::TestBlat::test_blat_aa_RNA PASSED                    [ 22%]
+tests/test_opentargets.py::TestOpenTargets::test_opentargets_interactions_no_limit PASSED [ 22%]
+tests/test_opentargets.py::TestOpenTargets::test_error_opentargets_bad_resource PASSED [ 23%]
+tests/test_opentargets.py::TestOpenTargets::test_opentargets PASSED      [ 23%]
+tests/test_opentargets.py::TestOpenTargets::test_opentargets_interactions PASSED [ 23%]
+tests/test_opentargets.py::TestOpenTargets::test_opentargets_interactions_simple_filter PASSED [ 23%]
+tests/test_opentargets.py::TestOpenTargets::test_error_opentargets_bad_limit PASSED [ 24%]
+tests/test_opentargets.py::TestOpenTargets::test_opentargets_drugs PASSED [ 24%]
+tests/test_opentargets.py::TestOpenTargets::test_opentargets_pharmacogenetics PASSED [ 24%]
+tests/test_opentargets.py::TestOpenTargets::test_opentargets_depmap_filter PASSED [ 24%]
+tests/test_opentargets.py::TestOpenTargets::test_opentargets_depmap PASSED [ 24%]
+tests/test_opentargets.py::TestOpenTargets::test_error_opentargets_nonexistent_id PASSED [ 25%]
+tests/test_opentargets.py::TestOpenTargets::test_opentargets_tractability PASSED [ 25%]
+tests/test_opentargets.py::TestOpenTargets::test_error_opentargets_drugs_invalid_filter PASSED [ 25%]
+tests/test_opentargets.py::TestOpenTargets::test_error_opentargets_diseases_filter PASSED [ 25%]
+tests/test_opentargets.py::TestOpenTargets::test_opentargets_diseases PASSED [ 26%]
+tests/test_opentargets.py::TestOpenTargetsExpressionMocked::test_expression_limit PASSED [ 26%]
+tests/test_opentargets.py::TestOpenTargetsExpressionMocked::test_expression_json PASSED [ 26%]
+tests/test_opentargets.py::TestOpenTargetsExpressionMocked::test_expression_parses_baseline_rows PASSED [ 26%]
+tests/test_opentargets.py::TestOpenTargetsExpressionMocked::test_expression_empty_is_graceful PASSED [ 26%]
+tests/test_cbio.py::TestCbioSearch::test_cbio_search PASSED              [ 27%]
+tests/test_cbio.py::TestCbio::test_cbio_download PASSED                  [ 27%]
+tests/test_cbio.py::TestCbio::test_cbio_download_partially_existing_files PASSED [ 27%]
+tests/test_cbio.py::TestCbio::test_error_cbio_download PASSED            [ 27%]
+tests/test_ref.py::TestRef::test_ref_ftp PASSED                          [ 28%]
+tests/test_ref.py::TestRef::test_ref_rel_ftp PASSED                      [ 28%]
+tests/test_ref.py::TestRef::test_ref_list PASSED                         [ 28%]
+tests/test_ref.py::TestRef::test_ref_bad_species PASSED                  [ 28%]
+tests/test_ref.py::TestRef::test_ref_rel PASSED                          [ 28%]
+tests/test_ref.py::TestRef::test_ref PASSED                              [ 29%]
+tests/test_ref.py::TestRef::test_ref_rel_protist PASSED                  [ 29%]
+tests/test_ref.py::TestRef::test_ref_which_plant PASSED                  [ 29%]
+tests/test_ref.py::TestRef::test_ref_bad_rel PASSED                      [ 29%]
+tests/test_ref.py::TestRef::test_ref_rel_ftp_octopus PASSED              [ 30%]
+tests/test_ref.py::TestRef::test_ref_bad_which PASSED                    [ 30%]
+tests/test_ref.py::TestRef::test_ref_which PASSED                        [ 30%]
+tests/test_ref.py::TestRef::test_ref_plant PASSED                        [ 30%]
+tests/test_cellxgene.py::TestReprDict::test_repr_dict_ignores_none_layer_key PASSED [ 30%]
+tests/test_cellxgene.py::TestCellxgene::test_cellxgene_metadata SKIPPED  [ 31%]
+tests/test_cellxgene.py::TestCellxgene::test_cellxgene_adata SKIPPED     [ 31%]
+tests/test_cellxgene.py::TestCellxgene::test_cellxgene_metadata_macaca_mulatta SKIPPED [ 31%]
+tests/test_cellxgene.py::TestCellxgeneValidation::test_supported_species_includes_new_primates PASSED [ 31%]
+tests/test_cellxgene.py::TestCellxgeneValidation::test_typo_species_raises_valueerror PASSED [ 32%]
+tests/test_cellxgene.py::TestCellxgeneValidation::test_invalid_species_raises_valueerror PASSED [ 32%]
+tests/test_search_parameters.py::TestSearchParameters::test_search_binds_searchword_for_genes_and_transcripts 
+tests/test_search_parameters.py::TestSearchParameters::test_search_binds_searchword_for_genes_and_transcripts PASSED [ 32%]
+tests/test_diamond.py::TestDiamond::test_diamond_seqs_single PASSED      [ 32%]
+tests/test_diamond.py::TestDiamond::test_diamond_both_files PASSED       [ 32%]
+tests/test_diamond.py::TestDiamond::test_diamond_ref_file PASSED         [ 33%]
+tests/test_diamond.py::TestDiamond::test_diamond_query_file PASSED       [ 33%]
+tests/test_diamond.py::TestDiamond::test_diamond_seqs_multiple PASSED    [ 33%]
+tests/test_diamond.py::TestDiamond::test_diamond_JSON_out PASSED         [ 33%]
+tests/test_cosmic.py::TestCosmicWorkflow::test_cosmic_defaults FAILED    [ 34%]
+tests/test_info.py::TestInfo::test_info_mix PASSED                       [ 34%]
+tests/test_info.py::TestInfo::test_info_ncbifalse_uniprotfalse PASSED    [ 34%]
+tests/test_info.py::TestInfo::test_info_gene FAILED                      [ 34%]
+tests/test_info.py::TestInfo::test_info_WB_transcript PASSED             [ 34%]
+tests/test_info.py::TestInfo::test_info_transcript PASSED                [ 35%]
+tests/test_info.py::TestInfo::test_info_gene_list_non_model PASSED       [ 35%]
+tests/test_info.py::TestInfo::test_info_ncbitrue_uniprotfalse FAILED     [ 35%]
+tests/test_info.py::TestInfo::test_info_ncbifalse_uniprottrue PASSED     [ 35%]
+tests/test_info.py::TestInfo::test_info_exon PASSED                      [ 36%]
+tests/test_info.py::TestInfoExpandFallback::test_batch_failure_falls_back_to_single_ids PASSED [ 36%]
+tests/test_info.py::TestInfoExpandFallback::test_info_queries_exons_without_expand PASSED [ 36%]
+tests/test_info.py::TestInfoExpandFallback::test_exon_and_translation_ids_detected PASSED [ 36%]
+tests/test_muscle.py::TestMuscleAA::test_muscle_aa PASSED                [ 36%]
+tests/test_muscle.py::TestMuscleSuper::test_muscle_nt_super5 PASSED      [ 37%]
+tests/test_muscle.py::TestMusclePrints::test_muscle_print_nt PASSED      [ 37%]
+tests/test_muscle.py::TestMuscleAASuper::test_muscle_aa_super5 PASSED    [ 37%]
+tests/test_muscle.py::TestMuscle::test_muscle_nt_txt PASSED              [ 37%]
+tests/test_muscle.py::TestMuscle::test_muscle_nt PASSED                  [ 38%]
+tests/test_muscle.py::TestMuscleSeqsInput::test_muscle_seqs_as_input PASSED [ 38%]
+tests/test_mutate.py::TestMutate::test_multi_insertion_with_left_repeats PASSED [ 38%]
+tests/test_mutate.py::TestMutate::test_posttranslational_mutation PASSED [ 38%]
+tests/test_mutate.py::TestMutate::test_single_deletion_with_left_repeats PASSED [ 38%]
+tests/test_mutate.py::TestMutate::test_single_insertion PASSED           [ 39%]
+tests/test_mutate.py::TestMutate::test_single_delins PASSED              [ 39%]
+tests/test_mutate.py::TestMutate::test_multi_deletion PASSED             [ 39%]
+tests/test_mutate.py::TestMutate::test_multi_delins_with_true_right_repeats PASSED [ 39%]
+tests/test_mutate.py::TestMutate::test_multi_delins_with_true_left_repeats PASSED [ 40%]
+tests/test_mutate.py::TestMutate::test_single_substitution_near_left_end PASSED [ 40%]
+tests/test_mutate.py::TestMutate::test_ambiguous_mutation PASSED         [ 40%]
+tests/test_mutate.py::TestMutate::test_single_deletion_with_right_repeats PASSED [ 40%]
+tests/test_mutate.py::TestMutate::test_uncertain_mutation PASSED         [ 40%]
+tests/test_mutate.py::TestMutate::test_multi_dup PASSED                  [ 41%]
+tests/test_mutate.py::TestMutate::test_single_substitution PASSED        [ 41%]
+tests/test_mutate.py::TestMutate::test_single_substitution_near_right_end PASSED [ 41%]
+tests/test_mutate.py::TestMutate::test_intron_mutation_minus PASSED      [ 41%]
+tests/test_mutate.py::TestMutate::test_large_k PASSED                    [ 42%]
+tests/test_mutate.py::TestMutate::test_multi_insertion PASSED            [ 42%]
+tests/test_mutate.py::TestMutate::test_multi_deletion_with_right_repeats PASSED [ 42%]
+tests/test_mutate.py::TestMutate::test_single_dup PASSED                 [ 42%]
+tests/test_mutate.py::TestMutate::test_multi_delins PASSED               [ 42%]
+tests/test_mutate.py::TestMutate::test_single_deletion PASSED            [ 43%]
+tests/test_mutate.py::TestMutate::test_index_error PASSED                [ 43%]
+tests/test_mutate.py::TestMutate::test_intron_mutation_plus PASSED       [ 43%]
+tests/test_mutate.py::TestMutate::test_inversion_with_overlaps PASSED    [ 43%]
+tests/test_mutate.py::TestMutate::test_multi_delins_with_psuedo_left_repeats PASSED [ 44%]
+tests/test_mutate.py::TestMutate::test_list_of_mutations PASSED          [ 44%]
+tests/test_mutate.py::test_csv_of_mutations PASSED                       [ 44%]
+tests/test_mutate.py::test_mismatch_error PASSED                         [ 44%]
+tests/test_archs4.py::TestArchs4::test_archs4_defaults PASSED            [ 44%]
+tests/test_archs4.py::TestArchs4::test_archs4_bad_gene PASSED            [ 45%]
+tests/test_archs4.py::TestArchs4::test_archs4_bad_species PASSED         [ 45%]
+tests/test_archs4.py::TestArchs4::test_archs4_bad_ensembl PASSED         [ 45%]
+tests/test_archs4.py::TestArchs4::test_archs4_bad_gene_tissue PASSED     [ 45%]
+tests/test_archs4.py::TestArchs4::test_archs4_bad_which PASSED           [ 46%]
+tests/test_archs4.py::TestArchs4::test_archs4_tissue_ensembl PASSED      [ 46%]
+tests/test_archs4.py::TestArchs4::test_archs4_tissue_json PASSED         [ 46%]
+tests/test_archs4.py::TestArchs4::test_archs4_mouse_json_ensembl PASSED  [ 46%]
+tests/test_archs4.py::TestArchs4::test_archs4_tissue PASSED              [ 46%]
+tests/test_archs4.py::TestArchs4::test_archs4_tissue_mouse PASSED        [ 47%]
+tests/test_archs4.py::TestArchs4MissingColor::test_tissue_missing_color_does_not_crash PASSED [ 47%]
+tests/test_read_fasta.py::test_read_fasta_consecutive_headers[\n] PASSED [ 47%]
+tests/test_read_fasta.py::test_read_fasta_missing_final_sequence[->first\nACGT\n] PASSED [ 47%]
+tests/test_read_fasta.py::test_read_fasta_missing_final_sequence[\n \t\n->first\nACGT\n] PASSED [ 48%]
+tests/test_read_fasta.py::test_read_fasta_missing_final_sequence[\n\n->first\nACGT\n] PASSED [ 48%]
+tests/test_read_fasta.py::test_read_fasta_missing_final_sequence[\n->first\nACGT\n] PASSED [ 48%]
+tests/test_read_fasta.py::test_read_fasta_complete_records[\n\n-\n] PASSED [ 48%]
+tests/test_read_fasta.py::test_read_fasta_complete_records[\n \t\n-\n] PASSED [ 48%]
+tests/test_read_fasta.py::test_read_fasta_consecutive_headers[\n\n] PASSED [ 49%]
+tests/test_read_fasta.py::test_read_fasta_missing_final_sequence[-] PASSED [ 49%]
+tests/test_read_fasta.py::test_read_fasta_missing_final_sequence[\n-] PASSED [ 49%]
+tests/test_read_fasta.py::test_read_fasta_complete_records[\n\n-] PASSED [ 49%]
+tests/test_read_fasta.py::test_read_fasta_missing_final_sequence[\n \t\n-] PASSED [ 50%]
+tests/test_read_fasta.py::test_read_fasta_missing_final_sequence[\n\n-] PASSED [ 50%]
+tests/test_read_fasta.py::test_read_fasta_complete_records[\n-\n] PASSED [ 50%]
+tests/test_read_fasta.py::test_read_fasta_complete_records[\n \t\n-] PASSED [ 50%]
+tests/test_read_fasta.py::test_read_fasta_complete_records[\n-] PASSED   [ 51%]
+tests/test_virus.py::TestVirus::test_parse_baseline_file_nonexistent_raises PASSED [ 51%]
+tests/test_virus.py::TestVirus::test_filter_cached_host_in_strategy_skipped PASSED [ 51%]
+tests/test_virus.py::TestVirus::test_virus_min_greater_than_max_seq_length PASSED [ 51%]
+tests/test_virus.py::TestVirus::test_parse_date_full PASSED              [ 51%]
+tests/test_virus.py::TestVirus::test_virus_metadata_schema_validation PASSED [ 52%]
+tests/test_virus.py::TestVirus::test_clean_xml_declarations PASSED       [ 52%]
+tests/test_virus.py::TestVirus::test_deduplicate_metadata_against_baseline PASSED [ 52%]
+tests/test_virus.py::TestVirus::test_parse_baseline_file_jsonl PASSED    [ 52%]
+tests/test_virus.py::TestVirus::test_get_modified_virus_name_invalid_attempt_returns_none PASSED [ 53%]
+tests/test_virus.py::TestVirus::test_genbank_xml_to_csv_basic PASSED     [ 53%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_submitter_name PASSED [ 53%]
+tests/test_virus.py::TestVirus::test_check_min_max_invalid_raises PASSED [ 53%]
+tests/test_virus.py::TestVirus::test_retry_helper_failed_commands_tracking PASSED [ 53%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_min_seq_length PASSED [ 54%]
+tests/test_virus.py::TestVirus::test_virus_empty_virus_name PASSED       [ 54%]
+tests/test_virus.py::TestVirus::test_filter_cached_refseq_only PASSED    [ 54%]
+tests/test_virus.py::TestVirus::test_parse_baseline_file_none_raises PASSED [ 54%]
+tests/test_virus.py::TestVirus::test_virus_invalid_genbank_batch_size_negative PASSED [ 55%]
+tests/test_virus.py::TestVirus::test_is_alphainfluenza_query_common_names PASSED [ 55%]
+tests/test_virus.py::TestVirus::test_track_failed_operation_none_dict PASSED [ 55%]
+tests/test_virus.py::TestVirus::test_parse_accession_input_from_file PASSED [ 55%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_vaccine_strain_true PASSED [ 55%]
+tests/test_virus.py::TestVirus::test_save_genbank_metadata_to_csv_empty PASSED [ 56%]
+tests/test_virus.py::TestVirus::test_validate_datasets_binary_nonexistent PASSED [ 56%]
+tests/test_virus.py::TestVirus::test_load_metadata_from_api_reports_missing_accession PASSED [ 56%]
+tests/test_virus.py::TestVirus::test_is_sars_cov2_query_accession_mode PASSED [ 56%]
+tests/test_virus.py::TestVirus::test_parse_partial_date_year_month_max PASSED [ 57%]
+tests/test_virus.py::TestVirus::test_virus_min_greater_than_max_release_date PASSED [ 57%]
+tests/test_virus.py::TestVirus::test_virus_with_length_filters PASSED    [ 57%]
+tests/test_virus.py::TestVirus::test_calculate_max_accessions_per_batch PASSED [ 57%]
+tests/test_virus.py::TestVirus::test_filter_genbank_metadata_combined PASSED [ 57%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_nuc_completeness_partial PASSED [ 58%]
+tests/test_virus.py::TestVirus::test_load_metadata_from_api_reports_multiple PASSED [ 58%]
+tests/test_virus.py::TestVirus::test_virus_with_genbank_metadata_retrieval PASSED [ 58%]
+tests/test_virus.py::TestVirus::test_virus_with_annotated_filter PASSED  [ 58%]
+tests/test_virus.py::TestVirus::test_save_metadata_to_csv_empty_metadata PASSED [ 59%]
+tests/test_virus.py::TestVirus::test_virus_min_greater_than_max_peptide_count PASSED [ 59%]
+tests/test_virus.py::TestVirus::test_virus_min_greater_than_max_collection_date PASSED [ 59%]
+tests/test_virus.py::TestVirus::test_parse_accession_input_space_separated PASSED [ 59%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_segment PASSED [ 59%]
+tests/test_virus.py::TestVirus::test_local_name_with_namespace PASSED    [ 60%]
+tests/test_virus.py::TestVirus::test_virus_invalid_genbank_batch_size_type PASSED [ 60%]
+tests/test_virus.py::TestVirus::test_get_modified_virus_name_empty_returns_none PASSED [ 60%]
+tests/test_virus.py::TestVirus::test_virus_multiple_filters_relationship_check PASSED [ 60%]
+tests/test_virus.py::TestVirus::test_parse_genbank_xml_basic PASSED      [ 61%]
+tests/test_virus.py::TestVirus::test_virus_with_max_ambiguous_chars_filter PASSED [ 61%]
+tests/test_virus.py::TestVirus::test_filter_sequences_no_filters PASSED  [ 61%]
+tests/test_virus.py::TestVirus::test_save_genbank_metadata_to_csv_basic PASSED [ 61%]
+tests/test_virus.py::TestVirus::test_filter_genbank_metadata_no_filters PASSED [ 61%]
+tests/test_virus.py::TestVirus::test_virus_min_greater_than_max_protein_count PASSED [ 62%]
+tests/test_virus.py::TestVirus::test_check_min_max_valid PASSED          [ 62%]
+tests/test_virus.py::TestVirus::test_get_modified_virus_name_add_virus_suffix PASSED [ 62%]
+tests/test_virus.py::TestVirus::test_local_name_without_namespace PASSED [ 62%]
+tests/test_virus.py::TestVirus::test_get_modified_virus_name_already_correct_returns_none PASSED [ 63%]
+tests/test_virus.py::TestVirus::test_track_failed_operation_creates_key PASSED [ 63%]
+tests/test_virus.py::TestVirus::test_parse_accession_input_empty_file_raises_error PASSED [ 63%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_annotated_false PASSED [ 63%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_geographic_location PASSED [ 63%]
+tests/test_virus.py::TestVirus::test_virus_specific_accession_file_creation PASSED [ 64%]
+tests/test_virus.py::TestVirus::test_write_fasta_record_long_sequence_wraps PASSED [ 64%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_annotated_true PASSED [ 64%]
+tests/test_virus.py::TestVirus::test_virus_min_greater_than_max_gene_count PASSED [ 64%]
+tests/test_virus.py::TestVirus::test_virus_invalid_completeness PASSED   [ 65%]
+tests/test_virus.py::TestVirus::test_check_min_max_date_valid PASSED     [ 65%]
+tests/test_virus.py::TestVirus::test_get_datasets_version_returns_string_or_none PASSED [ 65%]
+tests/test_virus.py::TestVirus::test_retry_helper_custom_retryable_exceptions PASSED [ 65%]
+tests/test_virus.py::TestVirus::test_get_modified_virus_name_remove_parentheses PASSED [ 65%]
+tests/test_virus.py::TestVirus::test_batch_accessions_for_url PASSED     [ 66%]
+tests/test_virus.py::TestVirus::test_virus_host_filter_verification PASSED [ 66%]
+tests/test_virus.py::TestVirus::test_is_sars_cov2_query_negative PASSED  [ 66%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_submitter_institution PASSED [ 66%]
+tests/test_virus.py::TestVirus::test_virus_with_protein_count_filters PASSED [ 67%]
+tests/test_virus.py::TestVirus::test_merge_baseline_with_new_csv PASSED  [ 67%]
+tests/test_virus.py::TestVirus::test_get_modified_virus_name_add_space_before_virus PASSED [ 67%]
+tests/test_virus.py::TestVirus::test_merge_metadata_csvs_no_overwrite PASSED [ 67%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_protein_count PASSED [ 67%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_host PASSED    [ 68%]
+tests/test_virus.py::TestVirus::test_parse_partial_date_year_only_max_comparison PASSED [ 68%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_combined_filters PASSED [ 68%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_lab_passaged_true PASSED [ 68%]
+tests/test_virus.py::TestVirus::test_virus_invalid_lab_passaged_type PASSED [ 69%]
+tests/test_virus.py::TestVirus::test_unzip_file_bad_zip_raises PASSED    [ 69%]
+tests/test_virus.py::TestVirus::test_filter_genbank_metadata_empty PASSED [ 69%]
+tests/test_virus.py::TestVirus::test_save_command_summary_with_error PASSED [ 69%]
+tests/test_virus.py::TestVirus::test_merge_metadata_csvs_fills_missing PASSED [ 69%]
+tests/test_virus.py::TestVirus::test_check_min_max_equal PASSED          [ 70%]
+tests/test_virus.py::TestVirus::test_filter_sequences_max_ambiguous_chars PASSED [ 70%]
+tests/test_virus.py::TestVirus::test_virus_with_lab_passaged_filter PASSED [ 70%]
+tests/test_virus.py::TestVirus::test_filter_cached_no_filters PASSED     [ 70%]
+tests/test_virus.py::TestVirus::test_virus_with_collection_date_filters PASSED [ 71%]
+tests/test_virus.py::TestVirus::test_get_modified_virus_name_no_parentheses_returns_none PASSED [ 71%]
+tests/test_virus.py::TestVirus::test_virus_invalid_is_accession_type PASSED [ 71%]
+tests/test_virus.py::TestVirus::test_write_fasta_record_with_description PASSED [ 71%]
+tests/test_virus.py::TestVirus::test_deduplicate_empty_baseline PASSED   [ 71%]
+tests/test_virus.py::TestVirus::test_stream_copy_fasta_all_records PASSED [ 72%]
+tests/test_virus.py::TestVirus::test_parse_date_invalid_raises PASSED    [ 72%]
+tests/test_virus.py::TestVirus::test_parse_baseline_file_csv PASSED      [ 72%]
+tests/test_virus.py::TestVirus::test_validate_datasets_binary_valid PASSED [ 72%]
+tests/test_virus.py::TestVirus::test_virus_with_geographic_location_filter PASSED [ 73%]
+tests/test_virus.py::TestVirus::test_virus_none_virus_name PASSED        [ 73%]
+tests/test_virus.py::TestVirus::test_retry_helper_success_after_retry PASSED [ 73%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_isolation_source PASSED [ 73%]
+tests/test_virus.py::TestVirus::test_get_memory_usage_returns_dict PASSED [ 73%]
+tests/test_virus.py::TestVirus::test_filter_genbank_metadata_max_gene_count PASSED [ 74%]
+tests/test_virus.py::TestVirus::test_parse_partial_date_year_month_min PASSED [ 74%]
+tests/test_virus.py::TestVirus::test_get_datasets_path_returns_valid_path PASSED [ 74%]
+tests/test_virus.py::TestVirus::test_load_metadata_from_api_reports_empty PASSED [ 74%]
+tests/test_virus.py::TestVirus::test_parse_genbank_xml_empty_set PASSED  [ 75%]
+tests/test_virus.py::TestVirus::test_parse_baseline_file_json PASSED     [ 75%]
+tests/test_virus.py::TestVirus::test_virus_invalid_genbank_batch_size_zero PASSED [ 75%]
+tests/test_virus.py::TestVirus::test_virus_integer_virus_id PASSED       [ 75%]
+tests/test_virus.py::TestVirus::test_retry_helper_exponential_backoff_timing PASSED [ 75%]
+tests/test_virus.py::TestVirus::test_force_garbage_collection_runs PASSED [ 76%]
+tests/test_virus.py::TestVirus::test_virus_with_source_database_filter PASSED [ 76%]
+tests/test_virus.py::TestVirus::test_unzip_file_nonexistent_raises PASSED [ 76%]
+tests/test_virus.py::TestVirus::test_filter_cached_host_not_in_strategy PASSED [ 76%]
+tests/test_virus.py::TestVirus::test_filter_genbank_metadata_mature_peptide_count PASSED [ 77%]
+tests/test_virus.py::TestVirus::test_merge_baseline_with_new_deduplicates PASSED [ 77%]
+tests/test_virus.py::TestVirus::test_datasets_cli_version_output PASSED  [ 77%]
+tests/test_virus.py::TestVirus::test_check_min_max_none_values PASSED    [ 77%]
+tests/test_virus.py::TestVirus::test_virus_with_has_proteins_filter PASSED [ 77%]
+tests/test_virus.py::TestVirus::test_filter_cached_annotated PASSED      [ 78%]
+tests/test_virus.py::TestVirus::test_retry_helper_successful_operation PASSED [ 78%]
+tests/test_virus.py::TestVirus::test_save_partial_metadata PASSED        [ 78%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_max_seq_length PASSED [ 78%]
+tests/test_virus.py::TestVirus::test_filter_genbank_metadata_genotype_list PASSED [ 79%]
+tests/test_virus.py::TestVirus::test_virus_completeness_filter_verification PASSED [ 79%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_vaccine_strain_false PASSED [ 79%]
+tests/test_virus.py::TestVirus::test_filter_genbank_metadata_has_proteins PASSED [ 79%]
+tests/test_virus.py::TestVirus::test_parse_genbank_xml_invalid_raises PASSED [ 79%]
+tests/test_virus.py::TestVirus::test_virus_with_completeness_filter PASSED [ 80%]
+tests/test_virus.py::TestVirus::test_filter_cached_complete_only PASSED  [ 80%]
+tests/test_virus.py::TestVirus::test_parse_baseline_file_text PASSED     [ 80%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_no_filters PASSED [ 80%]
+tests/test_virus.py::TestVirus::test_virus_invalid_annotated_type PASSED [ 81%]
+tests/test_virus.py::TestVirus::test_filter_genbank_metadata_gen_mol_type PASSED [ 81%]
+tests/test_virus.py::TestVirus::test_deduplicate_all_existing PASSED     [ 81%]
+tests/test_virus.py::TestVirus::test_is_alphainfluenza_query_negative PASSED [ 81%]
+tests/test_virus.py::TestVirus::test_save_metadata_to_csv_basic PASSED   [ 81%]
+tests/test_virus.py::TestVirus::test_virus_invalid_proteins_complete_type PASSED [ 82%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_max_release_date PASSED [ 82%]
+tests/test_virus.py::TestVirus::test_filter_cached_min_release_date PASSED [ 82%]
+tests/test_virus.py::TestVirus::test_validate_datasets_binary_empty_path PASSED [ 82%]
+tests/test_virus.py::TestVirus::test_parse_partial_date_full_date PASSED [ 83%]
+tests/test_virus.py::TestVirus::test_virus_multi_accession_space_separated PASSED [ 83%]
+tests/test_virus.py::TestVirus::test_stream_copy_fasta_with_accession_filter PASSED [ 83%]
+tests/test_virus.py::TestVirus::test_is_sars_cov2_query_common_names PASSED [ 83%]
+tests/test_virus.py::TestVirus::test_load_metadata_from_api_reports_basic PASSED [ 83%]
+tests/test_virus.py::TestVirus::test_parse_baseline_file_empty_raises PASSED [ 84%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_submitter_country PASSED [ 84%]
+tests/test_virus.py::TestVirus::test_unzip_file_valid PASSED             [ 84%]
+tests/test_virus.py::TestVirus::test_get_datasets_path_uses_bundled_binary PASSED [ 84%]
+tests/test_virus.py::TestVirus::test_save_command_summary_creates_file PASSED [ 85%]
+tests/test_virus.py::TestVirus::test_parse_partial_date_empty_raises PASSED [ 85%]
+tests/test_virus.py::TestVirus::test_virus_invalid_genbank_metadata_type PASSED [ 85%]
+tests/test_virus.py::TestVirus::test_virus_with_multiple_filters PASSED  [ 85%]
+tests/test_virus.py::TestVirus::test_get_gget_version_returns_string PASSED [ 85%]
+tests/test_virus.py::TestVirus::test_write_fasta_record_without_description PASSED [ 86%]
+tests/test_virus.py::TestVirus::test_filter_genbank_metadata_provirus_false PASSED [ 86%]
+tests/test_virus.py::TestVirus::test_filter_genbank_metadata_min_gene_count PASSED [ 86%]
+tests/test_virus.py::TestVirus::test_retry_helper_non_retryable_exception PASSED [ 86%]
+tests/test_virus.py::TestVirus::test_track_failed_operation_appends PASSED [ 87%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_isolate PASSED [ 87%]
+tests/test_virus.py::TestVirus::test_filter_cached_geographic_location PASSED [ 87%]
+tests/test_virus.py::TestVirus::test_virus_with_host_filter PASSED       [ 87%]
+tests/test_virus.py::TestVirus::test_is_alphainfluenza_query_accession_mode PASSED [ 87%]
+tests/test_virus.py::TestVirus::test_filter_genbank_metadata_provirus_true PASSED [ 88%]
+tests/test_virus.py::TestVirus::test_filter_genbank_metadata_env_source PASSED [ 88%]
+tests/test_virus.py::TestVirus::test_merge_baseline_with_new_empty_new PASSED [ 88%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_lab_passaged_false PASSED [ 88%]
+tests/test_virus.py::TestVirus::test_virus_multi_accession_file_input PASSED [ 89%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_source_database PASSED [ 89%]
+tests/test_virus.py::TestVirus::test_check_min_max_date_invalid_raises PASSED [ 89%]
+tests/test_virus.py::TestVirus::test_parse_accession_input_nonexistent_file_raises_error PASSED [ 89%]
+tests/test_virus.py::TestVirus::test_filter_sequences_proteins_complete PASSED [ 89%]
+tests/test_virus.py::TestVirus::test_clean_xml_declarations_no_declarations PASSED [ 90%]
+tests/test_virus.py::TestVirus::test_merge_metadata_csvs_missing_standard_file PASSED [ 90%]
+tests/test_virus.py::TestVirus::test_save_partial_metadata_empty PASSED  [ 90%]
+tests/test_virus.py::TestVirus::test_virus_release_date_filter_verification PASSED [ 90%]
+tests/test_virus.py::TestVirus::test_virus_relationship_check_counts_match PASSED [ 91%]
+tests/test_virus.py::TestVirus::test_virus_invalid_keep_temp_type PASSED [ 91%]
+tests/test_virus.py::TestVirus::test_parse_accession_input_single PASSED [ 91%]
+tests/test_virus.py::TestVirus::test_parse_date_various_formats PASSED   [ 91%]
+tests/test_virus.py::TestVirus::test_parse_partial_date_year_only_min_comparison PASSED [ 91%]
+tests/test_virus.py::TestVirus::test_filter_metadata_only_collection_date_range PASSED [ 92%]
+tests/test_virus.py::TestVirus::test_filter_genbank_metadata_genotype PASSED [ 92%]
+tests/test_blast.py::TestBlast::test_blast_nt SKIPPED (Live NCBI BLA...) [ 92%]
+tests/test_blast.py::TestBlast::test_blast_bad_program PASSED            [ 92%]
+tests/test_blast.py::TestBlast::test_blast_bad_seq PASSED                [ 93%]
+tests/test_blast.py::TestBlast::test_blast_bad_fasta PASSED              [ 93%]
+tests/test_blast.py::TestBlast::test_blast_bad_db2 PASSED                [ 93%]
+tests/test_blast.py::TestBlast::test_blast_db_missing PASSED             [ 93%]
+tests/test_blast.py::TestBlast::test_blast_bad_db1 PASSED                [ 93%]
+tests/test_utils.py::TestQueryRetry::test_exhausts_retries_on_persistent_503 PASSED [ 94%]
+tests/test_utils.py::TestQueryRetry::test_retries_on_connection_error_then_succeeds PASSED [ 94%]
+tests/test_utils.py::TestQueryRetry::test_retries_on_503_then_succeeds PASSED [ 94%]
+tests/test_utils.py::TestQueryRetry::test_no_retry_on_client_error PASSED [ 94%]
+tests/test_utils.py::TestQueryRetry::test_retry_after_header_used PASSED [ 95%]
+tests/test_utils.py::TestQueryRetry::test_persistent_connection_error_raises PASSED [ 95%]
+tests/test_utils.py::TestUtils::test_ref_species_options PASSED          [ 95%]
+tests/test_utils.py::TestUtils::test_search_species_options PASSED       [ 95%]
+tests/test_utils.py::TestUtils::test_ref_species_options_bad_type PASSED [ 95%]
+tests/test_utils.py::TestUtils::test_ref_iv_species_options PASSED       [ 96%]
+tests/test_utils.py::TestUtils::test_get_uniprot_info_transcript PASSED  [ 96%]
+tests/test_utils.py::TestUtils::test_get_uniprot_info_gene PASSED        [ 96%]
+tests/test_utils.py::TestUtils::test_rest_query_bad_type PASSED          [ 96%]
+tests/test_utils.py::TestUtils::test_find_latest_ens_rel PASSED          [ 97%]
+tests/test_utils.py::TestUtils::test_rest_query PASSED                   [ 97%]
+tests/test_utils.py::TestUtils::test_aa_colors PASSED                    [ 97%]
+tests/test_utils.py::TestUtils::test_search_iv_species_options PASSED    [ 97%]
+tests/test_utils.py::TestUtils::test_read_fasta PASSED                   [ 97%]
+tests/test_utils.py::TestUtils::test_get_uniprot_seqs PASSED             [ 98%]
+tests/test_utils.py::TestUtils::test_search_species_options_bad_type PASSED [ 98%]
+tests/test_utils.py::TestUtils::test_n_colors PASSED                     [ 98%]
+tests/test_alphafold.py::TestAlphafoldJackhmmerSavedir::test_cli_exposes_jackhmmer_savedir_flag PASSED [ 98%]
+tests/test_alphafold.py::TestAlphafoldJackhmmerSavedir::test_custom_dir PASSED [ 99%]
+tests/test_alphafold.py::TestAlphafoldJackhmmerSavedir::test_clean_up_removes_custom_dir PASSED [ 99%]
+tests/test_alphafold.py::TestAlphafoldJackhmmerSavedir::test_clean_up_missing_dir_is_safe PASSED [ 99%]
+tests/test_alphafold.py::TestAlphafoldJackhmmerSavedir::test_clean_up_default_dir_when_none PASSED [ 99%]
+tests/test_alphafold.py::TestAlphafoldJackhmmerSavedir::test_default_dir PASSED [100%]
+
+=================================== FAILURES ===================================
+________________________ TestBgee.test_bgee_expression _________________________
+
+self = <tests.test_bgee.TestBgee testMethod=test_bgee_expression>
+
+    def assert_equal(self: unittest.TestCase):
+        test = name
+        expected_result = td[test]["expected_result"]
+>       result_to_test = do_call(func, td[test]["args"])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/from_json.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/from_json.py:60: in do_call
+    return func(**args)
+           ^^^^^^^^^^^^
+gget/gget_bgee.py:229: in bgee
+    return _bgee_expression(gene_id, json=json, verbose=verbose)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gget/gget_bgee.py:127: in _bgee_expression
+    species_set = {_bgee_species(gene_id, verbose=verbose) for gene_id in gene_ids}
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gget/gget_bgee.py:32: in _bgee_species
+    payload = http_json(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+method = 'GET', url = 'https://bgee.org/api/'
+context = 'Bgee API (species lookup)', timeout = (10, 60), retries = 3
+backoff = 1.0
+kwargs = {'headers': {'User-Agent': 'gget/0.30.9 (+https://github.com/scverse/gget)'}, 'params': {'display_type': 'json', 'page': 'gene', 'action': 'general_info', 'gene_id': 'ENSBTAG00000047356'}}
+
+    def http_json(
+        method: str,
+        url: str,
+        *,
+        context: str = "",
+        timeout: float | tuple[float, float] = DEFAULT_REQUESTS_TIMEOUT,
+        retries: int = 3,
+        backoff: float = 1.0,
+        **kwargs: Any,
+    ) -> Any:
+        """Issue an HTTP request and return the parsed JSON body, raising a
+    
+        RuntimeError with consistent context if the request fails or the body
+        is not valid JSON.
+    
+        `context` is a short human-readable label (e.g. "Bgee API") used in
+        error messages so users can identify which upstream service failed.
+        Transient failures (connection errors, read timeouts, HTTP 5xx) are
+        retried up to `retries` additional times with exponential backoff
+        (`backoff * 2**i` seconds between attempts). Set `retries=0` to disable.
+        All other keyword arguments are forwarded to `requests.request`.
+        """
+        label = context or url
+        last_exc = None
+        last_status = None
+        last_body = ""
+        attempts = retries + 1
+        for attempt in range(attempts):
+            try:
+                response = requests.request(method, url, timeout=timeout, **kwargs)
+            except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as e:
+                last_exc = e
+                last_status = None
+                last_body = ""
+            else:
+                if response.ok:
+                    try:
+                        return response.json()
+                    except json.JSONDecodeError as e:
+                        body = response.text[:200] if response.text else ""
+                        raise RuntimeError(
+                            f"{label} returned non-JSON response (HTTP {response.status_code}): {body}"
+                        ) from e
+                # Retry on transient server errors only; client errors are returned
+                # to the caller without retry.
+                if response.status_code < 500:
+                    body = response.text[:200] if response.text else ""
+>                   raise RuntimeError(f"{label} returned HTTP {response.status_code}. Body: {body}")
+E                   RuntimeError: Bgee API (species lookup) returned HTTP 404. Body: {
+E                     "code": 404,
+E                     "status": "ERROR",
+E                     "message": "Page not found.",
+E                     "data": {
+E                       "exceptionType": "PageNotFoundException"
+E                     }
+E                   }
+
+gget/utils.py:148: RuntimeError
+------------------------------ Captured log call -------------------------------
+INFO     gget.utils:gget_bgee.py:30 Getting species ID for gene ENSBTAG00000047356 from Bgee
+____________________ TestBgee.test_bgee_expression_multiple ____________________
+
+self = <tests.test_bgee.TestBgee testMethod=test_bgee_expression_multiple>
+
+    def assert_equal(self: unittest.TestCase):
+        test = name
+        expected_result = td[test]["expected_result"]
+>       result_to_test = do_call(func, td[test]["args"])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/from_json.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/from_json.py:60: in do_call
+    return func(**args)
+           ^^^^^^^^^^^^
+gget/gget_bgee.py:229: in bgee
+    return _bgee_expression(gene_id, json=json, verbose=verbose)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gget/gget_bgee.py:127: in _bgee_expression
+    species_set = {_bgee_species(gene_id, verbose=verbose) for gene_id in gene_ids}
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gget/gget_bgee.py:32: in _bgee_species
+    payload = http_json(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+method = 'GET', url = 'https://bgee.org/api/'
+context = 'Bgee API (species lookup)', timeout = (10, 60), retries = 3
+backoff = 1.0
+kwargs = {'headers': {'User-Agent': 'gget/0.30.9 (+https://github.com/scverse/gget)'}, 'params': {'display_type': 'json', 'page': 'gene', 'action': 'general_info', 'gene_id': 'ENSBTAG00000047356'}}
+
+    def http_json(
+        method: str,
+        url: str,
+        *,
+        context: str = "",
+        timeout: float | tuple[float, float] = DEFAULT_REQUESTS_TIMEOUT,
+        retries: int = 3,
+        backoff: float = 1.0,
+        **kwargs: Any,
+    ) -> Any:
+        """Issue an HTTP request and return the parsed JSON body, raising a
+    
+        RuntimeError with consistent context if the request fails or the body
+        is not valid JSON.
+    
+        `context` is a short human-readable label (e.g. "Bgee API") used in
+        error messages so users can identify which upstream service failed.
+        Transient failures (connection errors, read timeouts, HTTP 5xx) are
+        retried up to `retries` additional times with exponential backoff
+        (`backoff * 2**i` seconds between attempts). Set `retries=0` to disable.
+        All other keyword arguments are forwarded to `requests.request`.
+        """
+        label = context or url
+        last_exc = None
+        last_status = None
+        last_body = ""
+        attempts = retries + 1
+        for attempt in range(attempts):
+            try:
+                response = requests.request(method, url, timeout=timeout, **kwargs)
+            except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as e:
+                last_exc = e
+                last_status = None
+                last_body = ""
+            else:
+                if response.ok:
+                    try:
+                        return response.json()
+                    except json.JSONDecodeError as e:
+                        body = response.text[:200] if response.text else ""
+                        raise RuntimeError(
+                            f"{label} returned non-JSON response (HTTP {response.status_code}): {body}"
+                        ) from e
+                # Retry on transient server errors only; client errors are returned
+                # to the caller without retry.
+                if response.status_code < 500:
+                    body = response.text[:200] if response.text else ""
+>                   raise RuntimeError(f"{label} returned HTTP {response.status_code}. Body: {body}")
+E                   RuntimeError: Bgee API (species lookup) returned HTTP 404. Body: {
+E                     "code": 404,
+E                     "status": "ERROR",
+E                     "message": "Page not found.",
+E                     "data": {
+E                       "exceptionType": "PageNotFoundException"
+E                     }
+E                   }
+
+gget/utils.py:148: RuntimeError
+------------------------------ Captured log call -------------------------------
+INFO     gget.utils:gget_bgee.py:30 Getting species ID for gene ENSBTAG00000047356 from Bgee
+_________________________ TestBgee.test_bgee_orthologs _________________________
+
+self = <tests.test_bgee.TestBgee testMethod=test_bgee_orthologs>
+
+    def assert_equal(self: unittest.TestCase):
+        test = name
+        expected_result = td[test]["expected_result"]
+        result_to_test = do_call(func, td[test]["args"])
+        if test == "test_cosmic_defaults":  # special case for cosmic
+            import numpy as np
+    
+            expected_result = pd.DataFrame(expected_result[0])
+            expected_result = expected_result.replace({None: np.nan})
+            # result_to_test.equals(expected_result)
+            pd.testing.assert_frame_equal(result_to_test, expected_result, check_dtype=False)
+            return
+    
+        # If result is a DataFrame, convert to list
+        if isinstance(result_to_test, pd.DataFrame):
+            result_to_test = result_to_test.dropna(axis=1).values.tolist()
+    
+>       self.assertEqual(result_to_test, expected_result)
+E       AssertionError: Lists differ: [['EN[15 chars]6', '', 9925, 'Capra', 'hircus'], ['ENSBTAG000[6686 chars]di']] != [['EN[15 chars]6', 'LOC102175876', 9925, 'Capra', 'hircus'], [3910 chars]us']]
+E       
+E       First differing element 0:
+E       ['ENSCHIG00000017796', '', 9925, 'Capra', 'hircus']
+E       ['ENSCHIG00000017796', 'LOC102175876', 9925, 'Capra', 'hircus']
+E       
+E       First list contains 51 additional elements.
+E       First extra element 68:
+E       ['ENSG00000244734', 'HBB', 9606, 'Homo', 'sapiens']
+E       
+E       Diff is 10152 characters long. Set self.maxDiff to None to see it.
+
+tests/from_json.py:82: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     gget.utils:gget_bgee.py:30 Getting species ID for gene ENSOARG00000019163 from Bgee
+INFO     gget.utils:gget_bgee.py:72 Getting orthologs for gene ENSOARG00000019163 from Bgee
+___________________ TestCosmicWorkflow.test_cosmic_defaults ____________________
+
+args = (<tests.test_cosmic.TestCosmicWorkflow testMethod=test_cosmic_defaults>,)
+kwargs = {}
+
+    def inner(*args, **kwargs):
+        pre_test()
+>       tf(*args, **kwargs)
+
+tests/from_json.py:347: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/from_json.py:75: in assert_equal
+    pd.testing.assert_frame_equal(result_to_test, expected_result, check_dtype=False)
+../../../.local/share/hatch/env/virtual/gget/dY-b3nRT/hatch-test.py3.14/lib/python3.14/site-packages/pandas/_testing/asserters.py:1021: in assert_extension_array_equal
+    _testing.assert_almost_equal(
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: DataFrame.iloc[:, 5] (column name="LEGACY_MUTATION_ID") are different
+E   
+E   DataFrame.iloc[:, 5] (column name="LEGACY_MUTATION_ID") values are different (100.0 %)
+E   [index]: [0, 1, 2, 3, 4]
+E   [left]:  [COSM11528821, COSM1090871, COSM3639725, COSM88729, COSM10525219]
+E   [right]: [COSM40998, COSM12366, COSM39565, COSM12429, COSM14071]
+E   At positional index 0, first diff: 'COSM11528821' != 'COSM40998'
+
+pandas/_libs/testing.pyx:227: AssertionError
+------------------------------ Captured log setup ------------------------------
+INFO     gget.utils:gget_cosmic.py:439 NOTE: Licence fees apply for the commercial use of COSMIC (https://www.cosmickb.org/licensing).
+INFO     gget.utils:gget_cosmic.py:190 Extracted tar file to /home/runner/work/gget/gget/example_GRCh37
+INFO     gget.utils:gget_cosmic.py:487 Creating modified mutations file for use with gget mutate...
+INFO     gget.utils:gget_cosmic.py:682 Modified mutations file for use with gget mutate created at /home/runner/work/gget/gget/example_GRCh37/CancerMutationCensus_AllData_v105_GRCh37_mutation_workflow.csv
+------------------------------ Captured log call -------------------------------
+INFO     gget.utils:gget_cosmic.py:439 NOTE: Licence fees apply for the commercial use of COSMIC (https://www.cosmickb.org/licensing).
+INFO     gget.utils:gget_cosmic.py:887 No cosmic_project provided. Defaulting to cosmic_project 'cancer'.
+___________________________ TestInfo.test_info_gene ____________________________
+
+self = <tests.test_info.TestInfo testMethod=test_info_gene>
+
+    def assert_info_gene_core(self: unittest.TestCase):
+        test = name
+        expected_result = pd.DataFrame(td[test]["expected_result"], columns=_TEST_INFO_GENE_COLUMNS)
+        result_to_test = do_call(func, td[test]["args"])
+    
+        self.assertIsInstance(result_to_test, pd.DataFrame)
+    
+        result_to_test = result_to_test.dropna(axis=1)
+        missing_columns = [col for col in expected_result.columns if col not in result_to_test.columns]
+        missing_core_columns = [col for col in missing_columns if col not in _BEST_EFFORT_INFO_COLUMNS]
+    
+        self.assertEqual(missing_core_columns, [])
+    
+        expected_result = expected_result.drop(columns=missing_columns)
+    
+>       pd.testing.assert_frame_equal(
+            result_to_test.reset_index(drop=True),
+            expected_result.reset_index(drop=True),
+            check_dtype=False,
+        )
+
+tests/test_info.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: DataFrame.iloc[:, 6] (column name="synonyms") are different
+E   
+E   DataFrame.iloc[:, 6] (column name="synonyms") values are different (100.0 %)
+E   [index]: [0]
+E   [left]:  [[]]
+E   [right]: [[Galphai3, Gnai-3, Hg1a]]
+E   At positional index 0, first diff: [] != ['Galphai3', 'Gnai-3', 'Hg1a']
+
+pandas/_libs/testing.pyx:227: AssertionError
+___________________ TestInfo.test_info_ncbitrue_uniprotfalse ___________________
+
+self = <tests.test_info.TestInfo testMethod=test_info_ncbitrue_uniprotfalse>
+
+    def assert_equal(self: unittest.TestCase):
+        test = name
+        expected_result = td[test]["expected_result"]
+        result_to_test = do_call(func, td[test]["args"])
+        if test == "test_cosmic_defaults":  # special case for cosmic
+            import numpy as np
+    
+            expected_result = pd.DataFrame(expected_result[0])
+            expected_result = expected_result.replace({None: np.nan})
+            # result_to_test.equals(expected_result)
+            pd.testing.assert_frame_equal(result_to_test, expected_result, check_dtype=False)
+            return
+    
+        # If result is a DataFrame, convert to list
+        if isinstance(result_to_test, pd.DataFrame):
+            result_to_test = result_to_test.dropna(axis=1).values.tolist()
+    
+>       self.assertEqual(result_to_test, expected_result)
+E       AssertionError: Lists differ: [['EN[14 chars]7', 'homo_sapiens', 'GRCh38', 'KRTAP9-8', [], [231 chars]04]]] != [['EN[14 chars]7', '83901', 'homo_sapiens', 'GRCh38', 'KRTAP9[860 chars]04]]]
+E       
+E       First differing element 0:
+E       ['ENS[13 chars]7', 'homo_sapiens', 'GRCh38', 'KRTAP9-8', [], [230 chars]004]]
+E       ['ENS[13 chars]7', '83901', 'homo_sapiens', 'GRCh38', 'KRTAP9[859 chars]004]]
+E       
+E         [['ENSG00000187272.7',
+E       +   '83901',
+E           'homo_sapiens',
+E           'GRCh38',
+E           'KRTAP9-8',
+E       -   [],
+E       +   ['KAP9.8', 'KRTAP9.8'],
+E           'keratin associated protein 9-8 [Source:HGNC Symbol;Acc:HGNC:17231]',
+E       +   'This protein is a member of the keratin-associated protein (KAP) family. '
+E       +   'The KAP proteins form a matrix of keratin intermediate filaments which '
+E       +   'contribute to the structure of hair fibers. KAP family members appear to '
+E       +   'have unique, family-specific amino- and carboxyl-terminal regions and are '
+E       +   'subdivided into three multi-gene families according to amino acid '
+E       +   'composition: the high sulfur, the ultrahigh sulfur, and the high '
+E       +   'tyrosine/glycine KAPs. This protein is a member of the ultrahigh sulfur KAP '
+E       +   'family and the gene is localized to a cluster of KAPs at 17q12-q21. '
+E       +   '[provided by RefSeq, Jul 2008]',
+E           'Gene',
+E           'protein_coding',
+E           'ENST00000254072.7',
+E           '17',
+E           1,
+E           41237999,
+E           41239004,
+E           ['ENST00000254072.7'],
+E           ['protein_coding'],
+E           ['KRTAP9-8-201'],
+E           [1],
+E           [41237999],
+E           [41239004]]]
+
+tests/from_json.py:82: AssertionError
+=============================== warnings summary ===============================
+tests/test_search.py::TestSearch::test_search_gene_two_sw_limit
+tests/test_search.py::TestSearch::test_search_release
+tests/test_search.py::TestSearch::test_search_transcript_two_sw_or
+tests/test_utils.py::TestUtils::test_search_species_options
+  /home/runner/work/gget/gget/gget/utils.py:942: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for subsoup in soup.body.findAll("a"):
+
+tests/test_search.py::TestSearch::test_search_gene_two_sw_limit
+tests/test_search.py::TestSearch::test_search_gene_two_sw_limit
+tests/test_search.py::TestSearch::test_search_gene_two_sw_limit
+tests/test_search.py::TestSearch::test_search_gene_two_sw_limit
+tests/test_utils.py::TestUtils::test_search_iv_species_options
+tests/test_utils.py::TestUtils::test_search_iv_species_options
+tests/test_utils.py::TestUtils::test_search_iv_species_options
+tests/test_utils.py::TestUtils::test_search_iv_species_options
+  /home/runner/work/gget/gget/gget/utils.py:926: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for subsoup in soup.body.findAll("a"):
+
+tests/test_search.py::TestSearch::test_search_gene_two_sw_limit
+tests/test_search.py::TestSearch::test_search_transcript_two_sw_or
+tests/test_search.py::TestSearch::test_search_transcript_one_sw
+tests/test_search.py::TestSearch::test_search_transcript_two_sw_and
+  /home/runner/work/gget/gget/gget/gget_search.py:311: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+    df_temp = pd.read_sql(query, con=db_connection, params=[f"%{searchword}%"] * 5)
+
+tests/test_search.py: 19 warnings
+tests/test_ref.py: 7 warnings
+  /home/runner/work/gget/gget/gget/utils.py:965: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for subsoup in soup.body.findAll("a"):
+
+tests/test_search.py: 10 warnings
+  /home/runner/work/gget/gget/gget/gget_search.py:276: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+    df_temp = pd.read_sql(query, con=db_connection, params=[f"%{searchword}%"] * 5)
+
+tests/test_elm.py::TestELM::test_elm_uniprot_aminoacidseq
+tests/test_elm.py::TestELM::test_elm_uniprot_id_in_elm
+tests/test_elm.py::TestELM::test_elm_uniprot_id_new
+  /home/runner/work/gget/gget/gget/gget_elm.py:221: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    df_final.rename(columns={"Accession_x": "Instance_accession"}, inplace=True)
+
+tests/test_cbio.py::TestCbioSearch::test_cbio_search
+tests/test_cbio.py::TestCbioSearch::test_cbio_search
+  /home/runner/.local/share/hatch/env/virtual/gget/dY-b3nRT/hatch-test.py3.14/lib/python3.14/site-packages/swagger_spec_validator/validator12.py:18: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema import RefResolver
+
+tests/test_cbio.py::TestCbioSearch::test_cbio_search
+  /home/runner/.local/share/hatch/env/virtual/gget/dY-b3nRT/hatch-test.py3.14/lib/python3.14/site-packages/swagger_spec_validator/ref_validators.py:14: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema.validators import RefResolver
+
+tests/test_cbio.py::TestCbioSearch::test_cbio_search
+  /home/runner/.local/share/hatch/env/virtual/gget/dY-b3nRT/hatch-test.py3.14/lib/python3.14/site-packages/swagger_spec_validator/validator20.py:18: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema.validators import RefResolver
+
+tests/test_cbio.py::TestCbioSearch::test_cbio_search
+tests/test_cbio.py::TestCbioSearch::test_cbio_search
+  /home/runner/.local/share/hatch/env/virtual/gget/dY-b3nRT/hatch-test.py3.14/lib/python3.14/site-packages/bravado_core/swagger20_validator.py:6: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema import RefResolver
+
+tests/test_cbio.py::TestCbioSearch::test_cbio_search
+  /home/runner/.local/share/hatch/env/virtual/gget/dY-b3nRT/hatch-test.py3.14/lib/python3.14/site-packages/bravado_core/spec.py:14: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema.validators import RefResolver
+
+tests/test_cbio.py: 16 warnings
+  /home/runner/.local/share/hatch/env/virtual/gget/dY-b3nRT/hatch-test.py3.14/lib/python3.14/site-packages/bravado_core/model.py:888: DeprecationWarning: jsonschema.RefResolver.in_scope is deprecated and will be removed in a future release.
+    with spec.resolver.in_scope(additional_uri):
+
+tests/test_ref.py: 11 warnings
+tests/test_utils.py: 1 warning
+  /home/runner/work/gget/gget/gget/utils.py:1041: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for subsoup in soup.body.findAll("a"):
+
+tests/test_ref.py: 39 warnings
+  /home/runner/work/gget/gget/gget/gget_ref.py:49: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    links = [stuff.text.strip() for stuff in soup.findAll("td")]
+
+tests/test_ref.py::TestRef::test_ref_ftp
+tests/test_ref.py::TestRef::test_ref
+  /home/runner/work/gget/gget/gget/gget_ref.py:325: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    links = [stuff.text.strip() for stuff in soup.findAll("td")]
+
+tests/test_ref.py: 24 warnings
+tests/test_utils.py: 4 warnings
+  /home/runner/work/gget/gget/gget/utils.py:1018: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+    for subsoup in soup.body.findAll("a"):
+
+tests/test_info.py::TestInfo::test_info_ncbitrue_uniprotfalse
+tests/test_info.py::TestInfo::test_info_exon
+  /home/runner/work/gget/gget/gget/gget_info.py:424: Pandas4Warning: Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. The existing dtype float64 cannot hold the value being set, so the result has dtype object. Cast the object to object before this operation to retain the current behavior.
+    df_uni_ncbi.loc["synonyms"] = [synonyms]
+
+tests/test_mutate.py: 29 warnings
+  /home/runner/work/gget/gget/gget/gget_mutate.py:260: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    mutations.drop(columns=["mutation_type_id"], inplace=True)
+
+tests/test_mutate.py: 29 warnings
+  /home/runner/work/gget/gget/gget/gget_mutate.py:667: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+    mask = mutations[mut_column].str.contains(combined_pattern)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 10 durations =============================
+50.85s call     tests/test_virus.py::TestVirus::test_virus_with_has_proteins_filter
+36.32s call     tests/test_enrichr.py::TestEnrichr::test_enrichr_background_ensembl
+29.96s call     tests/test_search.py::TestSearch::test_search_gene_two_sw_limit
+26.23s call     tests/test_virus.py::TestVirus::test_virus_integer_virus_id
+25.68s call     tests/test_virus.py::TestVirus::test_virus_with_source_database_filter
+21.69s call     tests/test_virus.py::TestVirus::test_virus_with_lab_passaged_filter
+21.65s call     tests/test_virus.py::TestVirus::test_virus_with_max_ambiguous_chars_filter
+16.62s call     tests/test_virus.py::TestVirus::test_virus_with_annotated_filter
+15.48s call     tests/test_virus.py::TestVirus::test_virus_with_protein_count_filters
+14.84s call     tests/test_enrichr.py::TestEnrichr::test_enrichr_ensembl_ids
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_cellxgene.py:59: cellxgene-census is not installed
+SKIPPED [1] tests/test_cellxgene.py:49: cellxgene-census is not installed
+SKIPPED [1] tests/test_cellxgene.py:69: cellxgene-census is not installed
+SKIPPED [1] tests/from_json.py:286: Live NCBI BLAST search skipped (set GGET_TEST_LIVE_BLAST=1 to run it).
+FAILED tests/test_bgee.py::TestBgee::test_bgee_expression - RuntimeError: Bgee API (species lookup) returned HTTP 404. Body: {
+  "code": 404,
+  "status": "ERROR",
+  "message": "Page not found.",
+  "data": {
+    "exceptionType": "PageNotFoundException"
+  }
+}
+FAILED tests/test_bgee.py::TestBgee::test_bgee_expression_multiple - RuntimeError: Bgee API (species lookup) returned HTTP 404. Body: {
+  "code": 404,
+  "status": "ERROR",
+  "message": "Page not found.",
+  "data": {
+    "exceptionType": "PageNotFoundException"
+  }
+}
+FAILED tests/test_bgee.py::TestBgee::test_bgee_orthologs - AssertionError: Lists differ: [['EN[15 chars]6', '', 9925, 'Capra', 'hircus'], ['ENSBTAG000[6686 chars]di']] != [['EN[15 chars]6', 'LOC102175876', 9925, 'Capra', 'hircus'], [3910 chars]us']]
+
+First differing element 0:
+['ENSCHIG00000017796', '', 9925, 'Capra', 'hircus']
+['ENSCHIG00000017796', 'LOC102175876', 9925, 'Capra', 'hircus']
+
+First list contains 51 additional elements.
+First extra element 68:
+['ENSG00000244734', 'HBB', 9606, 'Homo', 'sapiens']
+
+Diff is 10152 characters long. Set self.maxDiff to None to see it.
+FAILED tests/test_cosmic.py::TestCosmicWorkflow::test_cosmic_defaults - AssertionError: DataFrame.iloc[:, 5] (column name="LEGACY_MUTATION_ID") are different
+
+DataFrame.iloc[:, 5] (column name="LEGACY_MUTATION_ID") values are different (100.0 %)
+[index]: [0, 1, 2, 3, 4]
+[left]:  [COSM11528821, COSM1090871, COSM3639725, COSM88729, COSM10525219]
+[right]: [COSM40998, COSM12366, COSM39565, COSM12429, COSM14071]
+At positional index 0, first diff: 'COSM11528821' != 'COSM40998'
+FAILED tests/test_info.py::TestInfo::test_info_gene - AssertionError: DataFrame.iloc[:, 6] (column name="synonyms") are different
+
+DataFrame.iloc[:, 6] (column name="synonyms") values are different (100.0 %)
+[index]: [0]
+[left]:  [[]]
+[right]: [[Galphai3, Gnai-3, Hg1a]]
+At positional index 0, first diff: [] != ['Galphai3', 'Gnai-3', 'Hg1a']
+FAILED tests/test_info.py::TestInfo::test_info_ncbitrue_uniprotfalse - AssertionError: Lists differ: [['EN[14 chars]7', 'homo_sapiens', 'GRCh38', 'KRTAP9-8', [], [231 chars]04]]] != [['EN[14 chars]7', '83901', 'homo_sapiens', 'GRCh38', 'KRTAP9[860 chars]04]]]
+
+First differing element 0:
+['ENS[13 chars]7', 'homo_sapiens', 'GRCh38', 'KRTAP9-8', [], [230 chars]004]]
+['ENS[13 chars]7', '83901', 'homo_sapiens', 'GRCh38', 'KRTAP9[859 chars]004]]
+
+  [['ENSG00000187272.7',
++   '83901',
+    'homo_sapiens',
+    'GRCh38',
+    'KRTAP9-8',
+-   [],
++   ['KAP9.8', 'KRTAP9.8'],
+    'keratin associated protein 9-8 [Source:HGNC Symbol;Acc:HGNC:17231]',
++   'This protein is a member of the keratin-associated protein (KAP) family. '
++   'The KAP proteins form a matrix of keratin intermediate filaments which '
++   'contribute to the structure of hair fibers. KAP family members appear to '
++   'have unique, family-specific amino- and carboxyl-terminal regions and are '
++   'subdivided into three multi-gene families according to amino acid '
++   'composition: the high sulfur, the ultrahigh sulfur, and the high '
++   'tyrosine/glycine KAPs. This protein is a member of the ultrahigh sulfur KAP '
++   'family and the gene is localized to a cluster of KAPs at 17q12-q21. '
++   '[provided by RefSeq, Jul 2008]',
+    'Gene',
+    'protein_coding',
+    'ENST00000254072.7',
+    '17',
+    1,
+    41237999,
+    41239004,
+    ['ENST00000254072.7'],
+    ['protein_coding'],
+    ['KRTAP9-8-201'],
+    [1],
+    [41237999],
+    [41239004]]]
+= 6 failed, 439 passed, 4 skipped, 219 warnings, 2 subtests passed in 598.71s (0:09:58) =
