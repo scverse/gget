@@ -61,6 +61,16 @@ def do_call(func, args):
     return func(*args)
 
 
+def _print_actual_on_mismatch(test, actual):
+    """Print the actual result as JSON so a failing CI log shows exactly what
+    to put in the fixture when upstream data has changed."""
+    try:
+        dumped = json.dumps(actual, ensure_ascii=False, default=str)
+    except (TypeError, ValueError):
+        dumped = repr(actual)
+    print(f"GGET_ACTUAL_RESULT {test}: {dumped}")
+
+
 def _assert_equal(name, td, func):
     def assert_equal(self: unittest.TestCase):
         test = name
@@ -72,13 +82,19 @@ def _assert_equal(name, td, func):
             expected_result = pd.DataFrame(expected_result[0])
             expected_result = expected_result.replace({None: np.nan})
             # result_to_test.equals(expected_result)
-            pd.testing.assert_frame_equal(result_to_test, expected_result, check_dtype=False)
+            try:
+                pd.testing.assert_frame_equal(result_to_test, expected_result, check_dtype=False)
+            except AssertionError:
+                _print_actual_on_mismatch(test, [json.loads(result_to_test.to_json(orient="records"))])
+                raise
             return
 
         # If result is a DataFrame, convert to list
         if isinstance(result_to_test, pd.DataFrame):
             result_to_test = result_to_test.dropna(axis=1).values.tolist()
 
+        if result_to_test != expected_result:
+            _print_actual_on_mismatch(test, result_to_test)
         self.assertEqual(result_to_test, expected_result)
 
     return assert_equal

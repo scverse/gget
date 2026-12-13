@@ -3,7 +3,7 @@
         "type": "assert_equal",
         "args": {
             "type": "expression",
-            "gene_id": "ENSBTAG00000047356"
+            "gene_id": "ENSG00000244734"
         },
         "expected_result": [
             [
@@ -1220,7 +1220,7 @@
         "type": "assert_equal",
         "args": {
             "type": "expression",
-            "gene_id": ["ENSBTAG00000047356", "ENSBTAG00000018317"]
+            "gene_id": ["ENSG00000244734", "ENSG00000188536"]
         },
         "expected_result": [
             [
