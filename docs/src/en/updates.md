@@ -16,7 +16,7 @@
 - [`gget setup`](setup.md):
   - When `uv` is available, packages are installed into the Python interpreter running gget.
   - `gget setup alphafold` now installs AlphaFold v2.3.2 (instead of AlphaFold's `main` branch, which no longer installs the `alphafold` package) and adds the missing `biopython` dependency. Resolves [issue 264](https://github.com/scverse/gget/issues/264).
-- [`gget cite`](cite.md): Added an optional "Read online" link next to the AlphaFold Nature DOI.
+- [`gget alphafold`](alphafold.md) documentation: Added an optional "Read online" link next to the AlphaFold Nature DOI in the References.
 - [`gget search`](search.md): Bound search terms in the gene and transcript SQL queries, preserving partial-match behaviour while preventing terms such as apostrophes from breaking the query.
 - Fixed FASTA parsing when the final header has no sequence: a `ValueError` is now raised instead of returning the previous record's sequence or an invalid sequence value. Blank lines after a header no longer hide a missing sequence.
 - [`gget opentargets`](opentargets.md): Verified compatibility with Open Targets Platform release 26.09 (September 2026). All `gget opentargets` GraphQL queries work unchanged against API 26.9.0 and the returned columns are unchanged; the unit-test fixtures were refreshed for the new data release.

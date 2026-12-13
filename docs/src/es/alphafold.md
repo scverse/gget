@@ -21,7 +21,7 @@ Antes de usar `gget alphafold` por primera vez:
 
    Recomendación: siga con `conda update -qy conda` para actualizar *conda* a la última versión.
 
-3. Corre `gget setup alphafold` / `gget.setup("alphafold")` (ver también [`gget setup`](setup.md)). Al ejecutar `gget setup alphafold` / `gget.setup("alphafold")` se descargará e instalará la última versión de AlphaFold2 alojada en el [AlphaFold GitHub Repo](https://github.com/deepmind/alphafold). Puede volver a ejecutar este comando en cualquier momento para actualizar el software cuando hay una nueva versión de AlphaFold.
+3. Corre `gget setup alphafold` / `gget.setup("alphafold")` (ver también [`gget setup`](setup.md)). Al ejecutar `gget setup alphafold` / `gget.setup("alphafold")` se descargará e instalará AlphaFold v2.3.2 desde el [AlphaFold GitHub Repo](https://github.com/deepmind/alphafold), junto con su dependencia faltante `biopython`.
 
 **Parámetro posicional**\
 `sequence`\
