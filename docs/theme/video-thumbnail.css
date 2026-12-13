@@ -12,18 +12,18 @@ a[href^="https://www.youtube.com/watch"]:has(> img)::after {
 	position: absolute;
 	top: 50%;
 	left: 50%;
-	width: 72px;
-	height: 72px;
+	width: clamp(56px, 20%, 110px);
+	aspect-ratio: 1;
 	transform: translate(-50%, -50%);
 	border-radius: 50%;
 	background:
-		rgba(0, 0, 0, 0.6)
-		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E")
-		no-repeat center / 44px 44px;
+		rgba(210, 210, 210, 0.75)
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9.5 6.5v11l8.5-5.5z'/%3E%3C/svg%3E")
+		no-repeat center / 70% 70%;
 	pointer-events: none;
 	transition: background-color 0.15s ease;
 }
 
 a[href^="https://www.youtube.com/watch"]:has(> img):hover::after {
-	background-color: rgba(0, 0, 0, 0.8);
+	background-color: rgba(190, 190, 190, 0.9);
 }
