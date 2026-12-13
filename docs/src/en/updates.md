@@ -17,8 +17,11 @@
   - When `uv` is available, packages are installed into the Python interpreter running gget.
   - `gget setup alphafold` now installs AlphaFold v2.3.2 (instead of AlphaFold's `main` branch, which no longer installs the `alphafold` package) and adds the missing `biopython` dependency. Resolves [issue 264](https://github.com/scverse/gget/issues/264).
 - [`gget cite`](cite.md): Added an optional "Read online" link next to the AlphaFold Nature DOI.
-- Docs: removed the Google Analytics tag and replaced embedded YouTube videos with thumbnail links.
-- Developer tooling: switched from pre-commit.ci to autofix.ci, switched markdown formatting to panache, and added a 20-minute timeout to the BLAST tests.
+- [`gget search`](search.md): Bound search terms in the gene and transcript SQL queries, preserving partial-match behaviour while preventing terms such as apostrophes from breaking the query.
+- Fixed FASTA parsing when the final header has no sequence: a `ValueError` is now raised instead of returning the previous record's sequence or an invalid sequence value. Blank lines after a header no longer hide a missing sequence.
+- [`gget opentargets`](opentargets.md): Verified compatibility with Open Targets Platform release 26.09 (September 2026). All `gget opentargets` GraphQL queries work unchanged against API 26.9.0 and the returned columns are unchanged; the unit-test fixtures were refreshed for the new data release.
+- Docs: removed the Google Analytics tag and replaced embedded YouTube videos with thumbnail links. The [`gget alphafold`](alphafold.md) demo video is back as a thumbnail link.
+- Developer tooling: switched from pre-commit.ci to autofix.ci, switched markdown formatting to panache, and added a 20-minute timeout to the BLAST tests. Unit tests were updated for upstream data changes (COSMIC v105, DIAMOND float tolerance, cBioPortal, Ensembl), the live BLAST nt test is skipped unless `GGET_TEST_LIVE_BLAST` is set, and ELM tests skip when the ELM database is unavailable.
 
 **Version ≥ 0.30.8** (Jun 28, 2026):
 
