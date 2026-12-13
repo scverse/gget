@@ -16,7 +16,7 @@
 - [`gget setup`](setup.md):
   - Cuando `uv` está disponible, los paquetes se instalan en el intérprete de Python que ejecuta gget.
   - `gget setup alphafold` ahora instala AlphaFold v2.3.2 (en lugar de la rama `main` de AlphaFold, que ya no instala el paquete `alphafold`) y añade la dependencia `biopython` que faltaba. Resuelve el [issue 264](https://github.com/scverse/gget/issues/264).
-- [`gget cite`](cite.md): Se añadió un enlace opcional "Read online" junto al DOI de Nature de AlphaFold.
+- Documentación de [`gget alphafold`](alphafold.md): Se añadió un enlace opcional "Read online" junto al DOI de Nature de AlphaFold en las Referencias.
 - [`gget search`](search.md): Se vincularon los términos de búsqueda en las consultas SQL de genes y transcritos, preservando el comportamiento de coincidencia parcial mientras se evita que términos como apóstrofes rompan la consulta.
 - Se corrigió el análisis de FASTA cuando el encabezado final no tiene secuencia: ahora se lanza un `ValueError` en lugar de devolver la secuencia del registro anterior o un valor de secuencia inválido. Las líneas en blanco después de un encabezado ya no ocultan una secuencia faltante.
 - [`gget opentargets`](opentargets.md): Verificada la compatibilidad con la versión 26.09 de Open Targets Platform (septiembre de 2026). Todas las consultas GraphQL de `gget opentargets` funcionan sin cambios contra la API 26.9.0 y las columnas devueltas no han cambiado; los fixtures de las pruebas unitarias fueron actualizados para la nueva versión de datos.
