@@ -6,6 +6,23 @@
 
 **Versión ≥ 0.30.9** (XXX XX, 2026):
 
+- [`gget search`](search.md): `mysql-connector-python` (con licencia GPL) ahora es una dependencia opcional. **Instálalo con `gget setup search` o `pip install 'gget[search]'` antes de usar `gget search`**; gget lanza un error claro con estas instrucciones si falta.
+- [`gget seq`](seq.md): Las secuencias nucleotídicas de los transcritos ahora son la secuencia del transcrito empalmado (cDNA) en lugar de la secuencia genómica abarcada por el transcrito (exones e intrones). Esto también aplica a los transcritos devueltos con `isoforms=True`. Los IDs de genes siguen devolviendo la secuencia genómica. Resuelve el [issue 187](https://github.com/scverse/gget/issues/187).
+- [`gget info`](info.md):
+  - Los IDs de genes de NCBI, sinónimos y descripciones se obtienen de NCBI E-utilities en lugar de raspando el sitio web de NCBI Gene, que ya no devolvía estos campos.
+  - Los IDs de exones y traducciones se buscan sin la opción `expand` de Ensembl, que Ensembl ahora rechaza para estos IDs.
+- Las solicitudes a la API REST de Ensembl (`gget info`, `gget seq` y otros) ahora usan `https`, ya que Ensembl rechaza las solicitudes `http` simples. Resuelve el [issue 287](https://github.com/scverse/gget/issues/287).
+- Las consultas REST de Ensembl y otros ahora reintentan en errores transitorios del servidor (HTTP 429/5xx, conexiones interrumpidas).
+- [`gget setup`](setup.md):
+  - Cuando `uv` está disponible, los paquetes se instalan en el intérprete de Python que ejecuta gget.
+  - `gget setup alphafold` ahora instala AlphaFold v2.3.2 (en lugar de la rama `main` de AlphaFold, que ya no instala el paquete `alphafold`) y añade la dependencia `biopython` que faltaba. Resuelve el [issue 264](https://github.com/scverse/gget/issues/264).
+- [`gget cite`](cite.md): Se añadió un enlace opcional "Read online" junto al DOI de Nature de AlphaFold.
+- [`gget search`](search.md): Se vincularon los términos de búsqueda en las consultas SQL de genes y transcritos, preservando el comportamiento de coincidencia parcial mientras se evita que términos como apóstrofes rompan la consulta.
+- Se corrigió el análisis de FASTA cuando el encabezado final no tiene secuencia: ahora se lanza un `ValueError` en lugar de devolver la secuencia del registro anterior o un valor de secuencia inválido. Las líneas en blanco después de un encabezado ya no ocultan una secuencia faltante.
+- [`gget opentargets`](opentargets.md): Verificada la compatibilidad con la versión 26.09 de Open Targets Platform (septiembre de 2026). Todas las consultas GraphQL de `gget opentargets` funcionan sin cambios contra la API 26.9.0 y las columnas devueltas no han cambiado; los fixtures de las pruebas unitarias fueron actualizados para la nueva versión de datos.
+- Documentación: se eliminó la etiqueta de Google Analytics y se reemplazaron los videos de YouTube incrustados con enlaces de miniatura. El video de demostración de [`gget alphafold`](alphafold.md) vuelve como un enlace de miniatura.
+- Herramientas de desarrollo: se cambió de pre-commit.ci a autofix.ci, se cambió el formato de markdown a panache, y se añadió un tiempo límite de 20 minutos a las pruebas de BLAST. Las pruebas unitarias se actualizaron para cambios de datos upstream (COSMIC v105, tolerancia flotante de DIAMOND, cBioPortal, Ensembl), la prueba en vivo de BLAST nt se omite a menos que `GGET_TEST_LIVE_BLAST` esté configurado, y las pruebas de ELM se omiten cuando la base de datos ELM no está disponible.
+
 **Versión ≥ 0.30.8** (28 de junio de 2026):
 
 - [`gget g2p`](g2p.md): Ahora es suficiente con `gene` o `--uniprot_id` — el que falte se resuelve a través de UniProt y se almacena en caché. Gene→UniProt selecciona la entrada canónica revisada humana de Swiss-Prot; la resolución y sus limitaciones se registran. El par canónico **siempre** se añade al inicio del resultado como columnas `gene_name` / `uniprot_id` (y se almacena en `df.attrs`), por lo que el esquema de salida es invariante independientemente del modo de entrada. Los sitios de llamada existentes siguen funcionando.
