@@ -371,3 +371,129 @@ class TestNcbiGeneInfo(unittest.TestCase):
         with patch("gget.gget_info.requests.get", return_value=self._response({}, status_code=500)):
             with self.assertRaises(RuntimeError):
                 _get_ncbi_gene_info("ENSG00000187272")
+
+
+def _fake_ensembl_lookup(records):
+    """Return a fake post_query that answers Ensembl lookup/id requests from `records`."""
+
+    def fake_post(server, endpoint, query):
+        return {i: dict(records[i]) for i in query["ids"] if i in records}
+
+    return fake_post
+
+
+class TestInfoPdbAndTranslations(unittest.TestCase):
+    """Network-free tests for the PDB IDs and translation columns of gget info."""
+
+    _GENES = {
+        gene_id: {
+            "id": gene_id,
+            "version": 1,
+            "object_type": "Gene",
+            "species": "homo_sapiens",
+            "display_name": name,
+        }
+        for gene_id, name in [
+            ("ENSG00000000001", "GENEA"),
+            ("ENSG00000000002", "GENEB"),
+            ("ENSG00000000003", "GENEC"),
+        ]
+    }
+
+    _PDB_IDS = {
+        "ENSG00000000001": ["1ABC", "2ABC"],
+        "ENSG00000000002": None,
+        "ENSG00000000003": ["3XYZ"],
+    }
+
+    def _run_info_pdb(self, get_pdb_ids, **kwargs):
+        from unittest.mock import patch
+
+        with (
+            patch("gget.gget_info.post_query", side_effect=_fake_ensembl_lookup(self._GENES)),
+            patch("gget.gget_info.get_pdb_ids", side_effect=get_pdb_ids),
+            patch(
+                "gget.gget_info._get_ncbi_gene_info",
+                side_effect=lambda ens_id: (f"ncbi_{ens_id[-1]}", f"description {ens_id[-1]}", None),
+            ),
+        ):
+            return info(list(self._GENES), uniprot=False, pdb=True, verbose=False, **kwargs)
+
+    def test_pdb_ids_for_three_ids(self):
+        for ncbi in [False, True]:
+            with self.subTest(ncbi=ncbi):
+                result = self._run_info_pdb(lambda ens_id: self._PDB_IDS[ens_id], ncbi=ncbi)
+
+                self.assertEqual(list(result.index), list(self._GENES))
+                self.assertEqual(result.loc["ENSG00000000001", "pdb_id"], ["1ABC", "2ABC"])
+                self.assertTrue(pd.isna(result.loc["ENSG00000000002", "pdb_id"]))
+                self.assertEqual(result.loc["ENSG00000000003", "pdb_id"], ["3XYZ"])
+                self.assertEqual(list(result["ensembl_gene_name"]), ["GENEA", "GENEB", "GENEC"])
+                if ncbi:
+                    self.assertEqual(list(result["ncbi_gene_id"]), ["ncbi_1", "ncbi_2", "ncbi_3"])
+
+    def test_pdb_failure_keeps_other_ids_and_data(self):
+        def get_pdb_ids(ens_id):
+            if ens_id == "ENSG00000000002":
+                raise RuntimeError("PDBe is down")
+            return self._PDB_IDS[ens_id]
+
+        result = self._run_info_pdb(get_pdb_ids, ncbi=True)
+
+        self.assertEqual(list(result.index), list(self._GENES))
+        self.assertEqual(result.loc["ENSG00000000001", "pdb_id"], ["1ABC", "2ABC"])
+        self.assertTrue(pd.isna(result.loc["ENSG00000000002", "pdb_id"]))
+        self.assertEqual(result.loc["ENSG00000000003", "pdb_id"], ["3XYZ"])
+        self.assertEqual(list(result["ncbi_gene_id"]), ["ncbi_1", "ncbi_2", "ncbi_3"])
+
+    def test_translation_columns_come_from_translation(self):
+        from unittest.mock import patch
+
+        records = {
+            "ENST00000000001": {
+                "id": "ENST00000000001",
+                "version": 3,
+                "object_type": "Transcript",
+                "species": "homo_sapiens",
+                "Exon": [
+                    {"id": "ENSE00000000001", "version": 1, "start": 100, "end": 200},
+                    {"id": "ENSE00000000002", "version": 1, "start": 300, "end": 400},
+                ],
+                # Ensembl returns a transcript's translation as a single dictionary
+                "Translation": {"id": "ENSP00000000001", "version": 2, "start": 150, "end": 350},
+            },
+            "ENST00000000002": {
+                "id": "ENST00000000002",
+                "version": 1,
+                "object_type": "Transcript",
+                "species": "homo_sapiens",
+                "Exon": [{"id": "ENSE00000000003", "version": 1, "start": 500, "end": 600}],
+            },
+            "ENSG00000000001": {
+                "id": "ENSG00000000001",
+                "version": 1,
+                "object_type": "Gene",
+                "species": "homo_sapiens",
+            },
+        }
+
+        with patch("gget.gget_info.post_query", side_effect=_fake_ensembl_lookup(records)):
+            result = info(list(records), ncbi=False, uniprot=False, verbose=False)
+            result_json = info(list(records), ncbi=False, uniprot=False, verbose=False, json=True)
+
+        coding = result.loc["ENST00000000001"]
+        self.assertEqual(coding["all_translations"], ["ENSP00000000001.2"])
+        self.assertEqual(coding["translation_starts"], [150])
+        self.assertEqual(coding["translation_ends"], [350])
+        self.assertEqual(coding["all_exons"], ["ENSE00000000001.1", "ENSE00000000002.1"])
+
+        # No translation (e.g. a non-coding transcript, or a gene) -> no translation values
+        for no_translation in ["ENST00000000002", "ENSG00000000001"]:
+            for col in ["all_translations", "translation_starts", "translation_ends"]:
+                self.assertTrue(pd.isna(result.loc[no_translation, col]), (no_translation, col))
+
+        self.assertEqual(
+            result_json["ENST00000000001"]["all_translations"],
+            [{"translation_id": "ENSP00000000001.2", "translation_start": 150, "translation_end": 350}],
+        )
+        self.assertEqual(result_json["ENST00000000002"]["all_translations"], [])
