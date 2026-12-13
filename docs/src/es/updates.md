@@ -4,7 +4,7 @@
 
 #### *gget* se unió oficialmente a *scverse* el 9 de junio de 2026. 🥳🥳🥳
 
-**Versión ≥ 0.30.9** (XXX XX, 2026):
+**Versión ≥ 0.30.9** (13 de diciembre de 2026):
 
 - [`gget search`](search.md): `mysql-connector-python` (con licencia GPL) ahora es una dependencia opcional. **Instálalo con `gget setup search` o `pip install 'gget[search]'` antes de usar `gget search`**; gget lanza un error claro con estas instrucciones si falta.
 - [`gget seq`](seq.md): Las secuencias nucleotídicas de los transcritos ahora son la secuencia del transcrito empalmado (cDNA) en lugar de la secuencia genómica abarcada por el transcrito (exones e intrones). Esto también aplica a los transcritos devueltos con `isoforms=True`. Los IDs de genes siguen devolviendo la secuencia genómica. Resuelve el [issue 187](https://github.com/scverse/gget/issues/187).
