@@ -166,6 +166,7 @@ from gget.gget_virus import (
     _retry_with_exponential_backoff,
     _save_partial_metadata,
     _stream_copy_fasta,
+    _stream_filter_cached_metadata_from_jsonl,
     _track_failed_operation,
     _unzip_file,
     _validate_datasets_binary,
@@ -179,6 +180,7 @@ from gget.gget_virus import (
     is_sars_cov2_query,
     load_metadata_from_api_reports,
     merge_metadata_csvs,
+    process_cached_download,
     save_command_summary,
     save_genbank_metadata_to_csv,
     save_metadata_to_csv,
@@ -3201,6 +3203,64 @@ class TestVirus(unittest.TestCase, metaclass=from_json(virus_dict, virus)):
             self.assertTrue(os.path.exists(output_path))
             df = pd.read_csv(output_path)
             self.assertEqual(len(df), 0)
+
+    def _make_cached_zip(self, tmpdir, accessions, with_report=True):
+        """Build a tiny NCBI-style cached download ZIP in tmpdir."""
+        zip_path = os.path.join(tmpdir, "cached_download.zip")
+        fasta = "".join(f">{acc} test virus {acc}\nACGTACGTAC\nGGCC\n" for acc in accessions)
+        with zipfile.ZipFile(zip_path, "w") as zf:
+            zf.writestr("ncbi_dataset/data/genomic.fna", fasta)
+            if with_report:
+                report = "".join(
+                    json.dumps(
+                        {
+                            "accession": acc,
+                            "length": 14,
+                            "completeness": "COMPLETE",
+                            "virus": {"organismName": "Test virus", "taxId": 1},
+                            "host": {"organismName": "Homo sapiens", "taxId": 9606},
+                            "isolate": {"name": acc, "collectionDate": "2020-01-01"},
+                            "location": {"geographicLocation": "USA"},
+                            "releaseDate": "2020-02-01",
+                        }
+                    )
+                    + "\n"
+                    for acc in accessions
+                )
+                zf.writestr("ncbi_dataset/data/data_report.jsonl", report)
+        return zip_path
+
+    def _assert_one_record_per_line(self, jsonl_path, accessions):
+        with open(jsonl_path, encoding="utf-8") as f:
+            lines = [line for line in f.read().split("\n") if line.strip()]
+        self.assertEqual(len(lines), len(accessions))
+        self.assertEqual([json.loads(line)["accession"] for line in lines], accessions)
+
+        metadata_dict, total_records, _ = _stream_filter_cached_metadata_from_jsonl(jsonl_path)
+        self.assertEqual(total_records, len(accessions))
+        self.assertEqual(sorted(metadata_dict), sorted(accessions))
+
+    def test_process_cached_download_writes_one_record_per_line(self):
+        """The cached metadata JSONL built from data_report.jsonl has one JSON record per line."""
+        accessions = ["OK000001.1", "OK000002.1", "OK000003.1"]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            zip_path = self._make_cached_zip(tmpdir, accessions)
+            fasta_path, jsonl_path, success = process_cached_download(zip_path, virus_type="test")
+
+            self.assertTrue(success)
+            self.assertTrue(fasta_path.endswith("genomic.fna"))
+            self.assertTrue(jsonl_path.endswith("_cached_metadata_internal.jsonl"))
+            self._assert_one_record_per_line(jsonl_path, accessions)
+
+    def test_process_cached_download_fasta_fallback_writes_one_record_per_line(self):
+        """Without data_report.jsonl, the FASTA-header metadata JSONL also has one record per line."""
+        accessions = ["OK000001.1", "OK000002.1", "OK000003.1"]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            zip_path = self._make_cached_zip(tmpdir, accessions, with_report=False)
+            _, jsonl_path, success = process_cached_download(zip_path, virus_type="test")
+
+            self.assertTrue(success)
+            self._assert_one_record_per_line(jsonl_path, accessions)
 
 
 if __name__ == "__main__":
