@@ -6,706 +6,106 @@
             "gene_id": "ENSG00000244734"
         },
         "expected_result": [
-            [
-               "UBERON:0001017",
-               "central nervous system",
-               18.13,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0002616",
-               "regional part of brain",
-               15.85,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "BGEE:0000000",
-               "anatomical entity and cellular component",
-               19.69,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0002530",
-               "gland",
-               18.02,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0013702",
-               "body proper",
-               24.62,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0009854",
-               "digestive tract diverticulum",
-               19.94,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0002416",
-               "integumental system",
-               25.87,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0000992",
-               "ovary",
-               20.93,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000014",
-               "zone of skin",
-               17.95,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000072",
-               "proximo-distal subdivision of respiratory tract",
-               26.62,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0001013",
-               "adipose tissue",
-               15.98,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000459",
-               "uterine wall",
-               17.43,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000483",
-               "epithelium",
-               25.32,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0001276",
-               "epithelium of stomach",
-               25.22,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0000383",
-               "musculature of body",
-               21.31,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0003833",
-               "abdominal segment muscle",
-               25.74,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0002190",
-               "subcutaneous adipose tissue",
-               18.88,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000061",
-               "anatomical structure",
-               18.62,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0003984",
-               "uterine tube infundibulum",
-               21.64,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0003296",
-               "gland of diencephalon",
-               15.85,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "CL:0000988",
-               "hematopoietic cell",
-               34.82,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0002107",
-               "liver",
-               24.48,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0013768",
-               "great vessel of heart",
-               45.06,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0000992",
-               "ovary",
-               15.25,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000467",
-               "anatomical system",
-               20.96,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000970",
-               "eye",
-               42.01,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0010890",
-               "pelvic complex muscle",
-               23.49,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0002416",
-               "integumental system",
-               16.36,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000468",
-               "multicellular organism",
-               27.94,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0001378",
-               "rectus femoris",
-               23.84,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0001890",
-               "forebrain",
-               18.13,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0001375",
-               "semitendinosus",
-               22.34,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0001801",
-               "anterior segment of eyeball",
-               51.28,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0000165",
-               "mouth",
-               25.6,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0002616",
-               "regional part of brain",
-               14.41,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0003309",
-               "floor plate of diencephalon",
-               19.35,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0004572",
-               "arterial system",
-               45.06,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0003133",
-               "reproductive organ",
-               17.59,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000916",
-               "abdomen",
-               18.59,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000467",
-               "anatomical system",
-               23.37,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0000029",
-               "lymph node",
-               25.04,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0001739",
-               "laryngeal cartilage",
-               21.89,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000990",
-               "reproductive system",
-               21.24,
-               "low",
-               "expressed"
-            ],
-            [
-               "UBERON:0000483",
-               "epithelium",
-               21.38,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0002199",
-               "integument",
-               18.17,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000468",
-               "multicellular organism",
-               26.59,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0001199",
-               "mucosa of stomach",
-               24.51,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0007625",
-               "pigment epithelium of eye",
-               33.9,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0001630",
-               "muscle organ",
-               17.52,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0002416",
-               "integumental system",
-               17.95,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0002020",
-               "gray matter",
-               17.97,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "CL:0000766",
-               "myeloid leukocyte",
-               27.18,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0000072",
-               "proximo-distal subdivision of respiratory tract",
-               16.94,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "CL:0002320",
-               "connective tissue cell",
-               23.9,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0010153",
-               "rumen papilla",
-               26.03,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000915",
-               "thoracic segment of trunk",
-               18.89,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0001295",
-               "endometrium",
-               24.72,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0001062",
-               "anatomical entity",
-               21.14,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000465",
-               "material anatomical entity",
-               23.29,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0001460",
-               "arm",
-               26.68,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000465",
-               "material anatomical entity",
-               15.83,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0002462",
-               "erector spinae muscle group",
-               22.15,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0005281",
-               "ventricular system of central nervous system",
-               32.47,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0002416",
-               "integumental system",
-               19.06,
-               "low",
-               "expressed"
-            ],
-            [
-               "UBERON:0000465",
-               "material anatomical entity",
-               21.86,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0001017",
-               "central nervous system",
-               20.99,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0001911",
-               "mammary gland",
-               22.31,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0004121",
-               "ectoderm-derived structure",
-               32.29,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0000383",
-               "musculature of body",
-               19.25,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000978",
-               "leg",
-               23.44,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0010314",
-               "structure with developmental contribution from neural crest",
-               18.13,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000995",
-               "uterus",
-               18.89,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0001295",
-               "endometrium",
-               21.85,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0003929",
-               "digestive tract epithelium",
-               27.9,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0003101",
-               "male organism",
-               21.24,
-               "low",
-               "expressed"
-            ],
-            [
-               "UBERON:0001911",
-               "mammary gland",
-               22.31,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0007271",
-               "appendage musculature",
-               25.17,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0001016",
-               "nervous system",
-               14.41,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000467",
-               "anatomical system",
-               20.39,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0018254",
-               "skeletal musculature",
-               17.95,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0007367",
-               "surface of tongue",
-               25.09,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0007362",
-               "omasum",
-               21.54,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0001801",
-               "anterior segment of eyeball",
-               51.28,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0003101",
-               "male organism",
-               21.24,
-               "low",
-               "expressed"
-            ],
-            [
-               "UBERON:0000392",
-               "longissimus muscle",
-               33.04,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "CL:0011115",
-               "precursor cell",
-               27.18,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0000992",
-               "ovary",
-               26.21,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0002075",
-               "viscus",
-               18.7,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000033",
-               "head",
-               30.13,
-               "high",
-               "expressed"
-            ],
-            [
-               "BGEE:0000000",
-               "anatomical entity and cellular component",
-               15.83,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000483",
-               "epithelium",
-               31.33,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0003897",
-               "axial muscle",
-               33.04,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0001015",
-               "musculature",
-               23.21,
-               "low",
-               "expressed"
-            ],
-            [
-               "UBERON:0002190",
-               "subcutaneous adipose tissue",
-               18.88,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000995",
-               "uterus",
-               21.08,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0000203",
-               "pallium",
-               25.67,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0002365",
-               "exocrine gland",
-               20.99,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "CL:0002174",
-               "follicular cell of ovary",
-               27.08,
-               "high",
-               "not_expressed"
-            ],
-            [
-               "UBERON:0000081",
-               "metanephros",
-               43.51,
-               "high",
-               "expressed"
-            ],
-            [
-               "UBERON:0000019",
-               "camera-type eye",
-               51.28,
-               "high",
-               "expressed"
-            ]
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.99, "high", "expressed"],
+            ["CL:0000988", "hematopoietic cell", 99.99, "high", "expressed"],
+            ["CL:0000766", "myeloid leukocyte", 99.99, "high", "expressed"],
+            ["UBERON:0001474", "bone element", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["CL:0000738", "leukocyte", 99.99, "high", "expressed"],
+            ["CL:0000766", "myeloid leukocyte", 99.99, "high", "expressed"],
+            ["UBERON:0001474", "bone element", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.99, "high", "expressed"],
+            ["CL:0000000", "cell", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["CL:0000738", "leukocyte", 99.99, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.99, "high", "expressed"],
+            ["CL:0000988", "hematopoietic cell", 99.99, "high", "expressed"],
+            ["CL:0000219", "motile cell", 99.99, "high", "expressed"],
+            ["CL:0000763", "myeloid cell", 99.99, "high", "expressed"],
+            ["CL:0000766", "myeloid leukocyte", 99.99, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.99, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.99, "high", "expressed"],
+            ["CL:0002371", "somatic cell", 99.99, "high", "expressed"],
+            ["CL:0000219", "motile cell", 99.99, "high", "expressed"],
+            ["CL:0000763", "myeloid cell", 99.99, "high", "expressed"],
+            ["UBERON:0002371", "bone marrow", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.99, "high", "expressed"],
+            ["UBERON:0002106", "spleen", 99.99, "high", "expressed"],
+            ["CL:0000738", "leukocyte", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["CL:0000988", "hematopoietic cell", 99.99, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.99, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.99, "high", "expressed"],
+            ["CL:0000766", "myeloid leukocyte", 99.99, "high", "expressed"],
+            ["UBERON:0002371", "bone marrow", 99.99, "high", "expressed"],
+            ["CL:0000763", "myeloid cell", 99.99, "high", "expressed"],
+            ["CL:0002371", "somatic cell", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["CL:0000219", "motile cell", 99.99, "high", "expressed"],
+            ["UBERON:0005057", "immune organ", 99.99, "high", "expressed"],
+            ["CL:0000988", "hematopoietic cell", 99.99, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["CL:0000219", "motile cell", 99.99, "high", "expressed"],
+            ["CL:0000763", "myeloid cell", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["CL:0000000", "cell", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["UBERON:0001474", "bone element", 99.99, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.99, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["UBERON:0002371", "bone marrow", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["CL:0002371", "somatic cell", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["UBERON:0005173", "abdominal segment element", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.99, "high", "expressed"],
+            ["CL:0000000", "cell", 99.99, "high", "expressed"],
+            ["CL:0000738", "leukocyte", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.98, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.98, "high", "expressed"],
+            ["UBERON:0002390", "hematopoietic system", 99.98, "high", "expressed"],
+            ["UBERON:0002390", "hematopoietic system", 99.98, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.98, "high", "expressed"],
+            ["UBERON:0002390", "hematopoietic system", 99.98, "high", "expressed"],
+            ["UBERON:0002390", "hematopoietic system", 99.98, "high", "expressed"],
+            ["UBERON:0002390", "hematopoietic system", 99.97, "high", "expressed"],
+            ["UBERON:0000477", "anatomical cluster", 99.97, "high", "expressed"],
+            ["UBERON:0002113", "kidney", 99.97, "high", "expressed"],
+            ["UBERON:0000081", "metanephros", 99.97, "high", "expressed"],
+            ["UBERON:0001008", "renal system", 99.97, "high", "expressed"],
+            ["UBERON:0002371", "bone marrow", 99.97, "high", "expressed"],
+            ["UBERON:0002390", "hematopoietic system", 99.97, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.97, "high", "expressed"]
         ]
     },
     "test_bgee_orthologs": {
@@ -714,482 +114,125 @@
             "gene_id": "ENSOARG00000019163"
         },
         "expected_result": [
-            [
-                "ENSCHIG00000017796",
-                "LOC102175876",
-                9925,
-                "Capra",
-                "hircus"
-            ],
-            [
-                "ENSBTAG00000037644",
-                "HBB",
-                9913,
-                "Bos",
-                "taurus"
-            ],
-            [
-                "ENSCHIG00000017796",
-                "LOC102175876",
-                9925,
-                "Capra",
-                "hircus"
-            ],
-            [
-                "ENSSSCG00000014725",
-                "HBB",
-                9823,
-                "Sus",
-                "scrofa"
-            ],
-            [
-                "ENSSSCG00000014727",
-                "LOC100515788",
-                9823,
-                "Sus",
-                "scrofa"
-            ],
-            [
-                "ENSBTAG00000037644",
-                "HBB",
-                9913,
-                "Bos",
-                "taurus"
-            ],
-            [
-                "ENSCHIG00000017796",
-                "LOC102175876",
-                9925,
-                "Capra",
-                "hircus"
-            ],
-            [
-                "ENSCAFG00000030286",
-                "LOC609402",
-                9615,
-                "Canis",
-                "lupus familiaris"
-            ],
-            [
-                "ENSFCAG00000038029",
-                "LOC101098159",
-                9685,
-                "Felis",
-                "catus"
-            ],
-            [
-                "ENSECAG00000010020",
-                "LOC100068926",
-                9796,
-                "Equus",
-                "caballus"
-            ],
-            [
-                "ENSECAG00000030768",
-                "GLNB2",
-                9796,
-                "Equus",
-                "caballus"
-            ],
-            [
-                "ENSSSCG00000014725",
-                "HBB",
-                9823,
-                "Sus",
-                "scrofa"
-            ],
-            [
-                "ENSSSCG00000014727",
-                "LOC100515788",
-                9823,
-                "Sus",
-                "scrofa"
-            ],
-            [
-                "ENSBTAG00000037644",
-                "HBB",
-                9913,
-                "Bos",
-                "taurus"
-            ],
-            [
-                "ENSCHIG00000017796",
-                "LOC102175876",
-                9925,
-                "Capra",
-                "hircus"
-            ],
-            [
-                "108407212",
-                "LOC108407212",
-                9974,
-                "Manis",
-                "javanica"
-            ],
-            [
-                "108407213",
-                "LOC108407213",
-                9974,
-                "Manis",
-                "javanica"
-            ],
-            [
-                "108407214",
-                "LOC108407214",
-                9974,
-                "Manis",
-                "javanica"
-            ],
-            [
-                "ENSCAFG00000030286",
-                "LOC609402",
-                9615,
-                "Canis",
-                "lupus familiaris"
-            ],
-            [
-                "ENSFCAG00000038029",
-                "LOC101098159",
-                9685,
-                "Felis",
-                "catus"
-            ],
-            [
-                "ENSECAG00000010020",
-                "LOC100068926",
-                9796,
-                "Equus",
-                "caballus"
-            ],
-            [
-                "ENSECAG00000030768",
-                "GLNB2",
-                9796,
-                "Equus",
-                "caballus"
-            ],
-            [
-                "ENSSSCG00000014725",
-                "HBB",
-                9823,
-                "Sus",
-                "scrofa"
-            ],
-            [
-                "ENSSSCG00000014727",
-                "LOC100515788",
-                9823,
-                "Sus",
-                "scrofa"
-            ],
-            [
-                "ENSBTAG00000037644",
-                "HBB",
-                9913,
-                "Bos",
-                "taurus"
-            ],
-            [
-                "ENSCHIG00000017796",
-                "LOC102175876",
-                9925,
-                "Capra",
-                "hircus"
-            ],
-            [
-                "108407212",
-                "LOC108407212",
-                9974,
-                "Manis",
-                "javanica"
-            ],
-            [
-                "108407213",
-                "LOC108407213",
-                9974,
-                "Manis",
-                "javanica"
-            ],
-            [
-                "108407214",
-                "LOC108407214",
-                9974,
-                "Manis",
-                "javanica"
-            ],
-            [
-                "100037217",
-                "XB5745823.L",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "100381042",
-                "hbg2.S",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "108701506",
-                "LOC108701506",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "108702026",
-                "XB5745823.L",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "108702417",
-                "LOC108702417",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "108702418",
-                "LOC108702418",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "108703093",
-                "LOC108703093",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "108703094",
-                "LOC108703094",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "379431",
-                "hbd.S",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "397871",
-                "hbb2",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "447111",
-                "hbe1.L",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "734881",
-                "hbb1",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "ENSXETG00000025667",
-                "hbg1",
-                8364,
-                "Xenopus",
-                "tropicalis"
-            ],
-            [
-                "ENSCAFG00000030286",
-                "LOC609402",
-                9615,
-                "Canis",
-                "lupus familiaris"
-            ],
-            [
-                "ENSFCAG00000038029",
-                "LOC101098159",
-                9685,
-                "Felis",
-                "catus"
-            ],
-            [
-                "ENSECAG00000010020",
-                "LOC100068926",
-                9796,
-                "Equus",
-                "caballus"
-            ],
-            [
-                "ENSECAG00000030768",
-                "GLNB2",
-                9796,
-                "Equus",
-                "caballus"
-            ],
-            [
-                "ENSSSCG00000014725",
-                "HBB",
-                9823,
-                "Sus",
-                "scrofa"
-            ],
-            [
-                "ENSSSCG00000014727",
-                "LOC100515788",
-                9823,
-                "Sus",
-                "scrofa"
-            ],
-            [
-                "ENSBTAG00000037644",
-                "HBB",
-                9913,
-                "Bos",
-                "taurus"
-            ],
-            [
-                "ENSCHIG00000017796",
-                "LOC102175876",
-                9925,
-                "Capra",
-                "hircus"
-            ],
-            [
-                "108407212",
-                "LOC108407212",
-                9974,
-                "Manis",
-                "javanica"
-            ],
-            [
-                "108407213",
-                "LOC108407213",
-                9974,
-                "Manis",
-                "javanica"
-            ],
-            [
-                "108407214",
-                "LOC108407214",
-                9974,
-                "Manis",
-                "javanica"
-            ],
-            [
-                "100037217",
-                "XB5745823.L",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "100381042",
-                "hbg2.S",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "108701506",
-                "LOC108701506",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "108702026",
-                "XB5745823.L",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "108702417",
-                "LOC108702417",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "108702418",
-                "LOC108702418",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "108703093",
-                "LOC108703093",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "108703094",
-                "LOC108703094",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "379431",
-                "hbd.S",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "397871",
-                "hbb2",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "447111",
-                "hbe1.L",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "734881",
-                "hbb1",
-                8355,
-                "Xenopus",
-                "laevis"
-            ],
-            [
-                "ENSXETG00000025667",
-                "hbg1",
-                8364,
-                "Xenopus",
-                "tropicalis"
-            ],
-            [
-                "ENSAMXG00000016420",
-                "",
-                7994,
-                "Astyanax",
-                "mexicanus"
-            ],
-            [
-                "ENSAMXG00000016437",
-                "HBE1",
-                7994,
-                "Astyanax",
-                "mexicanus"
-            ]
+            ["ENSCHIG00000017796", "", 9925, "Capra", "hircus"],
+            ["ENSBTAG00000037644", "", 9913, "Bos", "taurus"],
+            ["ENSCHIG00000017796", "", 9925, "Capra", "hircus"],
+            ["ENSSSCG00000014725", "HBB", 9823, "Sus", "scrofa"],
+            ["ENSSSCG00000014727", "", 9823, "Sus", "scrofa"],
+            ["ENSBTAG00000037644", "", 9913, "Bos", "taurus"],
+            ["ENSCHIG00000017796", "", 9925, "Capra", "hircus"],
+            ["ENSSSCG00000014725", "HBB", 9823, "Sus", "scrofa"],
+            ["ENSSSCG00000014727", "", 9823, "Sus", "scrofa"],
+            ["ENSBTAG00000037644", "", 9913, "Bos", "taurus"],
+            ["ENSCHIG00000017796", "", 9925, "Capra", "hircus"],
+            ["108407212", "LOC108407212", 9974, "Manis", "javanica"],
+            ["ENSG00000223609", "HBD", 9606, "Homo", "sapiens"],
+            ["ENSG00000244734", "HBB", 9606, "Homo", "sapiens"],
+            ["ENSMUSG00000052305", "Hbb-bs", 10090, "Mus", "musculus"],
+            ["ENSMUSG00000073940", "Hbb-bt", 10090, "Mus", "musculus"],
+            ["ENSSSCG00000014725", "HBB", 9823, "Sus", "scrofa"],
+            ["ENSSSCG00000014727", "", 9823, "Sus", "scrofa"],
+            ["ENSBTAG00000037644", "", 9913, "Bos", "taurus"],
+            ["ENSCHIG00000017796", "", 9925, "Capra", "hircus"],
+            ["ENSOCUG00000000568", "", 9986, "Oryctolagus", "cuniculus"],
+            ["ENSCPOG00000001523", "", 10141, "Cavia", "porcellus"],
+            ["ENSGGOG00000021936", "HBD", 9593, "Gorilla", "gorilla"],
+            ["ENSGGOG00000028344", "", 9593, "Gorilla", "gorilla"],
+            ["ENSGGOG00000043805", "HBB", 9593, "Gorilla", "gorilla"],
+            ["ENSPPAG00000019351", "HBB", 9597, "Pan", "paniscus"],
+            ["ENSPPAG00000029670", "HBD", 9597, "Pan", "paniscus"],
+            ["ENSPTRG00000003238", "HBD", 9598, "Pan", "troglodytes"],
+            ["ENSPTRG00000040047", "HBB", 9598, "Pan", "troglodytes"],
+            ["ENSCSAG00000004264", "HBB", 60711, "Chlorocebus", "sabaeus"],
+            ["ENSCSAG00000004265", "HBD", 60711, "Chlorocebus", "sabaeus"],
+            ["108407212", "LOC108407212", 9974, "Manis", "javanica"],
+            ["ENSRNOG00000047098", "Hbbl1", 10116, "Rattus", "norvegicus"],
+            ["ENSG00000223609", "HBD", 9606, "Homo", "sapiens"],
+            ["ENSG00000244734", "HBB", 9606, "Homo", "sapiens"],
+            ["ENSMUSG00000052305", "Hbb-bs", 10090, "Mus", "musculus"],
+            ["ENSMUSG00000073940", "Hbb-bt", 10090, "Mus", "musculus"],
+            ["ENSSSCG00000014725", "HBB", 9823, "Sus", "scrofa"],
+            ["ENSSSCG00000014727", "", 9823, "Sus", "scrofa"],
+            ["ENSBTAG00000037644", "", 9913, "Bos", "taurus"],
+            ["ENSCHIG00000017796", "", 9925, "Capra", "hircus"],
+            ["ENSOCUG00000000568", "", 9986, "Oryctolagus", "cuniculus"],
+            ["ENSCPOG00000001523", "", 10141, "Cavia", "porcellus"],
+            ["ENSGGOG00000021936", "HBD", 9593, "Gorilla", "gorilla"],
+            ["ENSGGOG00000028344", "", 9593, "Gorilla", "gorilla"],
+            ["ENSGGOG00000043805", "HBB", 9593, "Gorilla", "gorilla"],
+            ["ENSPPAG00000019351", "HBB", 9597, "Pan", "paniscus"],
+            ["ENSPPAG00000029670", "HBD", 9597, "Pan", "paniscus"],
+            ["ENSPTRG00000003238", "HBD", 9598, "Pan", "troglodytes"],
+            ["ENSPTRG00000040047", "HBB", 9598, "Pan", "troglodytes"],
+            ["ENSCSAG00000004264", "HBB", 60711, "Chlorocebus", "sabaeus"],
+            ["ENSCSAG00000004265", "HBD", 60711, "Chlorocebus", "sabaeus"],
+            ["108407212", "LOC108407212", 9974, "Manis", "javanica"],
+            ["ENSRNOG00000047098", "Hbbl1", 10116, "Rattus", "norvegicus"],
+            ["100037217", "XB5745823.L", 8355, "Xenopus", "laevis"],
+            ["100381042", "hbg2.S", 8355, "Xenopus", "laevis"],
+            ["108701506", "LOC108701506", 8355, "Xenopus", "laevis"],
+            ["108702417", "LOC108702417", 8355, "Xenopus", "laevis"],
+            ["108702418", "LOC108702418", 8355, "Xenopus", "laevis"],
+            ["108703093", "LOC108703093", 8355, "Xenopus", "laevis"],
+            ["108703094", "LOC108703094", 8355, "Xenopus", "laevis"],
+            ["379431", "hbd.S", 8355, "Xenopus", "laevis"],
+            ["397871", "hbb2", 8355, "Xenopus", "laevis"],
+            ["447111", "hbe1.L", 8355, "Xenopus", "laevis"],
+            ["734881", "hbb1", 8355, "Xenopus", "laevis"],
+            ["ENSXETG00000025667", "hbg1", 8364, "Xenopus", "tropicalis"],
+            ["ENSXETG00000045178", "hbd", 8364, "Xenopus", "tropicalis"],
+            ["ENSG00000223609", "HBD", 9606, "Homo", "sapiens"],
+            ["ENSG00000244734", "HBB", 9606, "Homo", "sapiens"],
+            ["ENSMUSG00000052305", "Hbb-bs", 10090, "Mus", "musculus"],
+            ["ENSMUSG00000073940", "Hbb-bt", 10090, "Mus", "musculus"],
+            ["ENSDARG00000089087", "hbba1", 7955, "Danio", "rerio"],
+            ["ENSDARG00000097238", "ba1l", 7955, "Danio", "rerio"],
+            ["ENSSSCG00000014725", "HBB", 9823, "Sus", "scrofa"],
+            ["ENSSSCG00000014727", "", 9823, "Sus", "scrofa"],
+            ["ENSBTAG00000037644", "", 9913, "Bos", "taurus"],
+            ["ENSCHIG00000017796", "", 9925, "Capra", "hircus"],
+            ["ENSOCUG00000000568", "", 9986, "Oryctolagus", "cuniculus"],
+            ["ENSCPOG00000001523", "", 10141, "Cavia", "porcellus"],
+            ["ENSGGOG00000021936", "HBD", 9593, "Gorilla", "gorilla"],
+            ["ENSGGOG00000028344", "", 9593, "Gorilla", "gorilla"],
+            ["ENSGGOG00000043805", "HBB", 9593, "Gorilla", "gorilla"],
+            ["ENSPPAG00000019351", "HBB", 9597, "Pan", "paniscus"],
+            ["ENSPPAG00000029670", "HBD", 9597, "Pan", "paniscus"],
+            ["ENSPTRG00000003238", "HBD", 9598, "Pan", "troglodytes"],
+            ["ENSPTRG00000040047", "HBB", 9598, "Pan", "troglodytes"],
+            ["ENSCSAG00000004264", "HBB", 60711, "Chlorocebus", "sabaeus"],
+            ["ENSCSAG00000004265", "HBD", 60711, "Chlorocebus", "sabaeus"],
+            ["108407212", "LOC108407212", 9974, "Manis", "javanica"],
+            ["ENSRNOG00000047098", "Hbbl1", 10116, "Rattus", "norvegicus"],
+            ["100037217", "XB5745823.L", 8355, "Xenopus", "laevis"],
+            ["100381042", "hbg2.S", 8355, "Xenopus", "laevis"],
+            ["108701506", "LOC108701506", 8355, "Xenopus", "laevis"],
+            ["108702417", "LOC108702417", 8355, "Xenopus", "laevis"],
+            ["108702418", "LOC108702418", 8355, "Xenopus", "laevis"],
+            ["108703093", "LOC108703093", 8355, "Xenopus", "laevis"],
+            ["108703094", "LOC108703094", 8355, "Xenopus", "laevis"],
+            ["379431", "hbd.S", 8355, "Xenopus", "laevis"],
+            ["397871", "hbb2", 8355, "Xenopus", "laevis"],
+            ["447111", "hbe1.L", 8355, "Xenopus", "laevis"],
+            ["734881", "hbb1", 8355, "Xenopus", "laevis"],
+            ["ENSXETG00000025667", "hbg1", 8364, "Xenopus", "tropicalis"],
+            ["ENSXETG00000045178", "hbd", 8364, "Xenopus", "tropicalis"],
+            ["118216917", "ba1l", 7936, "Anguilla", "anguilla"],
+            ["ENSAMXG00000016420", "", 7994, "Astyanax", "mexicanus"],
+            ["ENSAMXG00000016437", "HBE1", 7994, "Astyanax", "mexicanus"],
+            ["ENSAMXG00000043907", "BA1L", 7994, "Astyanax", "mexicanus"],
+            ["ENSELUG00000022039", "HBB", 8010, "Esox", "lucius"],
+            ["ENSELUG00000023879", "", 8010, "Esox", "lucius"],
+            ["ENSELUG00000027383", "HBB", 8010, "Esox", "lucius"],
+            ["ENSSSAG00000045065", "HBB1", 8030, "Salmo", "salar"],
+            ["ENSSSAG00000048536", "", 8030, "Salmo", "salar"],
+            ["ENSSSAG00000065233", "", 8030, "Salmo", "salar"],
+            ["ENSPREG00000007465", "", 8081, "Poecilia", "reticulata"],
+            ["ENSPREG00000007627", "", 8081, "Poecilia", "reticulata"],
+            ["ENSACLG00000007738", "HBE1", 8154, "Astatotilapia", "calliptera"],
+            ["ENSACLG00000016316", "HBE1", 8154, "Astatotilapia", "calliptera"],
+            ["ENSACLG00000016626", "HBE1", 8154, "Astatotilapia", "calliptera"],
+            ["ENSNBRG00000012180", "ba1l", 32507, "Neolamprologus", "brichardi"]
         ]
     },
     "test_error_bgee_expression_no_exist": {
@@ -1223,706 +266,106 @@
             "gene_id": ["ENSG00000244734", "ENSG00000188536"]
         },
         "expected_result": [
-            [
-                "UBERON:0001017",
-                "central nervous system",
-                92.15,
-                "high",
-                "expressed"
-            ],
-            [
-              "UBERON:0002616",
-              "regional part of brain",
-              79.01,
-              "high",
-              "expressed"
-            ],
-            [
-              "BGEE:0000000",
-              "anatomical entity and cellular component",
-              89.12,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0002530",
-              "gland",
-              78.42,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0013702",
-              "body proper",
-              90.53,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0009854",
-              "digestive tract diverticulum",
-              90.42,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0002416",
-              "integumental system",
-              89.76,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000992",
-              "ovary",
-              93.84,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000014",
-              "zone of skin",
-              93.04,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000072",
-              "proximo-distal subdivision of respiratory tract",
-              89.26,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001013",
-              "adipose tissue",
-              87.24,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000459",
-              "uterine wall",
-              91.88,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000483",
-              "epithelium",
-              92.96,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001276",
-              "epithelium of stomach",
-              93.28,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000383",
-              "musculature of body",
-              93.12,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0003833",
-              "abdominal segment muscle",
-              94.77,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0002190",
-              "subcutaneous adipose tissue",
-              88.51,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000061",
-              "anatomical structure",
-              92.6,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0003984",
-              "uterine tube infundibulum",
-              91.54,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0003296",
-              "gland of diencephalon",
-              79.01,
-              "high",
-              "expressed"
-            ],
-            [
-              "CL:0000988",
-              "hematopoietic cell",
-              87.97,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0002107",
-              "liver",
-              87.39,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0013768",
-              "great vessel of heart",
-              89.29,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000992",
-              "ovary",
-              93.74,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000467",
-              "anatomical system",
-              89.14,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000970",
-              "eye",
-              89.23,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0010890",
-              "pelvic complex muscle",
-              92.81,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0002416",
-              "integumental system",
-              86.66,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000468",
-              "multicellular organism",
-              90.38,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001378",
-              "rectus femoris",
-              94.84,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001890",
-              "forebrain",
-              92.15,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001375",
-              "semitendinosus",
-              92.71,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001801",
-              "anterior segment of eyeball",
-              88.9,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000165",
-              "mouth",
-              92.88,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0002616",
-              "regional part of brain",
-              92.58,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0003309",
-              "floor plate of diencephalon",
-              93.87,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0004572",
-              "arterial system",
-              89.29,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0003133",
-              "reproductive organ",
-              91.76,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000916",
-              "abdomen",
-              91.21,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000467",
-              "anatomical system",
-              90.65,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000029",
-              "lymph node",
-              91.03,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001739",
-              "laryngeal cartilage",
-              89.87,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000990",
-              "reproductive system",
-              90.7,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000483",
-              "epithelium",
-              94.15,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0002199",
-              "integument",
-              90.78,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000468",
-              "multicellular organism",
-              86.65,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001199",
-              "mucosa of stomach",
-              94.57,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0007625",
-              "pigment epithelium of eye",
-              89.52,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001630",
-              "muscle organ",
-              94.4,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0002416",
-              "integumental system",
-              93.04,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0002020",
-              "gray matter",
-              94.52,
-              "high",
-              "expressed"
-            ],
-            [
-              "CL:0000766",
-              "myeloid leukocyte",
-              90.77,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000072",
-              "proximo-distal subdivision of respiratory tract",
-              91.6,
-              "high",
-              "expressed"
-            ],
-            [
-              "CL:0002320",
-              "connective tissue cell",
-              91.04,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0010153",
-              "rumen papilla",
-              95.38,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000915",
-              "thoracic segment of trunk",
-              92.4,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001295",
-              "endometrium",
-              92.48,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001062",
-              "anatomical entity",
-              91.2,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000465",
-              "material anatomical entity",
-              90.66,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001460",
-              "arm",
-              94.97,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000465",
-              "material anatomical entity",
-              87.12,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0002462",
-              "erector spinae muscle group",
-              93.35,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0005281",
-              "ventricular system of central nervous system",
-              93.9,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0002416",
-              "integumental system",
-              89.57,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000465",
-              "material anatomical entity",
-              90.97,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001017",
-              "central nervous system",
-              92.23,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001911",
-              "mammary gland",
-              91.16,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0004121",
-              "ectoderm-derived structure",
-              90.99,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000383",
-              "musculature of body",
-              94.64,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000978",
-              "leg",
-              92.73,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0010314",
-              "structure with developmental contribution from neural crest",
-              92.15,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000995",
-              "uterus",
-              95.6,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001295",
-              "endometrium",
-              93.72,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0003929",
-              "digestive tract epithelium",
-              94.13,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0003101",
-              "male organism",
-              90.7,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001911",
-              "mammary gland",
-              91.16,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0007271",
-              "appendage musculature",
-              93.99,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001016",
-              "nervous system",
-              92.58,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000467",
-              "anatomical system",
-              90.72,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0018254",
-              "skeletal musculature",
-              94.21,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0007367",
-              "surface of tongue",
-              95.15,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0007362",
-              "omasum",
-              92.49,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001801",
-              "anterior segment of eyeball",
-              88.9,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0003101",
-              "male organism",
-              90.7,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000392",
-              "longissimus muscle",
-              87.36,
-              "high",
-              "expressed"
-            ],
-            [
-              "CL:0011115",
-              "precursor cell",
-              90.77,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000992",
-              "ovary",
-              91.62,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0002075",
-              "viscus",
-              90.47,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000033",
-              "head",
-              91.49,
-              "high",
-              "expressed"
-            ],
-            [
-              "BGEE:0000000",
-              "anatomical entity and cellular component",
-              87.12,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000483",
-              "epithelium",
-              91.49,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0003897",
-              "axial muscle",
-              87.36,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0001015",
-              "musculature",
-              92.66,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0002190",
-              "subcutaneous adipose tissue",
-              88.51,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000995",
-              "uterus",
-              93.29,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000203",
-              "pallium",
-              91.81,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0002365",
-              "exocrine gland",
-              86.67,
-              "high",
-              "expressed"
-            ],
-            [
-              "CL:0002174",
-              "follicular cell of ovary",
-              91.39,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000081",
-              "metanephros",
-              87.11,
-              "high",
-              "expressed"
-            ],
-            [
-              "UBERON:0000019",
-              "camera-type eye",
-              88.9,
-              "high",
-              "expressed"
-            ]
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["UBERON:0000178", "blood", 100.0, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.99, "high", "expressed"],
+            ["CL:0000988", "hematopoietic cell", 99.99, "high", "expressed"],
+            ["CL:0000766", "myeloid leukocyte", 99.99, "high", "expressed"],
+            ["UBERON:0001474", "bone element", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["CL:0000738", "leukocyte", 99.99, "high", "expressed"],
+            ["CL:0000766", "myeloid leukocyte", 99.99, "high", "expressed"],
+            ["UBERON:0001474", "bone element", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.99, "high", "expressed"],
+            ["CL:0000000", "cell", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["CL:0000738", "leukocyte", 99.99, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.99, "high", "expressed"],
+            ["CL:0000988", "hematopoietic cell", 99.99, "high", "expressed"],
+            ["CL:0000219", "motile cell", 99.99, "high", "expressed"],
+            ["CL:0000763", "myeloid cell", 99.99, "high", "expressed"],
+            ["CL:0000766", "myeloid leukocyte", 99.99, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.99, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.99, "high", "expressed"],
+            ["CL:0002371", "somatic cell", 99.99, "high", "expressed"],
+            ["CL:0000219", "motile cell", 99.99, "high", "expressed"],
+            ["CL:0000763", "myeloid cell", 99.99, "high", "expressed"],
+            ["UBERON:0002371", "bone marrow", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.99, "high", "expressed"],
+            ["UBERON:0002106", "spleen", 99.99, "high", "expressed"],
+            ["CL:0000738", "leukocyte", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["CL:0000988", "hematopoietic cell", 99.99, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.99, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.99, "high", "expressed"],
+            ["CL:0000766", "myeloid leukocyte", 99.99, "high", "expressed"],
+            ["UBERON:0002371", "bone marrow", 99.99, "high", "expressed"],
+            ["CL:0000763", "myeloid cell", 99.99, "high", "expressed"],
+            ["CL:0002371", "somatic cell", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["CL:0000219", "motile cell", 99.99, "high", "expressed"],
+            ["UBERON:0005057", "immune organ", 99.99, "high", "expressed"],
+            ["CL:0000988", "hematopoietic cell", 99.99, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["CL:0000219", "motile cell", 99.99, "high", "expressed"],
+            ["CL:0000763", "myeloid cell", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["CL:0000000", "cell", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["UBERON:0001474", "bone element", 99.99, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.99, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["UBERON:0002371", "bone marrow", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["CL:0002371", "somatic cell", 99.99, "high", "expressed"],
+            ["CL:0011115", "precursor cell", 99.99, "high", "expressed"],
+            ["UBERON:0005173", "abdominal segment element", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.99, "high", "expressed"],
+            ["CL:0000000", "cell", 99.99, "high", "expressed"],
+            ["CL:0000738", "leukocyte", 99.99, "high", "expressed"],
+            ["CL:0000576", "monocyte", 99.99, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.98, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.98, "high", "expressed"],
+            ["UBERON:0002390", "hematopoietic system", 99.98, "high", "expressed"],
+            ["UBERON:0002390", "hematopoietic system", 99.98, "high", "expressed"],
+            ["UBERON:0000178", "blood", 99.98, "high", "expressed"],
+            ["UBERON:0002390", "hematopoietic system", 99.98, "high", "expressed"],
+            ["UBERON:0002390", "hematopoietic system", 99.98, "high", "expressed"],
+            ["UBERON:0002390", "hematopoietic system", 99.97, "high", "expressed"],
+            ["UBERON:0000477", "anatomical cluster", 99.97, "high", "expressed"],
+            ["UBERON:0002113", "kidney", 99.97, "high", "expressed"],
+            ["UBERON:0000081", "metanephros", 99.97, "high", "expressed"],
+            ["UBERON:0001008", "renal system", 99.97, "high", "expressed"],
+            ["UBERON:0002371", "bone marrow", 99.97, "high", "expressed"],
+            ["UBERON:0002390", "hematopoietic system", 99.97, "high", "expressed"],
+            ["CL:0000842", "mononuclear cell", 99.97, "high", "expressed"]
         ]
     }
 }
