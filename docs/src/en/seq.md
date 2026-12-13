@@ -5,6 +5,7 @@
 # gget seq 🧬
 
 Fetch nucleotide or amino acid sequence(s) of a gene (and all its isoforms) or a transcript by Ensembl ID.\
+Nucleotide sequences of genes are genomic (exons and introns); nucleotide sequences of transcripts are spliced transcript sequences (cDNA).\
 Return format: FASTA.
 
 **Positional argument**\

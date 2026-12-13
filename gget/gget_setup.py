@@ -32,7 +32,9 @@ ELM_INTDOMAINS_TSV = os.path.join(ELM_FILES, "elm_interaction_domains.tsv")
 
 ## Variables for alphafold module
 ALPHAFOLD_GIT_REPO = "https://github.com/deepmind/alphafold"
-ALPHAFOLD_GIT_REPO_VERSION = "main"  # Get version currently hosted on main branch
+# Pinned to the last AlphaFold 2 release: AlphaFold's main branch no longer installs the
+# 'alphafold' package with pip (issue #264)
+ALPHAFOLD_GIT_REPO_VERSION = "v2.3.2"
 PDBFIXER_GIT_REPO = "https://github.com/openmm/pdbfixer.git"
 # Unique ID to name temporary jackhmmer folder
 UUID = "fcb45c67-8b27-4156-bbd8-9d11512babf2"
@@ -275,6 +277,7 @@ def setup(module: str, verbose: bool = True, out: str | None = None) -> None:
         # Core AlphaFold dependencies (Colab/CPU friendly set)
         alphafold_deps = [
             "absl-py>=2.1,<3",
+            "biopython>=1.79",  # alphafold.common.protein imports Bio.PDB
             "dm-haiku<=0.0.12",  # dont upgrade to avoid clash with jax
             "dm-tree>=0.1.8",
             "filelock>=3.12",
