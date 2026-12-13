@@ -1,5 +1,8 @@
 import json
 import math
+import os
+import subprocess
+import sys
 import unittest
 
 import pandas as pd
@@ -47,3 +50,36 @@ class TestDiamond(
     metaclass=from_json(diamond_dict, diamond, {"assert_equal_float_tolerant": _assert_equal_float_tolerant}),
 ):
     pass  # all tests are loaded from JSON
+
+
+class TestDiamondStdout(unittest.TestCase):
+    def test_cli_json_output_is_valid_json(self):
+        """`gget diamond` (JSON is the default output) must print only JSON to standard output.
+
+        The DIAMOND version check used to let the binary's version line
+        (e.g. 'diamond version 2.1.8') through to standard output, so piping
+        the results into another tool got invalid JSON.
+        """
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        env = dict(os.environ)
+        env["PYTHONPATH"] = repo_root + os.pathsep + env.get("PYTHONPATH", "")
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "gget",
+                "diamond",
+                "GGETISAWESQME",
+                "-ref",
+                "GGETISAWESQMEELVISISALIVE",
+            ],
+            capture_output=True,
+            text=True,
+            cwd=repo_root,
+            env=env,
+            check=True,
+        )
+        self.assertNotIn("diamond version", result.stdout)
+        results = json.loads(result.stdout)
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0]["query_accession"], "Seq0")

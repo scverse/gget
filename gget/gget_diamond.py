@@ -173,13 +173,20 @@ def diamond(
     if verbose:
         logger.info("Creating DIAMOND database and initiating alignment...")
 
-    # Step 1: Check diamond version
+    # Step 1: Check diamond version (this verifies that the binary loads).
+    # Capture stdout so the version line does not end up in gget's own standard output,
+    # which may be JSON or CSV results that the user pipes into another tool.
     version_cmd = [diamond_bin, "version"]
-    with subprocess.Popen(version_cmd, stderr=subprocess.PIPE) as process:
-        stderr = process.stderr.read().decode("utf-8")
+    with subprocess.Popen(version_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as process:
+        version_stdout, version_stderr = process.communicate()
+        stderr = version_stderr.decode("utf-8")
         if stderr:
             sys.stderr.write(stderr)
-    if process.wait() != 0:
+    if process.returncode == 0 and verbose:
+        version_line = version_stdout.decode("utf-8", errors="replace").strip()
+        if version_line:
+            logger.info(version_line)
+    if process.returncode != 0:
         # The version check is the first time we invoke the binary, so a missing
         # shared library shows up here. Translate to actionable instructions.
         diagnosis = diagnose_binary_load_error(stderr, "diamond")

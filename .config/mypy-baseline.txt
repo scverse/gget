@@ -428,7 +428,6 @@ gget/gget_diamond.py:0: error: Item "list[str]" of "str | list[str]" has no attr
 gget/gget_diamond.py:0: error: Item "list[str]" of "str | list[str]" has no attribute "replace"  [union-attr]
 gget/gget_diamond.py:0: error: Item "None" of "IO[bytes] | None" has no attribute "read"  [union-attr]
 gget/gget_diamond.py:0: error: Item "None" of "IO[bytes] | None" has no attribute "read"  [union-attr]
-gget/gget_diamond.py:0: error: Item "None" of "IO[bytes] | None" has no attribute "read"  [union-attr]
 gget/gget_cosmic.py:0: error: Missing return statement  [return]
 gget/gget_cosmic.py:0: error: Unsupported operand types for + ("Series[str]" and "str")  [operator]
 gget/gget_cosmic.py:0: error: Unsupported operand types for + ("Series[bool]" and "Series[str]")  [operator]
