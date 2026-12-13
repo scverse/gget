@@ -22,7 +22,7 @@ class TestSearchParameters(unittest.TestCase):
         for id_type in ("gene", "transcript"):
             with (
                 self.subTest(id_type=id_type),
-                patch("gget.gget_search.sql.connect"),
+                patch("mysql.connector.connect"),
                 patch("gget.gget_search.pd.read_sql", return_value=results) as read_sql,
                 patch("gget.gget_search.find_latest_ens_rel", return_value=110),
                 patch("gget.gget_search.find_nv_kingdom", return_value=None),
