@@ -3021,6 +3021,107 @@ class TestVirus(unittest.TestCase, metaclass=from_json(virus_dict, virus)):
             # Empty metadata should not raise - function completes gracefully
             save_metadata_to_csv([], [], output_path)
 
+    def test_save_metadata_to_csv_fills_columns_from_api_report(self):
+        """Columns read from the API report (organism, submitters, isolate, dates, lineage) are filled."""
+        # Shaped like a report from NCBI's REST API (snake_case field names)
+        api_report = {
+            "accession": "OQ291490.1",
+            "length": 29782,
+            "completeness": "COMPLETE",
+            "source_database": "GenBank",
+            "release_date": "2023-01-20T00:00:00Z",
+            "is_annotated": True,
+            "is_lab_host": False,
+            "virus": {
+                "organism_name": "Severe acute respiratory syndrome coronavirus 2",
+                "tax_id": 2697049,
+                "lineage": [
+                    {"name": "Viruses", "tax_id": 10239},
+                    {"name": "Riboviria", "tax_id": 2559587},
+                    {"name": "Betacoronavirus", "tax_id": 694002},
+                ],
+                "pangolin_classification": "BA.5.2.1",
+            },
+            "host": {
+                "organism_name": "Homo sapiens",
+                "tax_id": 9606,
+                "lineage": [{"name": "Eukaryota", "tax_id": 2759}],
+            },
+            "isolate": {
+                "name": "SARS-CoV-2/human/USA/CA-CDC-QDX123/2022",
+                "collection_date": "2022-12-28",
+                "source": ["nasopharyngeal swab"],
+            },
+            "location": {"geographic_location": "USA: California", "geographic_region": "North America"},
+            "submitter": {
+                "names": ["Smith,J.", "Doe,A."],
+                "affiliation": "Centers for Disease Control and Prevention",
+                "country": "USA",
+            },
+        }
+        metadata_dict = load_metadata_from_api_reports([api_report])
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = os.path.join(tmpdir, "metadata.csv")
+            save_metadata_to_csv(list(metadata_dict.values()), [], output_path)
+            row = pd.read_csv(output_path).iloc[0]
+
+        self.assertEqual(row["Organism Name"], "Severe acute respiratory syndrome coronavirus 2")
+        self.assertEqual(row["Submitters"], "Smith,J., Doe,A.")
+        self.assertEqual(row["Organization"], "Centers for Disease Control and Prevention")
+        self.assertEqual(row["Submitter Country"], "USA")
+        self.assertEqual(row["Isolate"], "SARS-CoV-2/human/USA/CA-CDC-QDX123/2022")
+        self.assertEqual(row["Sample Name"], "SARS-CoV-2/human/USA/CA-CDC-QDX123/2022")
+        self.assertEqual(row["Collection Date"], "2022-12-28")
+        self.assertEqual(row["Virus Lineage"], "Viruses; Riboviria; Betacoronavirus")
+        self.assertEqual(row["Host"], "Homo sapiens")
+        self.assertEqual(row["Release date"], "2023-01-20")
+
+    def test_save_metadata_to_csv_fills_columns_from_cached_metadata(self):
+        """The metadata dict built from a cached download (no raw host dict) also fills these columns."""
+        # Shaped like the dicts process_cached_download builds from data_report.jsonl
+        cached_metadata = {
+            "accession": "PP123456.1",
+            "length": 1701,
+            "completeness": "complete",
+            "virusName": "Influenza A virus",
+            "virusLineage": "Viruses; Riboviria; Alphainfluenzavirus",
+            "virusTaxId": 11320,
+            "hostName": "Gallus gallus",
+            "hostTaxId": 9031,
+            "isolateName": "A/chicken/Iowa/22-001/2022",
+            "isolate": {"collectionDate": "2022-03-01", "source": None},
+            "location": "USA: Iowa",
+            "region": "North America",
+            "releaseDate": "2022-04-01T00:00:00Z",
+            "sourceDatabase": "GenBank",
+            "submitterName": ["Lee,K."],
+            "submitterCountry": "USA",
+            "submitterInstitution": "USDA",
+        }
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = os.path.join(tmpdir, "metadata.csv")
+            save_metadata_to_csv([cached_metadata], [], output_path)
+            row = pd.read_csv(output_path).iloc[0]
+
+            genbank_path = os.path.join(tmpdir, "genbank_metadata.csv")
+            save_genbank_metadata_to_csv({"PP123456.1": {**cached_metadata, "genbank_data": {}}}, genbank_path)
+            genbank_row = pd.read_csv(genbank_path).iloc[0]
+
+        self.assertEqual(row["Organism Name"], "Influenza A virus")
+        self.assertEqual(row["Submitters"], "Lee,K.")
+        self.assertEqual(row["Organization"], "USDA")
+        self.assertEqual(row["Submitter Country"], "USA")
+        self.assertEqual(row["Isolate"], "A/chicken/Iowa/22-001/2022")
+        self.assertEqual(row["Sample Name"], "A/chicken/Iowa/22-001/2022")
+        self.assertEqual(row["Collection Date"], "2022-03-01")
+        self.assertEqual(row["Virus Lineage"], "Viruses; Riboviria; Alphainfluenzavirus")
+        self.assertEqual(row["Host"], "Gallus gallus")
+        self.assertEqual(genbank_row["Submitters"], "Lee,K.")
+        self.assertEqual(genbank_row["Organization"], "USDA")
+        self.assertEqual(genbank_row["Submitter Country"], "USA")
+
     # =========================================================================
     # PARSE GENBANK XML TESTS
     # =========================================================================
