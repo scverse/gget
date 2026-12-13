@@ -4,7 +4,7 @@
 
 #### *gget* officially became part of [*scverse*](https://scverse.org/) on June 9, 2026. 🥳🥳🥳
 
-**Version ≥ 0.30.9** (XXX XX, 2026):
+**Version ≥ 0.30.9** (Dec 13, 2026):
 
 - [`gget search`](search.md): `mysql-connector-python` (GPL-licensed) is now an optional dependency. **Install it with `gget setup search` or `pip install 'gget[search]'` before using `gget search`**; gget raises a clear error with these instructions if it is missing.
 - [`gget seq`](seq.md): Nucleotide sequences of transcripts are now the spliced transcript sequence (cDNA) instead of the genomic sequence spanned by the transcript (exons and introns). This also applies to the transcripts returned with `isoforms=True`. Gene IDs still return the genomic sequence. Resolves [issue 187](https://github.com/scverse/gget/issues/187).
