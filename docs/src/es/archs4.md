@@ -48,6 +48,7 @@ gget archs4 ACE2
 # Python
 gget.archs4("ACE2")
 ```
+
 &rarr; Produce los 100 genes más correlacionados con el gen ACE2:
 
   | gene_symbol | pearson_correlation |
@@ -65,6 +66,7 @@ gget archs4 -w tissue ACE2
 # Python
 gget.archs4("ACE2", which="tissue")
 ```
+
 &rarr; Produce la expresión tisular de ACE2 (por defecto, se utilizan datos humanos):
 
   | id                                                           | min      | q1       | median   | q3       | max      |
@@ -86,6 +88,6 @@ Si utiliza `gget archs4` en una publicación, favor de citar los siguientes art�
 
 - Luebbert, L., & Pachter, L. (2023). Efficient querying of genomic reference databases with gget. Bioinformatics. [https://doi.org/10.1093/bioinformatics/btac836](https://doi.org/10.1093/bioinformatics/btac836)
 
-- Lachmann A, Torre D, Keenan AB, Jagodnik KM, Lee HJ, Wang L, Silverstein MC, Ma’ayan A. Massive mining of publicly available RNA-seq data from human and mouse. Nature Communications 9. Article number: 1366 (2018), doi:10.1038/s41467-018-03751-6
+- Lachmann A, Torre D, Keenan AB, Jagodnik KM, Lee HJ, Wang L, Silverstein MC, Ma'ayan A. Massive mining of publicly available RNA-seq data from human and mouse. Nature Communications 9. Article number: 1366 (2018), doi:10.1038/s41467-018-03751-6
 
 - Bray NL, Pimentel H, Melsted P and Pachter L, Near optimal probabilistic RNA-seq quantification, Nature Biotechnology 34, p 525--527 (2016). [https://doi.org/10.1038/nbt.3519](https://doi.org/10.1038/nbt.3519)

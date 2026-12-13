@@ -16,7 +16,7 @@ Antes de usar `gget cellxgene` por primera vez, corre `gget setup cellxgene` / `
 `-g` `--gene`\
 Str o lista de genes de interés o ID(s) tipo Ensembl. Por defecto: None (ninguno).\
 Atención: Utilice la bandera `-e / --ensembl` (Python: `ensembl=True`) cuando ingrese ID(s) tipo Ensembl.\
-Atención: ¡Los símbolos de genes distinguen mayúsculas y minúsculas! Usa la capitalización canónica al pasar símbolos de genes; p. ej., ‘PAX7’ (humano), ‘Pax7’ (ratón).\
+Atención: ¡Los símbolos de genes distinguen mayúsculas y minúsculas! Usa la capitalización canónica al pasar símbolos de genes; p. ej., 'PAX7' (humano), 'Pax7' (ratón).\
 Ver https://cellxgene.cziscience.com/gene-expression para ejemplos de genes.
 
 `-cv` `--census_version`\
@@ -118,6 +118,7 @@ adata = gget.cellxgene(
 )
 adata
 ```
+
 &rarr; Produce un objeto AnnData que contiene la matriz de recuentos de scRNAseq de los genes ACE2, ABCA1 y SLC5A1 en 3322 células secretoras de mucosidad y neuroendocrinas pulmonares humanas y sus metadatos correspondientes.
 
 <br/><br/>
@@ -138,6 +139,7 @@ df = gget.cellxgene(
 )
 df
 ```
+
 &rarr; Produce solo los metadatos de los conjuntos de datos de ENSMUSG00000015405 (ACE2), los cuales corresponden a células pulmonares murinas.
 
 Ver también: [https://chanzuckerberg.github.io/cellxgene-census/notebooks/api_demo/census_gget_demo.html](https://chanzuckerberg.github.io/cellxgene-census/notebooks/api_demo/census_gget_demo.html)

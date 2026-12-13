@@ -58,6 +58,7 @@ gget blast MKWMFKEDHSLEHRCVESAKIRAKYPDRVPVIVEKVSGSQIVDIDKRKYLVPSDITVAQFMWIIRKRIQ
 # Python
 gget.blast("MKWMFKEDHSLEHRCVESAKIRAKYPDRVPVIVEKVSGSQIVDIDKRKYLVPSDITVAQFMWIIRKRIQLPSEKAIFLFVDKTVPQSR")
 ```
+
 &rarr; Returns the BLAST result of the sequence of interest. `gget blast` automatically detects this sequence as an amino acid sequence and therefore sets the BLAST program to *blastp* with database *nr*.
 
   | Description                                       | Scientific Name              | Common Name | Taxid  | Max Score | Total Score | Query Cover | ... |
@@ -75,6 +76,7 @@ gget blast fasta.fa
 # Python
 gget.blast("fasta.fa")
 ```
+
 &rarr; Returns the BLAST results of the first sequence contained in the fasta.fa file.
 
 #### [More examples](https://github.com/pachterlab/gget_examples)
