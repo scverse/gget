@@ -343,15 +343,15 @@ gget.virus(
 
 `gget virus` guarda los resultados en la carpeta de salida especificada (por defecto: `./gget_virus_output/{virus}_{timestamp}/`). Los archivos de salida estándar son:
 
-  | Archivo                             | Descripción                                                                             |
-  | ----------------------------------- | --------------------------------------------------------------------------------------- |
-  | `{virus}_sequences.fasta`           | Secuencias nucleotídicas en formato FASTA                                               |
-  | `{virus}_metadata.csv`              | Metadatos de todas las secuencias en formato CSV                                        |
-  | `{virus}_metadata.jsonl`            | Metadatos en formato JSONL (un objeto JSON por línea)                                   |
-  | `{virus}_genbank_metadata.csv`      | Metadatos detallados de GenBank (solo cuando se usa `-g` o se habilita automáticamente) |
-  | `{virus}_genbank_metadata_full.xml` | Volcado XML completo de GenBank (solo cuando se usa `-g`)                               |
-  | `{virus}_genbank_metadata_full.csv` | Volcado CSV completo de GenBank - formato XML legible (solo cuando se usa `-g`)         |
-  | `command_summary.txt`               | Resumen de ejecución con estadísticas, archivos de salida y errores                     |
+| Archivo                             | Descripción                                                                             |
+| ----------------------------------- | --------------------------------------------------------------------------------------- |
+| `{virus}_sequences.fasta`           | Secuencias nucleotídicas en formato FASTA                                               |
+| `{virus}_metadata.csv`              | Metadatos de todas las secuencias en formato CSV                                        |
+| `{virus}_metadata.jsonl`            | Metadatos en formato JSONL (un objeto JSON por línea)                                   |
+| `{virus}_genbank_metadata.csv`      | Metadatos detallados de GenBank (solo cuando se usa `-g` o se habilita automáticamente) |
+| `{virus}_genbank_metadata_full.xml` | Volcado XML completo de GenBank (solo cuando se usa `-g`)                               |
+| `{virus}_genbank_metadata_full.csv` | Volcado CSV completo de GenBank - formato XML legible (solo cuando se usa `-g`)         |
+| `command_summary.txt`               | Resumen de ejecución con estadísticas, archivos de salida y errores                     |
 
 ### Archivo de resumen de comando
 

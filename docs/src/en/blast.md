@@ -61,10 +61,10 @@ gget.blast("MKWMFKEDHSLEHRCVESAKIRAKYPDRVPVIVEKVSGSQIVDIDKRKYLVPSDITVAQFMWIIRKRI
 
 &rarr; Returns the BLAST result of the sequence of interest. `gget blast` automatically detects this sequence as an amino acid sequence and therefore sets the BLAST program to *blastp* with database *nr*.
 
-  | Description                                       | Scientific Name              | Common Name | Taxid  | Max Score | Total Score | Query Cover | ... |
-  | ------------------------------------------------- | ---------------------------- | ----------- | ------ | --------- | ----------- | ----------- | --- |
-  | PREDICTED: gamma-aminobutyric acid receptor-as... | Colobus angolensis palliatus | NaN         | 336983 | 180       | 180         | 100%        | ... |
-  | . . .                                             | . . .                        | . . .       | . . .  | . . .     | . . .       | . . .       | ... |
+| Description                                       | Scientific Name              | Common Name | Taxid  | Max Score | Total Score | Query Cover | ... |
+| ------------------------------------------------- | ---------------------------- | ----------- | ------ | --------- | ----------- | ----------- | --- |
+| PREDICTED: gamma-aminobutyric acid receptor-as... | Colobus angolensis palliatus | NaN         | 336983 | 180       | 180         | 100%        | ... |
+| . . .                                             | . . .                        | . . .       | . . .  | . . .     | . . .       | . . .       | ... |
 
 <br/><br/>
 **BLAST from .fa or .txt file:**

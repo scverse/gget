@@ -73,10 +73,10 @@ gget.search(["gaba", "gamma-aminobutyric"], "homo_sapiens")
 ```
 &rarr; Regresa todos los genes que contienen al menos una de las palabras de búsqueda en su nombre o descripción de Ensembl/referencia externa:
 
-  | ensembl_id      | gene_name | ensembl_description                                                                | ext_ref_description                            | biotype        | url                                                                    |
-  | --------------- | --------- | ---------------------------------------------------------------------------------- | ---------------------------------------------- | -------------- | ---------------------------------------------------------------------- |
-  | ENSG00000034713 | GABARAPL2 | GABA type A receptor associated protein like 2 [Source:HGNC Symbol;Acc:HGNC:13291] | GABA type A receptor associated protein like 2 | protein_coding | https://uswest.ensembl.org/homo_sapiens/Gene/Summary?g=ENSG00000034713 |
-  | . . .           | . . .     | . . .                                                                              | . . .                                          | . . .          | . . .                                                                  |
+| ensembl_id      | gene_name | ensembl_description                                                                | ext_ref_description                            | biotype        | url                                                                    |
+| --------------- | --------- | ---------------------------------------------------------------------------------- | ---------------------------------------------- | -------------- | ---------------------------------------------------------------------- |
+| ENSG00000034713 | GABARAPL2 | GABA type A receptor associated protein like 2 [Source:HGNC Symbol;Acc:HGNC:13291] | GABA type A receptor associated protein like 2 | protein_coding | https://uswest.ensembl.org/homo_sapiens/Gene/Summary?g=ENSG00000034713 |
+| . . .           | . . .     | . . .                                                                              | . . .                                          | . . .          | . . .                                                                  |
 
 #### [Más ejemplos](https://github.com/pachterlab/gget_examples)
 

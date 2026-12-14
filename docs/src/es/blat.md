@@ -45,9 +45,9 @@ gget.blat("MKWMFKEDHSLEHRCVESAKIRAKYPDRVPVIVEKVSGSQIVDIDKRKYLVPSDITVAQFMWIIRKRIQ
 
 &rarr; Produce los resultados de BLAT para el ensamblaje taeGut2 (pinzón cebra). En este ejemplo, `gget blat` automáticamente detecta esta secuencia como una secuencia de aminoácidos y, por lo tanto, establece el tipo de secuencia (`--seqtype`) como *proteína*.
 
-  | genome  | query_size | aligned_start | aligned_end | matches | mismatches | %_aligned | ... |
-  | ------- | ---------- | ------------- | ----------- | ------- | ---------- | --------- | --- |
-  | taeGut2 | 88         | 12            | 88          | 77      | 0          | 87.5      | ... |
+| genome  | query_size | aligned_start | aligned_end | matches | mismatches | %_aligned | ... |
+| ------- | ---------- | ------------- | ----------- | ------- | ---------- | --------- | --- |
+| taeGut2 | 88         | 12            | 88          | 77      | 0          | 87.5      | ... |
 
 #### [Màs ejemplos](https://github.com/pachterlab/gget_examples)
 

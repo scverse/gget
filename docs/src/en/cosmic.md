@@ -45,15 +45,15 @@ Creates a modified version of the COSMIC database for use with [`gget mutate`](m
 'cancer' (default), 'cancer_example', 'census', 'resistance', 'cell_line', 'genome_screen', or 'targeted_screen'\
 Type of COSMIC database to download:
 
-  | cosmic_project  | Description                                                           | Notes                                                                              | Size   |
-  | --------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------ |
-  | cancer          | Cancer Mutation Census (CMC) (most commonly used COSMIC mutation set) | Only available for GRCh37. Most feature-rich schema (takes the longest to search). | 2 GB   |
-  | cancer_example  | Example CMC subset provided for testing and demonstration             | Downloadable without a COSMIC account. Minimal dataset.                            | 2.5 MB |
-  | census          | COSMIC census of curated somatic mutations in known cancer genes      | Smaller curated set of known cancer drivers.                                       | 630 MB |
-  | resistance      | Mutations associated with drug resistance                             | Helpful for pharmacogenomics research.                                             | 1.6 MB |
-  | cell_line       | Cell Lines Project mutation data                                      | Sample metadata often available.                                                   | 2.7 GB |
-  | genome_screen   | Mutations from genome screening efforts                               | Includes less curated data, good for large-scale screens.                          |        |
-  | targeted_screen | Mutations from targeted screening panels                              | Focused panel datasets, good for clinical settings.                                |        |
+| cosmic_project  | Description                                                           | Notes                                                                              | Size   |
+| --------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------ |
+| cancer          | Cancer Mutation Census (CMC) (most commonly used COSMIC mutation set) | Only available for GRCh37. Most feature-rich schema (takes the longest to search). | 2 GB   |
+| cancer_example  | Example CMC subset provided for testing and demonstration             | Downloadable without a COSMIC account. Minimal dataset.                            | 2.5 MB |
+| census          | COSMIC census of curated somatic mutations in known cancer genes      | Smaller curated set of known cancer drivers.                                       | 630 MB |
+| resistance      | Mutations associated with drug resistance                             | Helpful for pharmacogenomics research.                                             | 1.6 MB |
+| cell_line       | Cell Lines Project mutation data                                      | Sample metadata often available.                                                   | 2.7 GB |
+| genome_screen   | Mutations from genome screening efforts                               | Includes less curated data, good for large-scale screens.                          |        |
+| targeted_screen | Mutations from targeted screening panels                              | Focused panel datasets, good for clinical settings.                                |        |
 
 `-cv` `--cosmic_version`\
 Version of the COSMIC database. Default: None -> Defaults to latest version.
@@ -115,11 +115,11 @@ gget.cosmic("EGFR", cosmic_tsv_path="CancerMutationCensus_AllData_Tsv_v101_GRCh3
 
 &rarr; The first command downloads the requested COSMIC database of the latest COSMIC release into the current working directory. The second command searches the database for mutations associated with the 'EGFR' gene and returns results in the following format:
 
-  | GENE_NAME | ACCESSION_NUMBER  | ONC_TSG  | Mutation_CDS | Mutation_AA | ... |
-  | --------- | ----------------- | -------- | ------------ | ----------- | --- |
-  | EGFR      | ENST00000275493.2 | oncogene | c.650A>T     | p.Q217L     | ... |
-  | EGFR      | ENST00000275493.2 | oncogene | c.966C>T     | p.G322=     | ... |
-  | ...       | ...               | ...      | ...          | ...         | ... |
+| GENE_NAME | ACCESSION_NUMBER  | ONC_TSG  | Mutation_CDS | Mutation_AA | ... |
+| --------- | ----------------- | -------- | ------------ | ----------- | --- |
+| EGFR      | ENST00000275493.2 | oncogene | c.650A>T     | p.Q217L     | ... |
+| EGFR      | ENST00000275493.2 | oncogene | c.966C>T     | p.G322=     | ... |
+| ...       | ...               | ...      | ...          | ...         | ... |
 
 #### Download the COSMIC "census" database and query information
 
@@ -139,11 +139,11 @@ gget.cosmic("EGFR", cosmic_tsv_path="Cosmic_MutantCensus_Tsv_v101_GRCh37/Cosmic_
 
 &rarr; The first command downloads the requested COSMIC database of the latest COSMIC release into the current working directory. The second command searches the database for mutations associated with the 'EGFR' gene and returns results in the following format:
 
-  | GENE_SYMBOL | COSMIC_GENE_ID | MUTATION_DESCRIPTION | MUTATION_CDS   | Mutation_AA    | MUTATION_SOMATIC_STATUS                      | ... |
-  | ----------- | -------------- | -------------------- | -------------- | -------------- | -------------------------------------------- | --- |
-  | EGFR        | COSG35617      | inframe_deletion     | c.2235_2249del | p.E746_A750del | Reported in another cancer sample as somatic | ... |
-  | EGFR        | COSG35617      | missense_variant     | c.2573T>G      | p.L858R        | Reported in another cancer sample as somatic | ... |
-  | ...         | ...            | ...                  | ...            | ...            | ...                                          | ... |
+| GENE_SYMBOL | COSMIC_GENE_ID | MUTATION_DESCRIPTION | MUTATION_CDS   | Mutation_AA    | MUTATION_SOMATIC_STATUS                      | ... |
+| ----------- | -------------- | -------------------- | -------------- | -------------- | -------------------------------------------- | --- |
+| EGFR        | COSG35617      | inframe_deletion     | c.2235_2249del | p.E746_A750del | Reported in another cancer sample as somatic | ... |
+| EGFR        | COSG35617      | missense_variant     | c.2573T>G      | p.L858R        | Reported in another cancer sample as somatic | ... |
+| ...         | ...            | ...                  | ...            | ...            | ...                                          | ... |
 
 # References
 
