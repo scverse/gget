@@ -62,6 +62,7 @@ gget g2p -u P38398
 # Python
 gget.g2p(uniprot_id="P38398", resource="features")
 ```
+
 &rarr; Returns a data frame with one row per residue of the BRCA1 protein (UniProt P38398) and its structural/functional annotations.
 
 <br/><br/>
@@ -86,6 +87,7 @@ gget g2p BRCA1
 # Python
 gget.g2p("BRCA1")
 ```
+
 &rarr; Same as above. The resolved `P38398` is logged and is visible in the leading `uniprot_id` column.
 
 <br/><br/>
@@ -99,6 +101,7 @@ gget g2p BRCA1 -u P38398 --residues 185,1775,1812
 gget.g2p("BRCA1", uniprot_id="P38398", residues=[185, 1775, 1812])
 gget.g2p("BRCA1", uniprot_id="P38398", residues=range(100, 200))
 ```
+
 &rarr; Returns only the requested residues from the per-residue feature table.
 
 <br/><br/>
@@ -111,6 +114,7 @@ gget g2p -u P38398 -r map --csv
 # Python
 gget.g2p(uniprot_id="P38398", resource="map")
 ```
+
 &rarr; Returns the mapping of BRCA1 to its UniProt isoforms, Ensembl/RefSeq identifiers, and PDB structures.
 
 <br/><br/>
@@ -123,6 +127,7 @@ gget g2p -u P01130-1 -r alignment -i P01130-2
 # Python
 gget.g2p(uniprot_id="P01130-1", resource="alignment", isoform="P01130-2")
 ```
+
 &rarr; Returns the residue-level alignment between LDLR isoforms P01130-1 and P01130-2.
 
 # References

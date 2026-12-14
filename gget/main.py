@@ -1609,8 +1609,8 @@ def main() -> None:
     parser_cellxgene.add_argument(
         "-mo",
         "--meta_only",
-        default=True,
-        action="store_false",
+        default=False,
+        action="store_true",
         required=False,
         help="Only returns metadata dataframe (corresponds to AnnData.obs).",
     )
@@ -2045,10 +2045,10 @@ def main() -> None:
     parser_mutate.add_argument(
         "-k",
         "--k",
-        default=None,
+        default=30,
         type=int,
         required=False,
-        help="Length of sequences flanking the mutation. If k is None or k > total length of the sequence, the entire sequence will be kept. Default: None",
+        help="Length of sequences flanking the mutation. If k > total length of the sequence, the entire sequence will be kept. Default: 30",
     )
     parser_mutate.add_argument(
         "-o",

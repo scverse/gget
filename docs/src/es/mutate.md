@@ -32,13 +32,13 @@ NOTA: Cuando la entrada `sequences` es un archivo fasta de genoma, consulte tamb
 `-m` `--mutations`\
 Ruta al archivo csv o tsv (por ejemplo, 'path/to/mutations.csv') o marco de datos (objeto DataFrame) que contiene información sobre las mutaciones en el siguiente formato (las columnas 'notes' y 'mut_ID' son opcionales):
 
-  | mutation        | mut_ID | seq_ID | notes                                  |
-  | --------------- | ------ | ------ | -------------------------------------- |
-  | c.2C>T          | mut1   | seq1   | -> Aplicar mutación 1 a la secuencia 1 |
-  | c.9_13inv       | mut2   | seq2   | -> Aplicar mutación 2 a la secuencia 2 |
-  | c.9_13inv       | mut2   | seq4   | -> Aplicar mutación 2 a la secuencia 4 |
-  | c.9_13delinsAAT | mut3   | seq4   | -> Aplicar mutación 3 a la secuencia 4 |
-  | ...             | ...    | ...    |                                        |
+| mutation        | mut_ID | seq_ID | notes                                  |
+| --------------- | ------ | ------ | -------------------------------------- |
+| c.2C>T          | mut1   | seq1   | -> Aplicar mutación 1 a la secuencia 1 |
+| c.9_13inv       | mut2   | seq2   | -> Aplicar mutación 2 a la secuencia 2 |
+| c.9_13inv       | mut2   | seq4   | -> Aplicar mutación 2 a la secuencia 4 |
+| c.9_13delinsAAT | mut3   | seq4   | -> Aplicar mutación 3 a la secuencia 4 |
+| ...             | ...    | ...    |                                        |
 
 'mutation' = Columna que contiene las mutaciones a realizar escritas en la anotación estándar de mutaciones\
 'mut_ID' = Columna que contiene el identificador para cada mutación\

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Custom functions
+import re
 from typing import Any
 
 from .utils import get_uniprot_seqs, post_query, rest_query, set_up_logger
@@ -9,6 +10,20 @@ logger = set_up_logger()
 # Constants
 from .constants import ENSEMBL_REST_API, UNIPROT_REST_API  # noqa: E402
 from .gget_info import info  # noqa: E402
+
+# Ensembl transcript IDs, e.g. ENST00000392653, ENSMUST00000000001 (optionally versioned),
+# and FlyBase transcript IDs, e.g. FBtr0070000.
+_TRANSCRIPT_ID = re.compile(r"^(ENS[A-Z]*T\d{11}|FBtr\d{7})(\.\d+)?$")
+
+
+def _is_transcript_id(ensembl_id: str) -> bool:
+    """Return True for Ensembl and FlyBase transcript IDs."""
+    return bool(_TRANSCRIPT_ID.match(ensembl_id))
+
+
+def _fasta_header(seq_id: str, desc: str | None) -> str:
+    """Build a FASTA header, omitting the description when Ensembl returns none."""
+    return f">{seq_id} {desc}" if desc else f">{seq_id}"
 
 
 def seq(
@@ -23,6 +38,8 @@ def seq(
     """Fetch nucleotide or amino acid sequence (FASTA) of a gene or transcript.
 
     Fetches the gene (and all its isoforms) or transcript by Ensembl, WormBase or FlyBase ID.
+    Nucleotide sequences of genes are genomic (exons and introns); nucleotide sequences of
+    Ensembl and FlyBase transcripts are spliced transcript sequences (cDNA).
 
     Args:
     - ens_ids       One or more Ensembl IDs (passed as string or list of strings).
@@ -91,11 +108,21 @@ def seq(
             actual_results_dict = {}
 
             endpoint = "sequence/id/"
-            query = {"ids": ens_ids_clean}
+            # Ensembl returns the genomic sequence (exons + introns) by default. For transcripts,
+            # request the spliced transcript sequence (cDNA) instead (issue #187).
+            transcript_ids = [ens_id for ens_id in ens_ids_clean if _is_transcript_id(ens_id)]
+            other_ids = [ens_id for ens_id in ens_ids_clean if not _is_transcript_id(ens_id)]
 
-            # noinspection PyTypeChecker
-            results_list = post_query(server, endpoint, query)
-            results_dict = {v["query"]: v for v in results_list if v is not None}
+            results_list = []
+            if other_ids:
+                # noinspection PyTypeChecker
+                results_list.extend(post_query(server, endpoint, {"ids": other_ids}))
+            if transcript_ids:
+                # noinspection PyTypeChecker
+                results_list.extend(post_query(server, endpoint, {"ids": transcript_ids, "type": "cdna"}))
+            results_by_query = {v["query"]: v for v in results_list if v is not None}
+            # Keep the order of the IDs that were passed
+            results_dict = {ens_id: results_by_query[ens_id] for ens_id in ens_ids_clean if ens_id in results_by_query}
 
             for ensembl_ID, df_temp in results_dict.items():
                 # Delete superfluous entries
@@ -150,7 +177,7 @@ def seq(
                         # Try if query is valid
                         try:
                             # Define the REST query
-                            query = "sequence/id/" + transcipt_id + "?"
+                            query = "sequence/id/" + transcipt_id + "?type=cdna"
                             # Submit query
                             df_temp = rest_query(server, query, content_type)
 
@@ -174,6 +201,8 @@ def seq(
                     try:
                         # Define the REST query
                         query = "sequence/id/" + ensembl_ID + "?"
+                        if ens_ID_type == "Transcript":
+                            query += "type=cdna"
 
                         # Submit query
                         df_temp = rest_query(server, query, content_type)
@@ -202,10 +231,10 @@ def seq(
         for ens_ID in master_dict:
             for key in master_dict[ens_ID].keys():
                 if key == "seq":
-                    fasta.append(">" + ens_ID + " " + master_dict[ens_ID][key]["desc"])
+                    fasta.append(_fasta_header(ens_ID, master_dict[ens_ID][key].get("desc")))
                     fasta.append(master_dict[ens_ID][key]["seq"])
                 else:
-                    fasta.append(">" + master_dict[ens_ID][key]["id"] + " " + master_dict[ens_ID][key]["desc"])
+                    fasta.append(_fasta_header(master_dict[ens_ID][key]["id"], master_dict[ens_ID][key].get("desc")))
                     fasta.append(master_dict[ens_ID][key]["seq"])
 
     ## Fetch amino acid sequences from UniProt

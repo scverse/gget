@@ -199,13 +199,17 @@ NO_CHANGES = "NO_CHANGES"
 
 
 def header_ok(output, source):
-    """Check the output starts like the source file (all doc pages open with a `[<kbd>` source link).
+    """Check the output starts like the source file.
 
-    Guards against the model prepending commentary (e.g. "Looking at the diff, ...") to the file.
+    Every doc page opens with the same first characters in English and Spanish (the
+    `[<kbd>` source link, or badges like `[![` on the introduction page), so a model
+    output that starts differently is commentary (e.g. "Looking at the diff, ...").
     """
-    if not source.lstrip().startswith("[<kbd>"):
+    src = next((line for line in source.splitlines() if line.strip()), "").lstrip()
+    out = next((line for line in output.splitlines() if line.strip()), "").lstrip()
+    if not src:
         return True
-    return output.lstrip().startswith("[<kbd>")
+    return out.startswith(src[:2])
 
 
 def translate_new_file(client, en_content, filename, ref_block):
@@ -270,7 +274,7 @@ def translate_diff(client, diff_text, en_content, es_content, filename, ref_bloc
         ],
     )
     text = clean_model_output(response.content[0].text)
-    if text.strip() == NO_CHANGES:
+    if text.strip() == NO_CHANGES or text.strip().endswith(NO_CHANGES):
         return None
     return text
 

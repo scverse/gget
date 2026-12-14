@@ -130,3 +130,41 @@ class TestReprDict(unittest.TestCase):
         self.assertEqual(d["n_obs"], 3)
         self.assertEqual(d["obs"], ["cell_type", "tissue"])
         self.assertEqual(d["var"], ["feature_id"])
+
+
+class TestCellxgeneCli(unittest.TestCase):
+    """Network-free tests for how the command line flags map onto cellxgene() arguments.
+
+    gget.main.cellxgene is replaced by a mock, so the Census is never contacted.
+    """
+
+    def _run_cli(self, extra_args):
+        import sys
+        from unittest import mock
+
+        import gget.main
+
+        argv = ["gget", "cellxgene", "--tissue", "lung", "-o", "out.csv", *extra_args]
+        with mock.patch.object(gget.main, "cellxgene") as mock_cellxgene, mock.patch.object(sys, "argv", argv):
+            gget.main.main()
+        mock_cellxgene.assert_called_once()
+        return mock_cellxgene.call_args.kwargs
+
+    def test_meta_only_defaults_to_false(self):
+        self.assertIs(self._run_cli([])["meta_only"], False)
+
+    def test_meta_only_flag_sets_true(self):
+        self.assertIs(self._run_cli(["--meta_only"])["meta_only"], True)
+        self.assertIs(self._run_cli(["-mo"])["meta_only"], True)
+
+    def test_other_boolean_flags_unchanged(self):
+        # Without flags: Python defaults (primary data only, verbose, gene names).
+        kwargs = self._run_cli([])
+        self.assertIs(kwargs["is_primary_data"], True)
+        self.assertIs(kwargs["verbose"], True)
+        self.assertIs(kwargs["ensembl"], False)
+        # --include_secondary and --quiet intentionally map to the opposite Python value.
+        kwargs = self._run_cli(["--include_secondary", "--quiet", "--ensembl"])
+        self.assertIs(kwargs["is_primary_data"], False)
+        self.assertIs(kwargs["verbose"], False)
+        self.assertIs(kwargs["ensembl"], True)

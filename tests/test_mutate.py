@@ -1,5 +1,7 @@
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -221,3 +223,16 @@ def test_mismatch_error():
     assert gget.gget_mutate.cosmic_incorrect_wt_base == 1
 
     assert_global_variables_zero()
+
+
+def test_cli_default_k_matches_python_default():
+    """Running gget mutate on the command line without -k uses k=30, like the Python function."""
+    result = subprocess.run(
+        [sys.executable, "-m", "gget", "mutate", LONG_SEQUENCE, "-m", "c.35G>A", "-q"],
+        capture_output=True,
+        text=True,
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.split() == gget.mutate(sequences=LONG_SEQUENCE, mutations="c.35G>A", verbose=False)
+    assert result.stdout.split() == ["GCCCCACCCCGCCCCTCCCCGCCCCACCCCACCCCTCCCCGCCCCACCCCGCCCCTCCCCG"]

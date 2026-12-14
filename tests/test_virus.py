@@ -127,7 +127,12 @@ validation) and code-defined tests (for functional, unit, and data quality check
 33. Additional filter_metadata_only Tests (2 tests):
     - nuc_completeness='partial', annotated=True (server-side)
 
-Total: 186 tests
+34. List-valued Filter Tests (11 tests, offline):
+    - _as_filter_list normalization
+    - filter_metadata_only, filter_genbank_metadata, cached-download filters,
+      ESearch pre-filter query and SARS-CoV-2 cached strategies with string and list inputs
+
+Total: 197 tests
 """
 
 import calendar
@@ -141,14 +146,17 @@ import time
 import unittest
 import zipfile
 from datetime import datetime
+from unittest import mock
 
 import pandas as pd
 from gget.gget_virus import (
+    _as_filter_list,
     _batch_accessions_for_url,
     _calculate_max_accessions_per_batch,
     _clean_xml_declarations,
     _clear_datasets_cache,
     _deduplicate_metadata_against_baseline,
+    _esearch_prefilter_genbank,
     _force_garbage_collection,
     _genbank_xml_to_csv,
     _get_datasets_path,
@@ -166,11 +174,13 @@ from gget.gget_virus import (
     _retry_with_exponential_backoff,
     _save_partial_metadata,
     _stream_copy_fasta,
+    _stream_filter_cached_metadata_from_jsonl,
     _track_failed_operation,
     _unzip_file,
     _validate_datasets_binary,
     _write_fasta_record,
     check_min_max,
+    download_sars_cov2_optimized,
     filter_cached_metadata_for_unused_filters,
     filter_genbank_metadata,
     filter_metadata_only,
@@ -179,6 +189,7 @@ from gget.gget_virus import (
     is_sars_cov2_query,
     load_metadata_from_api_reports,
     merge_metadata_csvs,
+    process_cached_download,
     save_command_summary,
     save_genbank_metadata_to_csv,
     save_metadata_to_csv,
@@ -2698,6 +2709,147 @@ class TestVirus(unittest.TestCase, metaclass=from_json(virus_dict, virus)):
         self.assertEqual(len(accs), 3)
 
     # =========================================================================
+    # LIST-VALUED FILTER TESTS (offline)
+    # =========================================================================
+
+    def test_as_filter_list_normalizes_inputs(self):
+        """Test _as_filter_list turns str/list/tuple/None into a list or None."""
+        self.assertIsNone(_as_filter_list(None))
+        self.assertIsNone(_as_filter_list([]))
+        self.assertEqual(_as_filter_list("HA"), ["HA"])
+        self.assertEqual(_as_filter_list(["HA", "NA"]), ["HA", "NA"])
+        self.assertEqual(_as_filter_list(("HA", "NA")), ["HA", "NA"])
+        self.assertEqual(_as_filter_list(4), ["4"])
+
+    def test_filter_metadata_only_submitter_country_list(self):
+        """Test submitter_country accepts a list (any match keeps the record)."""
+        meta = self._make_test_metadata()
+        accs, _, _ = filter_metadata_only(meta, submitter_country=["Germany", "Brazil"])
+        self.assertEqual(sorted(accs), ["ACC2", "ACC3"])
+        # Same normalization as the single-string form (spaces -> underscores in metadata)
+        accs, _, _ = filter_metadata_only(meta, submitter_country=["united_states"])
+        self.assertEqual(accs, ["ACC1"])
+        accs, _, _ = filter_metadata_only(meta, submitter_country="united_states")
+        self.assertEqual(accs, ["ACC1"])
+
+    def test_filter_metadata_only_list_filters(self):
+        """Test segment/submitter/isolate/isolation_source filters accept lists and tuples."""
+        meta = self._make_test_metadata()
+        cases = [
+            ({"segment": ["HA", "NA"]}, ["ACC1", "ACC2"]),
+            ({"segment": ("na",)}, ["ACC2"]),
+            ({"submitter_name": ["CDC", "FIOCRUZ"]}, ["ACC1", "ACC3"]),
+            ({"submitter_institution": ["Robert Koch Institute", "Oswaldo Cruz Foundation"]}, ["ACC2", "ACC3"]),
+            ({"isolate": ["Wuhan-Hu-1", "BRA/2021"]}, ["ACC1", "ACC3"]),
+            ({"isolation_source": ["blood", "lab culture"]}, ["ACC2", "ACC3"]),
+        ]
+        for kwargs, expected in cases:
+            with self.subTest(kwargs=kwargs):
+                accs, _, _ = filter_metadata_only(meta, **kwargs)
+                self.assertEqual(sorted(accs), expected)
+
+    def test_filter_genbank_metadata_gen_mol_type_list(self):
+        """Test gen_mol_type accepts a list (any match keeps the record)."""
+        meta = self._make_genbank_metadata()
+        result, _ = filter_genbank_metadata(meta, gen_mol_type="dsDNA")
+        self.assertEqual(result, ["ACC2"])
+        result, _ = filter_genbank_metadata(meta, gen_mol_type=["dsDNA"])
+        self.assertEqual(result, ["ACC2"])
+        result, _ = filter_genbank_metadata(meta, gen_mol_type=["dsDNA", "genomic RNA"])
+        self.assertEqual(sorted(result), ["ACC1", "ACC2", "ACC3"])
+
+    def test_filter_genbank_metadata_has_proteins_and_env_source_lists(self):
+        """Test has_proteins, genotype and env_source accept lists and tuples."""
+        meta = self._make_genbank_metadata()
+        result, _ = filter_genbank_metadata(meta, has_proteins=["spike", "matrix protein"])
+        self.assertEqual(sorted(result), ["ACC2", "ACC3"])
+        result, _ = filter_genbank_metadata(meta, genotype=("H3N2",))
+        self.assertEqual(result, ["ACC2"])
+        result, _ = filter_genbank_metadata(meta, env_source=["ocean", "sewage"])
+        self.assertIn("ACC2", result)
+        self.assertNotIn("ACC3", result)
+
+    def _make_lineage_metadata(self):
+        """Helper to create test metadata with Pango lineages."""
+        meta = self._make_test_metadata()
+        meta["ACC1"]["virusPangolinClassification"] = "B.1.1.7"
+        meta["ACC2"]["virusPangolinClassification"] = "P.1"
+        meta["ACC3"]["virusPangolinClassification"] = "BA.2"
+        return meta
+
+    def test_filter_cached_lineage_string_and_list(self):
+        """Test filter_cached_metadata_for_unused_filters with lineage as string and list."""
+        meta = self._make_lineage_metadata()
+        accs, _ = filter_cached_metadata_for_unused_filters(meta, lineage="P.1", applied_strategy_filters=[])
+        self.assertEqual(accs, ["ACC2"])
+        accs, _ = filter_cached_metadata_for_unused_filters(
+            meta, lineage=["B.1.1.7", "P.1"], applied_strategy_filters=[]
+        )
+        self.assertEqual(sorted(accs), ["ACC1", "ACC2"])
+
+    def test_stream_filter_cached_lineage_list(self):
+        """Test _stream_filter_cached_metadata_from_jsonl with lineage as string and list."""
+        meta = self._make_lineage_metadata()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            jsonl_path = os.path.join(tmpdir, "cached.jsonl")
+            with open(jsonl_path, "w", encoding="utf-8") as f:
+                for record in meta.values():
+                    f.write(json.dumps(record) + "\n")
+            kept, total, stats = _stream_filter_cached_metadata_from_jsonl(jsonl_path, lineage="BA.2")
+            self.assertEqual((sorted(kept), total, stats["lineage"]), (["ACC3"], 3, 2))
+            kept, total, stats = _stream_filter_cached_metadata_from_jsonl(jsonl_path, lineage=["P.1", "BA.2"])
+            self.assertEqual((sorted(kept), stats["lineage"]), (["ACC2", "ACC3"], 1))
+
+    def _esearch_term(self, **kwargs):
+        """Run _esearch_prefilter_genbank with a mocked ESearch call and return the query term."""
+        response = mock.Mock()
+        response.text = "<eSearchResult><Count>0</Count><QueryKey>1</QueryKey><WebEnv>X</WebEnv></eSearchResult>"
+        response.raise_for_status.return_value = None
+        with mock.patch("gget.gget_virus.requests.get", return_value=response) as mock_get:
+            result = _esearch_prefilter_genbank(virus_taxid=11676, metadata_filtered_accessions=["A1"], **kwargs)
+        self.assertEqual(result, set())
+        return mock_get.call_args.kwargs["params"]["term"]
+
+    def test_esearch_prefilter_single_string_unchanged(self):
+        """Test the ESearch query for single-string filters keeps its quoted-term form."""
+        term = self._esearch_term(has_proteins="spike", genotype="H5N1", gen_mol_type="genomic RNA")
+        self.assertEqual(term, 'txid11676[Organism] AND "spike" AND "H5N1" AND "genomic RNA"[Molecule Type]')
+
+    def test_esearch_prefilter_list_becomes_or(self):
+        """Test list filters become an OR of quoted terms in the ESearch query."""
+        term = self._esearch_term(
+            has_proteins=["spike", "ORF1ab"], genotype=["H5N1", "H3N2"], gen_mol_type=["RNA", "dsRNA"]
+        )
+        self.assertEqual(
+            term,
+            'txid11676[Organism] AND ("spike" OR "ORF1ab") AND ("H5N1" OR "H3N2") '
+            'AND ("RNA"[Molecule Type] OR "dsRNA"[Molecule Type])',
+        )
+        self.assertNotIn("['", term)
+
+    def _sars_strategy_commands(self, lineage):
+        """Run download_sars_cov2_optimized with a mocked download and return its strategy commands."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with mock.patch("gget.gget_virus._download_optimized_cached", return_value=("z", [], [])) as mock_dl:
+                download_sars_cov2_optimized(complete_only=True, lineage=lineage, outdir=tmpdir)
+        return [cmd for _, cmd, _ in mock_dl.call_args.kwargs["strategies"]], mock_dl.call_args.kwargs
+
+    def test_sars_cov2_cached_single_lineage(self):
+        """Test a single lineage (string or one-item list) is passed to the datasets CLI."""
+        for lineage in ("B.1.1.7", ["B.1.1.7"]):
+            with self.subTest(lineage=lineage):
+                cmds, _ = self._sars_strategy_commands(lineage)
+                self.assertEqual(cmds[0][cmds[0].index("--lineage") + 1], "B.1.1.7")
+                self.assertTrue(all(isinstance(part, str) for cmd in cmds for part in cmd))
+
+    def test_sars_cov2_cached_multiple_lineages(self):
+        """Test several lineages skip the CLI lineage filter (applied locally afterwards)."""
+        cmds, kwargs = self._sars_strategy_commands(["B.1.1.7", "P.1"])
+        self.assertTrue(all("--lineage" not in cmd for cmd in cmds))
+        self.assertTrue(all(isinstance(part, str) for cmd in cmds for part in cmd))
+        self.assertEqual(kwargs["requested_filters"]["lineage"], "B.1.1.7,P.1")
+
+    # =========================================================================
     # WRITE FASTA RECORD TESTS
     # =========================================================================
 
@@ -3021,6 +3173,107 @@ class TestVirus(unittest.TestCase, metaclass=from_json(virus_dict, virus)):
             # Empty metadata should not raise - function completes gracefully
             save_metadata_to_csv([], [], output_path)
 
+    def test_save_metadata_to_csv_fills_columns_from_api_report(self):
+        """Columns read from the API report (organism, submitters, isolate, dates, lineage) are filled."""
+        # Shaped like a report from NCBI's REST API (snake_case field names)
+        api_report = {
+            "accession": "OQ291490.1",
+            "length": 29782,
+            "completeness": "COMPLETE",
+            "source_database": "GenBank",
+            "release_date": "2023-01-20T00:00:00Z",
+            "is_annotated": True,
+            "is_lab_host": False,
+            "virus": {
+                "organism_name": "Severe acute respiratory syndrome coronavirus 2",
+                "tax_id": 2697049,
+                "lineage": [
+                    {"name": "Viruses", "tax_id": 10239},
+                    {"name": "Riboviria", "tax_id": 2559587},
+                    {"name": "Betacoronavirus", "tax_id": 694002},
+                ],
+                "pangolin_classification": "BA.5.2.1",
+            },
+            "host": {
+                "organism_name": "Homo sapiens",
+                "tax_id": 9606,
+                "lineage": [{"name": "Eukaryota", "tax_id": 2759}],
+            },
+            "isolate": {
+                "name": "SARS-CoV-2/human/USA/CA-CDC-QDX123/2022",
+                "collection_date": "2022-12-28",
+                "source": ["nasopharyngeal swab"],
+            },
+            "location": {"geographic_location": "USA: California", "geographic_region": "North America"},
+            "submitter": {
+                "names": ["Smith,J.", "Doe,A."],
+                "affiliation": "Centers for Disease Control and Prevention",
+                "country": "USA",
+            },
+        }
+        metadata_dict = load_metadata_from_api_reports([api_report])
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = os.path.join(tmpdir, "metadata.csv")
+            save_metadata_to_csv(list(metadata_dict.values()), [], output_path)
+            row = pd.read_csv(output_path).iloc[0]
+
+        self.assertEqual(row["Organism Name"], "Severe acute respiratory syndrome coronavirus 2")
+        self.assertEqual(row["Submitters"], "Smith,J., Doe,A.")
+        self.assertEqual(row["Organization"], "Centers for Disease Control and Prevention")
+        self.assertEqual(row["Submitter Country"], "USA")
+        self.assertEqual(row["Isolate"], "SARS-CoV-2/human/USA/CA-CDC-QDX123/2022")
+        self.assertEqual(row["Sample Name"], "SARS-CoV-2/human/USA/CA-CDC-QDX123/2022")
+        self.assertEqual(row["Collection Date"], "2022-12-28")
+        self.assertEqual(row["Virus Lineage"], "Viruses; Riboviria; Betacoronavirus")
+        self.assertEqual(row["Host"], "Homo sapiens")
+        self.assertEqual(row["Release date"], "2023-01-20")
+
+    def test_save_metadata_to_csv_fills_columns_from_cached_metadata(self):
+        """The metadata dict built from a cached download (no raw host dict) also fills these columns."""
+        # Shaped like the dicts process_cached_download builds from data_report.jsonl
+        cached_metadata = {
+            "accession": "PP123456.1",
+            "length": 1701,
+            "completeness": "complete",
+            "virusName": "Influenza A virus",
+            "virusLineage": "Viruses; Riboviria; Alphainfluenzavirus",
+            "virusTaxId": 11320,
+            "hostName": "Gallus gallus",
+            "hostTaxId": 9031,
+            "isolateName": "A/chicken/Iowa/22-001/2022",
+            "isolate": {"collectionDate": "2022-03-01", "source": None},
+            "location": "USA: Iowa",
+            "region": "North America",
+            "releaseDate": "2022-04-01T00:00:00Z",
+            "sourceDatabase": "GenBank",
+            "submitterName": ["Lee,K."],
+            "submitterCountry": "USA",
+            "submitterInstitution": "USDA",
+        }
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = os.path.join(tmpdir, "metadata.csv")
+            save_metadata_to_csv([cached_metadata], [], output_path)
+            row = pd.read_csv(output_path).iloc[0]
+
+            genbank_path = os.path.join(tmpdir, "genbank_metadata.csv")
+            save_genbank_metadata_to_csv({"PP123456.1": {**cached_metadata, "genbank_data": {}}}, genbank_path)
+            genbank_row = pd.read_csv(genbank_path).iloc[0]
+
+        self.assertEqual(row["Organism Name"], "Influenza A virus")
+        self.assertEqual(row["Submitters"], "Lee,K.")
+        self.assertEqual(row["Organization"], "USDA")
+        self.assertEqual(row["Submitter Country"], "USA")
+        self.assertEqual(row["Isolate"], "A/chicken/Iowa/22-001/2022")
+        self.assertEqual(row["Sample Name"], "A/chicken/Iowa/22-001/2022")
+        self.assertEqual(row["Collection Date"], "2022-03-01")
+        self.assertEqual(row["Virus Lineage"], "Viruses; Riboviria; Alphainfluenzavirus")
+        self.assertEqual(row["Host"], "Gallus gallus")
+        self.assertEqual(genbank_row["Submitters"], "Lee,K.")
+        self.assertEqual(genbank_row["Organization"], "USDA")
+        self.assertEqual(genbank_row["Submitter Country"], "USA")
+
     # =========================================================================
     # PARSE GENBANK XML TESTS
     # =========================================================================
@@ -3201,6 +3454,64 @@ class TestVirus(unittest.TestCase, metaclass=from_json(virus_dict, virus)):
             self.assertTrue(os.path.exists(output_path))
             df = pd.read_csv(output_path)
             self.assertEqual(len(df), 0)
+
+    def _make_cached_zip(self, tmpdir, accessions, with_report=True):
+        """Build a tiny NCBI-style cached download ZIP in tmpdir."""
+        zip_path = os.path.join(tmpdir, "cached_download.zip")
+        fasta = "".join(f">{acc} test virus {acc}\nACGTACGTAC\nGGCC\n" for acc in accessions)
+        with zipfile.ZipFile(zip_path, "w") as zf:
+            zf.writestr("ncbi_dataset/data/genomic.fna", fasta)
+            if with_report:
+                report = "".join(
+                    json.dumps(
+                        {
+                            "accession": acc,
+                            "length": 14,
+                            "completeness": "COMPLETE",
+                            "virus": {"organismName": "Test virus", "taxId": 1},
+                            "host": {"organismName": "Homo sapiens", "taxId": 9606},
+                            "isolate": {"name": acc, "collectionDate": "2020-01-01"},
+                            "location": {"geographicLocation": "USA"},
+                            "releaseDate": "2020-02-01",
+                        }
+                    )
+                    + "\n"
+                    for acc in accessions
+                )
+                zf.writestr("ncbi_dataset/data/data_report.jsonl", report)
+        return zip_path
+
+    def _assert_one_record_per_line(self, jsonl_path, accessions):
+        with open(jsonl_path, encoding="utf-8") as f:
+            lines = [line for line in f.read().split("\n") if line.strip()]
+        self.assertEqual(len(lines), len(accessions))
+        self.assertEqual([json.loads(line)["accession"] for line in lines], accessions)
+
+        metadata_dict, total_records, _ = _stream_filter_cached_metadata_from_jsonl(jsonl_path)
+        self.assertEqual(total_records, len(accessions))
+        self.assertEqual(sorted(metadata_dict), sorted(accessions))
+
+    def test_process_cached_download_writes_one_record_per_line(self):
+        """The cached metadata JSONL built from data_report.jsonl has one JSON record per line."""
+        accessions = ["OK000001.1", "OK000002.1", "OK000003.1"]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            zip_path = self._make_cached_zip(tmpdir, accessions)
+            fasta_path, jsonl_path, success = process_cached_download(zip_path, virus_type="test")
+
+            self.assertTrue(success)
+            self.assertTrue(fasta_path.endswith("genomic.fna"))
+            self.assertTrue(jsonl_path.endswith("_cached_metadata_internal.jsonl"))
+            self._assert_one_record_per_line(jsonl_path, accessions)
+
+    def test_process_cached_download_fasta_fallback_writes_one_record_per_line(self):
+        """Without data_report.jsonl, the FASTA-header metadata JSONL also has one record per line."""
+        accessions = ["OK000001.1", "OK000002.1", "OK000003.1"]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            zip_path = self._make_cached_zip(tmpdir, accessions, with_report=False)
+            _, jsonl_path, success = process_cached_download(zip_path, virus_type="test")
+
+            self.assertTrue(success)
+            self._assert_one_record_per_line(jsonl_path, accessions)
 
 
 if __name__ == "__main__":

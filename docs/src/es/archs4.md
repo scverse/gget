@@ -48,13 +48,14 @@ gget archs4 ACE2
 # Python
 gget.archs4("ACE2")
 ```
+
 &rarr; Produce los 100 genes más correlacionados con el gen ACE2:
 
-  | gene_symbol | pearson_correlation |
-  | ----------- | ------------------- |
-  | SLC5A1      | 0.579634            |
-  | CYP2C18     | 0.576577            |
-  | . . .       | . . .               |
+| gene_symbol | pearson_correlation |
+| ----------- | ------------------- |
+| SLC5A1      | 0.579634            |
+| CYP2C18     | 0.576577            |
+| . . .       | . . .               |
 
 <br/><br/>
 
@@ -65,13 +66,14 @@ gget archs4 -w tissue ACE2
 # Python
 gget.archs4("ACE2", which="tissue")
 ```
+
 &rarr; Produce la expresión tisular de ACE2 (por defecto, se utilizan datos humanos):
 
-  | id                                                           | min      | q1       | median   | q3       | max      |
-  | ------------------------------------------------------------ | -------- | -------- | -------- | -------- | -------- |
-  | System.Urogenital/Reproductive System.Kidney.RENAL CORTEX    | 0.113644 | 8.274060 | 9.695840 | 10.51670 | 11.21970 |
-  | System.Digestive System.Intestine.INTESTINAL EPITHELIAL CELL | 0.113644 | 5.905560 | 9.570450 | 13.26470 | 13.83590 |
-  | . . .                                                        | . . .    | . . .    | . . .    | . . .    | . . .    |
+| id                                                           | min      | q1       | median   | q3       | max      |
+| ------------------------------------------------------------ | -------- | -------- | -------- | -------- | -------- |
+| System.Urogenital/Reproductive System.Kidney.RENAL CORTEX    | 0.113644 | 8.274060 | 9.695840 | 10.51670 | 11.21970 |
+| System.Digestive System.Intestine.INTESTINAL EPITHELIAL CELL | 0.113644 | 5.905560 | 9.570450 | 13.26470 | 13.83590 |
+| . . .                                                        | . . .    | . . .    | . . .    | . . .    | . . .    |
 
 <br/><br/>
 Consulte [este tutorial](https://davetang.org/muse/2023/05/16/check-where-a-gene-is-expressed-from-the-command-line/) de Dave Tang, quien escribió un script R para crear esta visualización con los resultados de `gget archs4` en formato JSON:

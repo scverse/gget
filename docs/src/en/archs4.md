@@ -50,13 +50,14 @@ gget archs4 ACE2
 # Python
 gget.archs4("ACE2")
 ```
+
 &rarr; Returns the 100 most correlated genes to ACE2:
 
-  | gene_symbol | pearson_correlation |
-  | ----------- | ------------------- |
-  | SLC5A1      | 0.579634            |
-  | CYP2C18     | 0.576577            |
-  | . . .       | . . .               |
+| gene_symbol | pearson_correlation |
+| ----------- | ------------------- |
+| SLC5A1      | 0.579634            |
+| CYP2C18     | 0.576577            |
+| . . .       | . . .               |
 
 <br/><br/>
 
@@ -67,13 +68,14 @@ gget archs4 -w tissue ACE2
 # Python
 gget.archs4("ACE2", which="tissue")
 ```
+
 &rarr; Returns the tissue expression of ACE2 (by default, human data is used):
 
-  | id                                                           | min      | q1       | median   | q3       | max      |
-  | ------------------------------------------------------------ | -------- | -------- | -------- | -------- | -------- |
-  | System.Urogenital/Reproductive System.Kidney.RENAL CORTEX    | 0.113644 | 8.274060 | 9.695840 | 10.51670 | 11.21970 |
-  | System.Digestive System.Intestine.INTESTINAL EPITHELIAL CELL | 0.113644 | 5.905560 | 9.570450 | 13.26470 | 13.83590 |
-  | . . .                                                        | . . .    | . . .    | . . .    | . . .    | . . .    |
+| id                                                           | min      | q1       | median   | q3       | max      |
+| ------------------------------------------------------------ | -------- | -------- | -------- | -------- | -------- |
+| System.Urogenital/Reproductive System.Kidney.RENAL CORTEX    | 0.113644 | 8.274060 | 9.695840 | 10.51670 | 11.21970 |
+| System.Digestive System.Intestine.INTESTINAL EPITHELIAL CELL | 0.113644 | 5.905560 | 9.570450 | 13.26470 | 13.83590 |
+| . . .                                                        | . . .    | . . .    | . . .    | . . .    | . . .    |
 
 <br/><br/>
 Check out [this tutorial](https://davetang.org/muse/2023/05/16/check-where-a-gene-is-expressed-from-the-command-line/) by Dave Tang who wrote an R script to create this figure from the `gget archs4` JSON output:

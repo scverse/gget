@@ -6,3 +6,4 @@ src = "src"
 
 [output.html]
 no-section-label = true
+additional-css = ["theme/video-thumbnail.css"]

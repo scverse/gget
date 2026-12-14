@@ -256,6 +256,23 @@ def make_exact_match_mask(df: pd.DataFrame, searchterm_lower: str, cols_to_check
     return mask
 
 
+def _resolve_query_out_path(out: str, default_file_name: str) -> str:
+    """Return the file path query results should be written to, creating directories as needed.
+
+    If 'out' is an existing directory or ends with a path separator, the results are saved
+    in that directory under 'default_file_name'. Otherwise, 'out' is the path of the output file.
+    """
+    separators = (os.sep, os.altsep) if os.altsep else (os.sep,)
+    if os.path.isdir(out) or out.endswith(separators):
+        os.makedirs(out, exist_ok=True)
+        return os.path.join(out, default_file_name)
+
+    directory = os.path.dirname(out)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    return out
+
+
 def query_local_cosmic(cosmic_tsv_path: str, cosmic_project: str, searchterm: str, limit: int) -> list[dict[str, Any]]:
     """Search the local COSMIC mutation census file for matching entries."""
     df = pd.read_csv(cosmic_tsv_path, sep="\t", low_memory=False)
@@ -901,12 +918,7 @@ def cosmic(
         if json:
             results_dict = json_package.loads(corr_df.to_json(orient="records"))
             if out:
-                # Create saving directory
-                directory = "/".join(out.split("/")[:-1])
-                if directory != "":
-                    os.makedirs(directory, exist_ok=True)
-
-                json_out = os.path.join(out, f"gget_cosmic_{cosmic_project}_{searchterm}.json")
+                json_out = _resolve_query_out_path(out, f"gget_cosmic_{cosmic_project}_{searchterm}.json")
                 with open(json_out, "w", encoding="utf-8") as f:
                     json_package.dump(results_dict, f, ensure_ascii=False, indent=4)
 
@@ -915,12 +927,7 @@ def cosmic(
 
         else:
             if out:
-                # Create saving directory
-                directory = "/".join(out.split("/")[:-1])
-                if directory != "":
-                    os.makedirs(directory, exist_ok=True)
-
-                df_out = os.path.join(out, f"gget_cosmic_{cosmic_project}_{searchterm}.csv")
+                df_out = _resolve_query_out_path(out, f"gget_cosmic_{cosmic_project}_{searchterm}.csv")
                 corr_df.to_csv(df_out, index=False)
 
             else:

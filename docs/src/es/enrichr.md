@@ -28,14 +28,14 @@ Admite cualquier base de datos enumerada [aquí](https://maayanlab.cloud/Enrichr
 Especies a utilizar como referencia para el análisis de enriquecimiento. (Por defecto: human)\
 Opciones:
 
-  | Species | Database list                                                       |
-  | ------- | ------------------------------------------------------------------- |
-  | `human` | [Enrichr](https://maayanlab.cloud/Enrichr/#libraries)               |
-  | `mouse` | [Equivalente al humano](https://maayanlab.cloud/Enrichr/#libraries) |
-  | `fly`   | [FlyEnrichr](https://maayanlab.cloud/FlyEnrichr/#stats)             |
-  | `yeast` | [YeastEnrichr](https://maayanlab.cloud/YeastEnrichr/#stats)         |
-  | `worm`  | [WormEnrichr](https://maayanlab.cloud/WormEnrichr/#stats)           |
-  | `fish`  | [FishEnrichr](https://maayanlab.cloud/FishEnrichr/#stats)           |
+| Species | Database list                                                       |
+| ------- | ------------------------------------------------------------------- |
+| `human` | [Enrichr](https://maayanlab.cloud/Enrichr/#libraries)               |
+| `mouse` | [Equivalente al humano](https://maayanlab.cloud/Enrichr/#libraries) |
+| `fly`   | [FlyEnrichr](https://maayanlab.cloud/FlyEnrichr/#stats)             |
+| `yeast` | [YeastEnrichr](https://maayanlab.cloud/YeastEnrichr/#stats)         |
+| `worm`  | [WormEnrichr](https://maayanlab.cloud/WormEnrichr/#stats)           |
+| `fish`  | [FishEnrichr](https://maayanlab.cloud/FishEnrichr/#stats)           |
 
 `-bkg_l` `--background_list`\
 Lista de nombres cortos (símbolos) de genes de 'background' (de fondo/control), p. NSUN3 POLRMT NLRX1.\
@@ -88,6 +88,7 @@ gget enrichr -db ontology ACE2 AGT AGTR1
 # Python
 gget.enrichr(["ACE2", "AGT", "AGTR1"], database="ontology", plot=True)
 ```
+
 &rarr; Produce vías/funciones celulares relacionadas con los genes ACE2, AGT y AGTR1 de la base de datos *GO Biological Process 2021*. En Python, `plot=True` provee la visualización de resultados:
 
 ![alt text](https://github.com/scverse/gget/blob/main/figures/gget_enrichr_results.png?raw=true)
@@ -141,6 +142,7 @@ gget.enrichr(
 	plot=True
 )
 ```
+
 &rarr; Provée factores de transcripción relacionados a los genes de interés y controlados con la lista de genes background de la base de datos *ChEA 2022*. En Python, `plot=True` permite la visualización de resultados:
 
 ![alt text](https://github.com/scverse/gget/blob/main/figures/gget_enrichr_results_2.png?raw=true)

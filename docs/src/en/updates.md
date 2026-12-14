@@ -4,7 +4,34 @@
 
 #### *gget* officially became part of [*scverse*](https://scverse.org/) on June 9, 2026. 🥳🥳🥳
 
-**Version ≥ 0.30.9** (XXX XX, 2026):
+**Version ≥ 0.30.9** (Dec 13, 2026):
+
+- [`gget search`](search.md): `mysql-connector-python` (GPL-licensed) is now an optional dependency. **Install it with `gget setup search` or `pip install 'gget[search]'` before using `gget search`**; gget raises a clear error with these instructions if it is missing.
+- [`gget seq`](seq.md): Nucleotide sequences of transcripts are now the spliced transcript sequence (cDNA) instead of the genomic sequence spanned by the transcript (exons and introns). This also applies to the transcripts returned with `isoforms=True`. Gene IDs still return the genomic sequence. Resolves [issue 187](https://github.com/scverse/gget/issues/187).
+- [`gget info`](info.md):
+  - NCBI gene IDs, synonyms and descriptions are fetched from NCBI E-utilities instead of by scraping the NCBI Gene website, which no longer returned these fields.
+  - Exon and translation IDs are looked up without Ensembl's `expand` option, which Ensembl now rejects for these IDs.
+- Ensembl REST API requests (`gget info`, `gget seq` and others) now use `https`, since Ensembl rejects plain `http` requests. Resolves [issue 287](https://github.com/scverse/gget/issues/287).
+- Ensembl and other REST queries now retry on transient upstream errors (HTTP 429/5xx, dropped connections).
+- [`gget setup`](setup.md):
+  - When `uv` is available, packages are installed into the Python interpreter running gget.
+  - `gget setup alphafold` now installs AlphaFold v2.3.2 (instead of AlphaFold's `main` branch, which no longer installs the `alphafold` package) and adds the missing `biopython` dependency. Resolves [issue 264](https://github.com/scverse/gget/issues/264).
+- [`gget alphafold`](alphafold.md) documentation: Added an optional "Read online" link next to the AlphaFold Nature DOI in the References.
+- [`gget search`](search.md): Bound search terms in the gene and transcript SQL queries, preserving partial-match behaviour while preventing terms such as apostrophes from breaking the query.
+- Fixed FASTA parsing when the final header has no sequence: a `ValueError` is now raised instead of returning the previous record's sequence or an invalid sequence value. Blank lines after a header no longer hide a missing sequence.
+- [`gget virus`](virus.md):
+  - Cached downloads (SARS-CoV-2 and Alphainfluenza) keep their metadata again. The internal metadata file was written as one line, so every record was dropped and queries returned no sequences.
+  - The metadata CSV fills Organism Name, Submitters, Organization, Submitter Country, Isolate, Sample Name, Collection Date and Virus Lineage again, from data gget already downloads.
+  - Filters documented as accepting a list (for example `submitter_country`, `gen_mol_type`, `lineage`, `genotype`, `has_proteins`) now accept a list or comma-separated values, and keep a sequence if any value matches.
+- [`gget cellxgene`](cellxgene.md): `-mo / --meta_only` on the command line now returns only the metadata, as documented. It previously did the opposite.
+- [`gget mutate`](mutate.md): `-k` now defaults to 30 on the command line, as in Python. Running without `-k` previously crashed.
+- [`gget info`](info.md): `pdb=True` now works with three or more Ensembl IDs, and the `all_translations`, `translation_starts` and `translation_ends` columns now hold translation data instead of exon data.
+- [`gget opentargets`](opentargets.md): The `diseases` and `interactions` resources now return all results up to `limit` instead of only the first page.
+- [`gget diamond`](diamond.md) and [`gget elm`](elm.md): DIAMOND's version line no longer appears in standard output, so JSON output can be piped or saved directly.
+- [`gget cosmic`](cosmic.md): `-o / --out` in query mode now accepts a file path, as documented. A folder still works.
+- [`gget opentargets`](opentargets.md): Verified compatibility with Open Targets Platform release 26.09 (September 2026). All `gget opentargets` GraphQL queries work unchanged against API 26.9.0 and the returned columns are unchanged; the unit-test fixtures were refreshed for the new data release.
+- Docs: removed the Google Analytics tag and replaced embedded YouTube videos with thumbnail links. The [`gget alphafold`](alphafold.md) demo video is back as a thumbnail link.
+- Developer tooling: switched from pre-commit.ci to autofix.ci, switched markdown formatting to panache, and added a 20-minute timeout to the BLAST tests. Unit tests were updated for upstream data changes (COSMIC v105, DIAMOND float tolerance, cBioPortal, Ensembl), the live BLAST nt test is skipped unless `GGET_TEST_LIVE_BLAST` is set, and ELM tests skip when the ELM database is unavailable.
 
 **Version ≥ 0.30.8** (Jun 28, 2026):
 

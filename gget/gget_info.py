@@ -7,7 +7,6 @@ from typing import Any, Literal, overload
 import numpy as np
 import pandas as pd
 import requests
-from bs4 import BeautifulSoup
 
 # Custom functions
 from .utils import (
@@ -24,7 +23,8 @@ logger = set_up_logger()
 from .constants import (  # noqa: E402
     DEFAULT_REQUESTS_TIMEOUT,
     ENSEMBL_REST_API,
-    NCBI_URL,
+    NCBI_EUTILS_BASE_ESEARCH,
+    NCBI_EUTILS_BASE_ESUMMARY,
     UNIPROT_REST_API,
 )
 
@@ -59,6 +59,40 @@ def _lookup_with_expand(server: str, endpoint: str, ids: list[str]) -> dict[str,
             except RuntimeError:
                 continue
     return {k: v for k, v in results.items() if v is not None}
+
+
+def _get_ncbi_gene_info(ens_id: str) -> tuple[Any, Any, list[str] | None]:
+    """Return (NCBI gene ID, NCBI summary, synonyms) for an Ensembl ID using NCBI E-utilities.
+
+    Missing values are returned as np.nan (ID, summary) or None (synonyms). The NCBI gene ID is
+    only returned when the Ensembl ID maps to exactly one NCBI Gene record.
+    """
+    search = requests.get(
+        NCBI_EUTILS_BASE_ESEARCH,
+        params={"db": "gene", "term": f"{ens_id}[All Fields]", "retmode": "json"},
+        timeout=DEFAULT_REQUESTS_TIMEOUT,
+    )
+    if search.status_code != 200:
+        raise RuntimeError(f"NCBI esearch returned error status code {search.status_code}.")
+    id_list = search.json().get("esearchresult", {}).get("idlist", [])
+    if len(id_list) != 1:
+        return np.nan, np.nan, None
+
+    ncbi_gene_id = id_list[0]
+    summary = requests.get(
+        NCBI_EUTILS_BASE_ESUMMARY,
+        params={"db": "gene", "id": ncbi_gene_id, "retmode": "json"},
+        timeout=DEFAULT_REQUESTS_TIMEOUT,
+    )
+    if summary.status_code != 200:
+        raise RuntimeError(f"NCBI esummary returned error status code {summary.status_code}.")
+    record = summary.json().get("result", {}).get(ncbi_gene_id, {})
+
+    ncbi_description = record.get("summary") or np.nan
+    aliases = record.get("otheraliases") or ""
+    ncbi_synonyms = [alias.strip() for alias in aliases.split(",") if alias.strip()] or None
+
+    return ncbi_gene_id, ncbi_description, ncbi_synonyms
 
 
 ## gget info
@@ -137,7 +171,6 @@ def info(
     # Set synonyms found by each database initially to none
     ncbi_synonyms = None
     df_uniprot = None
-    df_pdb = pd.DataFrame()
     df_ncbi = pd.DataFrame()
 
     # Rename pdb, uniprot, ncbi arguments
@@ -250,6 +283,10 @@ def info(
         df_temp = pd.DataFrame()
 
         for ens_id in ens_ids_clean_2:
+            # PDB results are built fresh for every ID (reusing one frame across IDs mixed up
+            # the IDs' rows and raised a ValueError from the third ID on)
+            df_pdb = pd.DataFrame()
+
             if fetch_uniprot is True:
                 try:
                     # Get gene names and descriptions from UniProt
@@ -285,65 +322,10 @@ def info(
                         logger.warning(f"No UniProt entry was found for ID {ens_id}.")
 
             if fetch_ncbi is True:
-                ## Get NCBI gene ID and description (for genes only)
-                url = NCBI_URL + f"/gene/?term={ens_id}"
-
+                ## Get NCBI gene ID, synonyms and description (for genes only) from NCBI E-utilities
+                # (the NCBI Gene web page that was scraped previously no longer returns these fields)
                 try:
-                    html = requests.get(url, timeout=DEFAULT_REQUESTS_TIMEOUT)
-                    # Raise error if status code not "OK" Response
-                    if html.status_code != 200:
-                        logger.error(
-                            f"NCBI server request for {ens_id} returned error status code:\n{html.status_code}.\nPlease double-check arguments or try again later."
-                        )
-
-                    ## Web scrape NCBI website for gene ID, synonyms and description
-                    soup = BeautifulSoup(html.text, "html.parser")
-
-                    # Check for error message in NCBI return
-                    if (
-                        soup.find("li", class_="error icon") is not None
-                        and "An error has occured" in soup.find("li", class_="error icon").text.strip()
-                    ):
-                        error_message = soup.find("li", class_="error icon").text.strip()
-
-                        logger.error(
-                            f"The NCBI server request for Ensembl ID '{ens_id}' returned the following error:\n{error_message}"
-                        )
-
-                        ncbi_gene_id = np.nan
-                        ncbi_description = np.nan
-                        ncbi_synonyms = None
-                        continue
-
-                    # Check if NCBI gene ID is available
-                    try:
-                        ncbi_gene_id = soup.find("input", {"id": "gene-id-value"}).get("value")
-                    except AttributeError:
-                        ncbi_gene_id = np.nan
-
-                    # Check if NCBI description is available
-                    try:
-                        ncbi_description = (
-                            soup.find("div", class_="section", id="summaryDiv")
-                            .find("dt", string="Summary")
-                            .find_next_sibling("dd")
-                            .text
-                        )
-                    except AttributeError:
-                        ncbi_description = np.nan
-
-                    # Check if NCBI synonyms are available
-                    try:
-                        ncbi_synonyms = (
-                            soup.find("div", class_="section", id="summaryDiv")
-                            .find("dt", string="Also known as")
-                            .find_next_sibling("dd")
-                            .text
-                        )
-                        # Split NCBI synonyms
-                        ncbi_synonyms = ncbi_synonyms.split("; ")
-                    except AttributeError:
-                        ncbi_synonyms = None
+                    ncbi_gene_id, ncbi_description, ncbi_synonyms = _get_ncbi_gene_info(ens_id)
 
                 except Exception as e:  # noqa: BLE001
                     logger.error(
@@ -377,17 +359,11 @@ def info(
                         logger.warning(
                             f"The PDBe server request for Ensembl ID '{ens_id}' returned the following error:\n{e}"
                         )
-                    continue
+                    # Keep the UniProt/NCBI results for this ID and leave its PDB IDs empty
+                    pdb_ids = None
 
-                # Add pdb_ids to data frame
-                if pdb_ids:
-                    df_pdb["pdb_id"] = [pdb_ids]
-                else:
-                    df_pdb["pdb_id"] = [np.nan]
-
-                # Transpose pdb df and add Ensembl ID as column name
-                df_pdb = df_pdb.T
-                df_pdb.columns = [ens_id]
+                # Save PDB IDs to a data frame with the Ensembl ID as column name
+                df_pdb = pd.DataFrame({ens_id: [pdb_ids if pdb_ids else np.nan]}, index=["pdb_id"])
 
             ## Handle synonyms
             # If both NCBI and UniProt synonyms available,
@@ -572,8 +548,15 @@ def info(
         all_translations = []
         translation_starts = []
         translation_ends = []
+        # Ensembl's lookup returns a transcript's translation as a single dictionary under
+        # "Translation" (genes have none at the top level; their translations sit under each transcript)
+        translations = df[ens_id].get("Translation")
+        if isinstance(translations, dict):
+            translations = [translations]
         try:
-            for transl_dict in df[ens_id]["Exon"]:
+            if not isinstance(translations, list):
+                raise TypeError("No translation information available.")
+            for transl_dict in translations:
                 try:
                     try:
                         # Add ID with latest version if available

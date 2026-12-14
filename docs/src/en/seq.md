@@ -5,6 +5,7 @@
 # gget seq 🧬
 
 Fetch nucleotide or amino acid sequence(s) of a gene (and all its isoforms) or a transcript by Ensembl ID.\
+Nucleotide sequences of genes are genomic (exons and introns); nucleotide sequences of transcripts are spliced transcript sequences (cDNA).\
 Return format: FASTA.
 
 **Positional argument**\
@@ -39,6 +40,7 @@ gget seq ENSG00000034713 ENSG00000104853 ENSG00000170296
 # Python
 gget.seq(["ENSG00000034713", "ENSG00000104853", "ENSG00000170296"])
 ```
+
 &rarr; Returns the nucleotide sequences of ENSG00000034713, ENSG00000104853, and ENSG00000170296 in FASTA format.
 
 ```bash
@@ -48,6 +50,7 @@ gget seq -t -iso ENSG00000034713
 # Python
 gget.seq("ENSG00000034713", translate=True, isoforms=True)
 ```
+
 &rarr; Returns the amino acid sequences of all known transcripts of ENSG00000034713 in FASTA format.
 
 #### [More examples](https://github.com/pachterlab/gget_examples)

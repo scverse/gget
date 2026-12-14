@@ -63,6 +63,7 @@ gget ref -w gtf,dna homo_sapiens
 # Python
 gget.ref("homo_sapiens", which=["gtf", "dna"])
 ```
+
 &rarr; Returns a JSON with the latest human GTF and FASTA FTPs, and their respective metadata, in the format:
 
 ```
@@ -97,6 +98,7 @@ gget ref --list_species -r 103
 # Python
 gget.ref(species=None, list_species=True, release=103)
 ```
+
 &rarr; Returns a list with all available genomes (checks if GTF and FASTAs are available) from Ensembl release 103.\
 (If no release is specified, `gget ref` will always return information from the latest Ensembl release.)
 
@@ -111,6 +113,7 @@ kb ref \
     -f1 fasta.fa \
     $(gget ref --ftp -w dna,gtf homo_sapiens)
 ```
+
 &rarr; kb ref builds a reference index using the latest DNA and GTF files of species **Homo sapiens** passed to it by `gget ref`.
 
 #### [More examples](https://github.com/pachterlab/gget_examples)

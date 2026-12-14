@@ -8,7 +8,7 @@ import uuid
 DEFAULT_REQUESTS_TIMEOUT = (10, 60)
 
 # Ensembl REST API server for gget seq and info
-ENSEMBL_REST_API = "http://rest.ensembl.org/"
+ENSEMBL_REST_API = "https://rest.ensembl.org/"
 ENSEMBL_FTP_URL = "http://ftp.ensembl.org/pub/"
 ENSEMBL_FTP_URL_GRCH37 = "http://ftp.ensembl.org/pub/grch37/"
 # Non-vertebrate server
@@ -23,6 +23,7 @@ NCBI_API_BASE = "https://api.ncbi.nlm.nih.gov/datasets/v2"
 # NCBI E-utilities URL for gget virus
 NCBI_EUTILS_BASE_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 NCBI_EUTILS_BASE_ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
+NCBI_EUTILS_BASE_ESUMMARY = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
 
 # UniProt REST API server for gget seq and info
 UNIPROT_REST_API = "https://rest.uniprot.org/uniprotkb/search?query="

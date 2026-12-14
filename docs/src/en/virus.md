@@ -4,7 +4,7 @@
 
 # gget virus 🦠
 
-Download viral nucleotide sequences, along with rich, linked metadata, from across the International Nucleotide Sequence Database Collaboration ([INSDC](https://www.insdc.org/)), including NCBI, [ENA](ebi.ac.uk/ena/browser/), and [DDBJ](https://www.ddbj.nig.ac.jp/index-e.html) (accessed via [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/)), with the option to further enrich results using metadata from NCBI GenBank (e.g. gene and protein annotations). `gget virus` applies sequential server-side and local filters to efficiently download customized datasets.
+Download viral nucleotide sequences, along with rich, linked metadata, from across the International Nucleotide Sequence Database Collaboration ([INSDC](https://www.insdc.org/)), including NCBI, [ENA](https://www.ebi.ac.uk/ena/browser/), and [DDBJ](https://www.ddbj.nig.ac.jp/index-e.html) (accessed via [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/)), with the option to further enrich results using metadata from NCBI GenBank (e.g. gene and protein annotations). `gget virus` applies sequential server-side and local filters to efficiently download customized datasets.
 
 Return format: FASTA, CSV, and JSONL files saved to an output folder.
 
@@ -18,7 +18,7 @@ This module was written by [Ferdous Nasri](https://github.com/ferbsx).
 `virus`\
 Virus taxon name (e.g. 'Zika virus'), taxon ID (e.g. '2697049'), NCBI accession number (e.g. 'NC\_045512.2'), space-separated list of accessions (e.g. 'NC\_045512.2 MN908947.3 MT020781.1'), or path to a text file containing accession numbers (one per line) (e.g. 'path/to/text.txt').
 
-Add `--is_accession` when passing an NCBI accession number. Add `--is_sars_cov2` or `is_alphainfluenza` for optimized download of SARS-CoV2 or Alphainfluenza sequences, respectively.
+Add `--is_accession` when passing an NCBI accession number. Add `--is_sars_cov2` or `--is_alphainfluenza` for optimized download of SARS-CoV2 or Alphainfluenza sequences, respectively.
 
 For SARS-CoV-2 and Alphainfluenza cached downloads, supports:
 
@@ -343,15 +343,15 @@ gget.virus(
 
 `gget virus` saves results in the specified output folder (default: `./gget_virus_output/{virus}_{timestamp}/`). The standard output files are:
 
-  | File                                | Description                                                          |
-  | ----------------------------------- | -------------------------------------------------------------------- |
-  | `{virus}_sequences.fasta`           | Nucleotide sequences in FASTA format                                 |
-  | `{virus}_metadata.csv`              | Metadata for all sequences in CSV format                             |
-  | `{virus}_metadata.jsonl`            | Metadata in JSONL format (one JSON object per line)                  |
-  | `{virus}_genbank_metadata.csv`      | Detailed GenBank metadata (only when `-g` is used or auto-enabled)   |
-  | `{virus}_genbank_metadata_full.xml` | Full GenBank XML dump (only when `-g` is used)                       |
-  | `{virus}_genbank_metadata_full.csv` | Full GenBank CSV dump - readable XML format (only when `-g` is used) |
-  | `command_summary.txt`               | Execution summary with statistics, output files, and any errors      |
+| File                                | Description                                                          |
+| ----------------------------------- | -------------------------------------------------------------------- |
+| `{virus}_sequences.fasta`           | Nucleotide sequences in FASTA format                                 |
+| `{virus}_metadata.csv`              | Metadata for all sequences in CSV format                             |
+| `{virus}_metadata.jsonl`            | Metadata in JSONL format (one JSON object per line)                  |
+| `{virus}_genbank_metadata.csv`      | Detailed GenBank metadata (only when `-g` is used or auto-enabled)   |
+| `{virus}_genbank_metadata_full.xml` | Full GenBank XML dump (only when `-g` is used)                       |
+| `{virus}_genbank_metadata_full.csv` | Full GenBank CSV dump - readable XML format (only when `-g` is used) |
+| `command_summary.txt`               | Execution summary with statistics, output files, and any errors      |
 
 ### Command summary file
 

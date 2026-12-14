@@ -9,7 +9,7 @@ Return format: Saves mutated sequences in FASTA format (or returns a list contai
 
 This module was written by [Joseph Rich](https://github.com/josephrich98).
 
-** Update: The more complex functionality of gget mutate has been ported to https://github.com/pachterlab/kvar. kvar expands on this functionality in the context of screening for variants/mutations in sequencing data. If this sounds interesting to you, please check it out! **
+**Update: The more complex functionality of gget mutate has been ported to https://github.com/pachterlab/kvar. kvar expands on this functionality in the context of screening for variants/mutations in sequencing data. If this sounds interesting to you, please check it out!**
 
 **Positional argument**\
 `sequences`\
@@ -34,13 +34,13 @@ NOTE: When the `sequences` input is a genome fasta file, also see the `gtf` argu
 `-m` `--mutations`\
 Path to the csv or tsv file (e.g., 'path/to/mutations.csv') or data frame (DataFrame object) containing information about the mutations in the following format (the 'notes' and 'mut_ID' columns are optional):
 
-  | mutation        | mut_ID | seq_ID | notes                             |
-  | --------------- | ------ | ------ | --------------------------------- |
-  | c.2C>T          | mut1   | seq1   | -> Apply mutation 1 to sequence 1 |
-  | c.9_13inv       | mut2   | seq2   | -> Apply mutation 2 to sequence 2 |
-  | c.9_13inv       | mut2   | seq4   | -> Apply mutation 2 to sequence 4 |
-  | c.9_13delinsAAT | mut3   | seq4   | -> Apply mutation 3 to sequence 4 |
-  | ...             | ...    | ...    |                                   |
+| mutation        | mut_ID | seq_ID | notes                             |
+| --------------- | ------ | ------ | --------------------------------- |
+| c.2C>T          | mut1   | seq1   | -> Apply mutation 1 to sequence 1 |
+| c.9_13inv       | mut2   | seq2   | -> Apply mutation 2 to sequence 2 |
+| c.9_13inv       | mut2   | seq4   | -> Apply mutation 2 to sequence 4 |
+| c.9_13delinsAAT | mut3   | seq4   | -> Apply mutation 3 to sequence 4 |
+| ...             | ...    | ...    |                                   |
 
 'mutation' = Column containing the mutations to be performed written in standard mutation annotation\
 'mut_ID' = Column containing the identifier for each mutation\
@@ -86,6 +86,7 @@ gget mutate ATCGCTAAGCT -m 'c.4G>T'
 # Python
 gget.mutate("ATCGCTAAGCT", "c.4G>T")
 ```
+
 &rarr; Returns ATCTCTAAGCT.
 
 <br/><br/>
@@ -99,6 +100,7 @@ gget mutate ATCGCTAAGCT TAGCTA -m 'c.4G>T' 'c.1_3inv' -o mut_fasta.fa
 # Python
 gget.mutate(["ATCGCTAAGCT", "TAGCTA"], ["c.4G>T", "c.1_3inv"], out="mut_fasta.fa")
 ```
+
 &rarr; Saves 'mut_fasta.fa' file containing:
 
 ```
@@ -119,6 +121,7 @@ gget mutate ATCGCTAAGCT TAGCTA -m 'c.1_3inv' -k 3
 # Python
 gget.mutate(["ATCGCTAAGCT", "TAGCTA"], "c.1_3inv", k=3)
 ```
+
 &rarr; Returns ['CTAGCT', 'GATCTA'].
 
 # References

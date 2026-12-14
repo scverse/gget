@@ -72,37 +72,13 @@
                     6559667
                 ],
                 [
-                    "T14E8.4.1.e1",
-                    "T14E8.4.1.e2",
-                    "T14E8.4.1.e3",
-                    "T14E8.4.1.e4",
-                    "T14E8.4.1.e5",
-                    "T14E8.4.1.e6",
-                    "T14E8.4.1.e7",
-                    "T14E8.4.1.e8",
-                    "T14E8.4.1.e9"
+                    "T14E8.4.1"
                 ],
                 [
-                    6562330,
-                    6562225,
-                    6562110,
-                    6561817,
-                    6561252,
-                    6560727,
-                    6560492,
-                    6560197,
-                    6559466
+                    6559570
                 ],
                 [
-                    6562428,
-                    6562286,
-                    6562183,
-                    6562059,
-                    6561378,
-                    6561206,
-                    6560671,
-                    6560443,
-                    6559667
+                    6562366
                 ]
             ]
         ]
@@ -129,7 +105,7 @@
                 "Guanine nucleotide-binding protein G(i) subunit alpha-3",
                 "G protein subunit alpha i3 [Source:MGI Symbol;Acc:MGI:95773]",
                 "Heterotrimeric guanine nucleotide-binding proteins (G proteins) function as transducers downstream of G protein-coupled receptors (GPCRs) in numerous signaling cascades. The alpha chain contains the guanine nucleotide binding site and alternates between an active, GTP-bound state and an inactive, GDP-bound state. Signaling by an activated GPCR promotes GDP release and GTP binding. The alpha subunit has a low GTPase activity that converts bound GTP to GDP, thereby terminating the signal (By similarity). Both GDP release and GTP hydrolysis are modulated by numerous regulatory proteins (By similarity). Signaling is mediated via effector proteins, such as adenylate cyclase. Inhibits adenylate cyclase activity, leading to decreased intracellular cAMP levels (By similarity). Stimulates the activity of receptor-regulated K(+) channels (By similarity). The active GTP-bound form prevents the association of RGS14 with centrosomes and is required for the translocation of RGS14 from the cytoplasm to the plasma membrane. May play a role in cell division (By similarity). The active GTP-bound form activates the calcium permeant TRPC5 ion channels (By similarity)",
-                "Predicted to enable several functions, including G-protein beta/gamma-subunit complex binding activity; GDP binding activity; and GTPase activating protein binding activity. Predicted to be involved in several processes, including G protein-coupled receptor signaling pathway; positive regulation of metabolic process; and positive regulation of vascular associated smooth muscle cell proliferation. Predicted to act upstream of or within G protein-coupled receptor signaling pathway. Located in Golgi apparatus. Is expressed in early conceptus; inner ear; and oocyte. Orthologous to human GNAI3 (G protein subunit alpha i3). [provided by Alliance of Genome Resources, Apr 2025]",
+                "Predicted to enable several functions, including G protein activity; GDP binding activity; and GTPase activating protein binding activity. Predicted to be involved in several processes, including positive regulation of NAD(P)H oxidase activity; positive regulation of superoxide anion generation; and positive regulation of vascular associated smooth muscle cell proliferation. Predicted to act upstream of or within G protein-coupled receptor signaling pathway. Located in Golgi apparatus. Is expressed in several structures, including 2-cell stage conceptus; 8-cell stage conceptus; inner ear; main olfactory bulb; and oocyte. Orthologous to human GNAI3 (G protein subunit alpha i3). [provided by Alliance of Genome Resources, Oct 2026]",
                 [
                     "Cytoplasm",
                     "Cell membrane",
@@ -376,37 +352,13 @@
                     108016632
                 ],
                 [
-                    "ENSMUSE00002195087.1",
-                    "ENSMUSE00000276500.2",
-                    "ENSMUSE00000276490.2",
-                    "ENSMUSE00000276482.2",
-                    "ENSMUSE00000565003.2",
-                    "ENSMUSE00000565001.2",
-                    "ENSMUSE00000565000.2",
-                    "ENSMUSE00000404895.2",
-                    "ENSMUSE00000363317.3"
+                    "ENSMUSP00000000001.5"
                 ],
                 [
-                    108053204,
-                    108031111,
-                    108030858,
-                    108025617,
-                    108023079,
-                    108019789,
-                    108019251,
-                    108016719,
-                    108014596
+                    108016738
                 ],
                 [
-                    108053469,
-                    108031153,
-                    108030999,
-                    108025774,
-                    108023207,
-                    108019918,
-                    108019404,
-                    108016928,
-                    108016632
+                    108053321
                 ]
             ]
         ]
