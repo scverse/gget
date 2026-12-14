@@ -343,15 +343,15 @@ gget.virus(
 
 `gget virus` saves results in the specified output folder (default: `./gget_virus_output/{virus}_{timestamp}/`). The standard output files are:
 
-  | File                                | Description                                                          |
-  | ----------------------------------- | -------------------------------------------------------------------- |
-  | `{virus}_sequences.fasta`           | Nucleotide sequences in FASTA format                                 |
-  | `{virus}_metadata.csv`              | Metadata for all sequences in CSV format                             |
-  | `{virus}_metadata.jsonl`            | Metadata in JSONL format (one JSON object per line)                  |
-  | `{virus}_genbank_metadata.csv`      | Detailed GenBank metadata (only when `-g` is used or auto-enabled)   |
-  | `{virus}_genbank_metadata_full.xml` | Full GenBank XML dump (only when `-g` is used)                       |
-  | `{virus}_genbank_metadata_full.csv` | Full GenBank CSV dump - readable XML format (only when `-g` is used) |
-  | `command_summary.txt`               | Execution summary with statistics, output files, and any errors      |
+| File                                | Description                                                          |
+| ----------------------------------- | -------------------------------------------------------------------- |
+| `{virus}_sequences.fasta`           | Nucleotide sequences in FASTA format                                 |
+| `{virus}_metadata.csv`              | Metadata for all sequences in CSV format                             |
+| `{virus}_metadata.jsonl`            | Metadata in JSONL format (one JSON object per line)                  |
+| `{virus}_genbank_metadata.csv`      | Detailed GenBank metadata (only when `-g` is used or auto-enabled)   |
+| `{virus}_genbank_metadata_full.xml` | Full GenBank XML dump (only when `-g` is used)                       |
+| `{virus}_genbank_metadata_full.csv` | Full GenBank CSV dump - readable XML format (only when `-g` is used) |
+| `command_summary.txt`               | Execution summary with statistics, output files, and any errors      |
 
 ### Command summary file
 

@@ -60,10 +60,10 @@ gget.blast("MKWMFKEDHSLEHRCVESAKIRAKYPDRVPVIVEKVSGSQIVDIDKRKYLVPSDITVAQFMWIIRKRI
 ```
 &rarr; Produce los resultados BLAST de la secuencia de interés. `gget blast` automáticamente detecta esta secuencia como una secuencia de aminoácidos y, por lo tanto, establece el programa BLAST en *blastp* con la base de datos *nr*.
 
-  | Description                                       | Scientific Name              | Common Name | Taxid  | Max Score | Total Score | Query Cover | ... |
-  | ------------------------------------------------- | ---------------------------- | ----------- | ------ | --------- | ----------- | ----------- | --- |
-  | PREDICTED: gamma-aminobutyric acid receptor-as... | Colobus angolensis palliatus | NaN         | 336983 | 180       | 180         | 100%        | ... |
-  | . . .                                             | . . .                        | . . .       | . . .  | . . .     | . . .       | . . .       | ... |
+| Description                                       | Scientific Name              | Common Name | Taxid  | Max Score | Total Score | Query Cover | ... |
+| ------------------------------------------------- | ---------------------------- | ----------- | ------ | --------- | ----------- | ----------- | --- |
+| PREDICTED: gamma-aminobutyric acid receptor-as... | Colobus angolensis palliatus | NaN         | 336983 | 180       | 180         | 100%        | ... |
+| . . .                                             | . . .                        | . . .       | . . .  | . . .     | . . .       | . . .       | ... |
 
 **BLAST desde un archivo .fa o .txt:**
 

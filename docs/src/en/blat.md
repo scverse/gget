@@ -45,9 +45,9 @@ gget.blat("MKWMFKEDHSLEHRCVESAKIRAKYPDRVPVIVEKVSGSQIVDIDKRKYLVPSDITVAQFMWIIRKRIQ
 
 &rarr; Returns BLAT results for assembly taeGut2 (zebra finch). In the above example, `gget blat` automatically detects this sequence as an amino acid sequence and therefore sets the BLAT seqtype to *protein*.
 
-  | genome  | query_size | aligned_start | aligned_end | matches | mismatches | %_aligned | ... |
-  | ------- | ---------- | ------------- | ----------- | ------- | ---------- | --------- | --- |
-  | taeGut2 | 88         | 12            | 88          | 77      | 0          | 87.5      | ... |
+| genome  | query_size | aligned_start | aligned_end | matches | mismatches | %_aligned | ... |
+| ------- | ---------- | ------------- | ----------- | ------- | ---------- | --------- | --- |
+| taeGut2 | 88         | 12            | 88          | 77      | 0          | 87.5      | ... |
 
 #### [More examples](https://github.com/pachterlab/gget_examples)
 
