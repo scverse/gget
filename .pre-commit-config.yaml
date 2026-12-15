@@ -19,15 +19,15 @@ exclude: |
   )
 repos:
   - repo: https://github.com/biomejs/pre-commit
-    rev: v2.6.8
+    rev: v2.6.10
     hooks:
       - id: biome-format
   - repo: https://github.com/jolars/panache-pre-commit
-    rev: v3.19.0
+    rev: v3.20.0
     hooks:
       - id: panache-format
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: v2.31.2
+    rev: v2.31.4
     hooks:
       - id: pyproject-fmt
   - repo: https://github.com/astral-sh/ruff-pre-commit
