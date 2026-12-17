@@ -236,3 +236,18 @@ def test_cli_default_k_matches_python_default():
     assert result.returncode == 0, result.stderr
     assert result.stdout.split() == gget.mutate(sequences=LONG_SEQUENCE, mutations="c.35G>A", verbose=False)
     assert result.stdout.split() == ["GCCCCACCCCGCCCCTCCCCGCCCCACCCCACCCCTCCCCGCCCCACCCCGCCCCTCCCCG"]
+
+
+def test_remove_seqs_with_wt_kmers_checks_every_kmer():
+    """A mutant fragment sharing only its first or only its last (k+1)-mer with the wildtype is removed."""
+    # c.6del: mutant CTAGTCAC shares only its last 5-mer, GTCAC, with wildtype CTAGGTCAC
+    # c.2C>A shares none and is kept
+    result = gget.mutate(
+        ["ACTAGGTCAC", "ACTAGGTCAC"], ["c.6del", "c.2C>A"], k=4, remove_seqs_with_wt_kmers=True, verbose=False
+    )
+    assert result == ["AATAGG"]
+
+    share = gget.gget_mutate.wt_fragment_and_mutant_fragment_share_kmer
+    assert share("TACG", "GACGT", k=3)  # last 3-mer only
+    assert share("ACGT", "GACGG", k=3)  # first 3-mer only
+    assert not share("TACT", "GACGT", k=3)
