@@ -220,7 +220,7 @@ def wt_fragment_and_mutant_fragment_share_kmer(mutated_fragment: str, wildtype_f
         else:
             return False
     else:
-        for mutant_position in range(len(mutated_fragment) - k):
+        for mutant_position in range(len(mutated_fragment) - k + 1):
             mutant_kmer = mutated_fragment[mutant_position : mutant_position + k]
             if mutant_kmer in wildtype_fragment:
                 # wt_position = wildtype_fragment.find(mutant_kmer)
