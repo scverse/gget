@@ -35,7 +35,7 @@ Path to the folder to save results in (str), e.g. "path/to/directory". Default: 
 Set to True if `sequence` is a Uniprot Acc instead of an amino acid sequence.
 
 `-e` `--expand`\
-Expand the information returned in the regex data frame to include the protein names, organisms, and references that the motif was orignally validated on.
+Expand the information returned in the regex data frame to include the protein names, organisms, and references that the motif was originally validated on.
 
 `-csv` `--csv`\
 Command-line only. Returns results in CSV format.\
