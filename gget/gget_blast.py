@@ -39,6 +39,7 @@ def blast(
     *,
     json: Literal[True],
     save: bool = False,
+    entrez_query: str | None = None,
 ) -> list[dict[str, Any]] | None: ...
 
 
@@ -55,6 +56,7 @@ def blast(
     wrap_text: bool = False,
     json: Literal[False] = False,
     save: bool = False,
+    entrez_query: str | None = None,
 ) -> pd.DataFrame | None: ...
 
 
@@ -70,6 +72,7 @@ def blast(
     wrap_text: bool = False,
     json: bool = False,
     save: bool = False,
+    entrez_query: str | None = None,
 ) -> pd.DataFrame | list[dict[str, Any]] | None:
     """BLAST a nucleotide or amino acid sequence against any BLAST DB.
 
@@ -89,6 +92,8 @@ def blast(
      - wrap_text      If True, displays data frame with wrapped text for easy reading. Default: False.
      - json           If True, returns results in json format instead of data frame. Default: False.
      - save           If True, the data frame is saved as a csv in the current directory (default: False).
+     - entrez_query   str or None. NCBI Entrez query string to restrict search results, e.g. by taxonomy
+                      (e.g. 'txid9606[ORGN]' or 'Homo sapiens[ORGN]'). Default: None.
      - verbose        True/False whether to print progress information. Default True.
 
     Returns a data frame with the BLAST results.
@@ -247,6 +252,7 @@ def blast(
         ("EXPECT", expect),
         ("FILTER", low_comp_filt),
         ("MEGABLAST", megablast),
+        ("ENTREZ_QUERY", entrez_query),
         ("CMD", "Put"),
     ]
 
