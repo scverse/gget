@@ -3404,6 +3404,74 @@ class TestVirus(unittest.TestCase, metaclass=from_json(virus_dict, virus)):
             self.assertIn("accession", df.columns)
             self.assertEqual(df.iloc[0]["accession"], "NC_045512.2")
 
+    def test_genbank_xml_to_csv_chunked_dynamic_qualifiers(self):
+        """Test _genbank_xml_to_csv keeps consistent, aligned columns across chunks."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            xml_path = os.path.join(tmpdir, "chunked.xml")
+            csv_path = os.path.join(tmpdir, "chunked.csv")
+
+            xml_content = """<?xml version="1.0"?>
+<GBSet>
+  <GBSeq>
+    <GBSeq_accession-version>ACC1.1</GBSeq_accession-version>
+    <GBSeq_sequence>ATGC</GBSeq_sequence>
+    <GBSeq_feature-table>
+      <GBFeature>
+        <GBFeature_key>source</GBFeature_key>
+        <GBFeature_location>1..4</GBFeature_location>
+        <GBFeature_quals>
+          <GBQualifier><GBQualifier_name>organism</GBQualifier_name><GBQualifier_value>VirusA</GBQualifier_value></GBQualifier>
+          <GBQualifier><GBQualifier_name>host</GBQualifier_name><GBQualifier_value>Homo sapiens</GBQualifier_value></GBQualifier>
+        </GBFeature_quals>
+      </GBFeature>
+    </GBSeq_feature-table>
+  </GBSeq>
+  <GBSeq>
+    <GBSeq_accession-version>ACC2.1</GBSeq_accession-version>
+    <GBSeq_sequence>GGCC</GBSeq_sequence>
+    <GBSeq_feature-table>
+      <GBFeature>
+        <GBFeature_key>CDS</GBFeature_key>
+        <GBFeature_location>1..4</GBFeature_location>
+        <GBFeature_quals>
+          <GBQualifier><GBQualifier_name>organism</GBQualifier_name><GBQualifier_value>VirusB</GBQualifier_value></GBQualifier>
+          <GBQualifier><GBQualifier_name>host</GBQualifier_name><GBQualifier_value>Bat</GBQualifier_value></GBQualifier>
+          <GBQualifier><GBQualifier_name>product</GBQualifier_name><GBQualifier_value>Spike glycoprotein</GBQualifier_value></GBQualifier>
+          <GBQualifier><GBQualifier_name>gene</GBQualifier_name><GBQualifier_value>S</GBQualifier_value></GBQualifier>
+        </GBFeature_quals>
+      </GBFeature>
+    </GBSeq_feature-table>
+  </GBSeq>
+  <GBSeq>
+    <GBSeq_accession-version>ACC3.1</GBSeq_accession-version>
+    <GBSeq_sequence>TTAA</GBSeq_sequence>
+    <GBSeq_feature-table>
+      <GBFeature>
+        <GBFeature_key>source</GBFeature_key>
+        <GBFeature_location>1..4</GBFeature_location>
+        <GBFeature_quals>
+          <GBQualifier><GBQualifier_name>host</GBQualifier_name><GBQualifier_value>Mus musculus</GBQualifier_value></GBQualifier>
+          <GBQualifier><GBQualifier_name>country</GBQualifier_name><GBQualifier_value>USA</GBQualifier_value></GBQualifier>
+        </GBFeature_quals>
+      </GBFeature>
+    </GBSeq_feature-table>
+  </GBSeq>
+</GBSet>"""
+            with open(xml_path, "w") as f:
+                f.write(xml_content)
+
+            _genbank_xml_to_csv(xml_path, csv_path, chunk_size=1)
+
+            df = pd.read_csv(csv_path, keep_default_na=False)
+            self.assertEqual(len(df), 3)
+            self.assertEqual(list(df["accession"]), ["ACC1.1", "ACC2.1", "ACC3.1"])
+            self.assertEqual(list(df["organism"]), ["VirusA", "VirusB", ""])
+            self.assertEqual(list(df["host"]), ["Homo sapiens", "Bat", "Mus musculus"])
+            self.assertEqual(list(df["product"]), ["", "Spike glycoprotein", ""])
+            self.assertEqual(list(df["gene"]), ["", "S", ""])
+            self.assertEqual(list(df["country"]), ["", "", "USA"])
+            self.assertEqual(list(df["sequence"]), ["ATGC", "GGCC", "TTAA"])
+
     # =========================================================================
     # SAVE GENBANK METADATA TO CSV TESTS
     # =========================================================================
