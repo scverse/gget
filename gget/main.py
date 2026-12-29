@@ -869,6 +869,14 @@ def main() -> None:
         help="Turn on low complexity filter. Default off.",
     )
     parser_blast.add_argument(
+        "-eq",
+        "--entrez_query",
+        type=str,
+        default=None,
+        required=False,
+        help="NCBI Entrez query to restrict BLAST search results, e.g. 'txid9606[ORGN]'. Default: None.",
+    )
+    parser_blast.add_argument(
         "-mbo",
         "--megablast_off",
         default=True,
@@ -3111,6 +3119,7 @@ def main() -> None:
             megablast=args.megablast_off,
             verbose=args.quiet,
             json=args.csv,
+            entrez_query=args.entrez_query,
         )
 
         # Check if the function returned something

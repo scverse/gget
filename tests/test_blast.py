@@ -28,3 +28,49 @@ if not os.environ.get("GGET_TEST_LIVE_BLAST"):
 
 class TestBlast(unittest.TestCase, metaclass=from_json(blast_dict, blast)):
     pass  # all tests are loaded from json
+
+
+class TestBlastEntrezQuery(unittest.TestCase):
+    def _run_blast_capture_put(self, **kwargs):
+        from io import BytesIO
+        from unittest.mock import patch
+        from urllib.parse import parse_qs
+
+        captured = {}
+
+        def fake_urlopen(req, *args, **kwargs):
+            if "Put" in req.data.decode():
+                captured.update(parse_qs(req.data.decode()))
+                return BytesIO(b"RID = FAKE\nRTOE = 1\n")
+            return BytesIO(b"Status=FAILED\n")
+
+        with (
+            patch("gget.gget_blast.urlopen", side_effect=fake_urlopen),
+            patch("gget.gget_blast.parse_blast_ref_page", return_value=("FAKE", 0)),
+            patch("gget.gget_blast.time.sleep"),
+        ):
+            blast("ATGCTAGCTAGCTAGC", verbose=False, **kwargs)
+        return captured
+
+    def test_entrez_query_omitted_by_default(self):
+        put_params = self._run_blast_capture_put()
+        self.assertNotIn("ENTREZ_QUERY", put_params)
+
+    def test_entrez_query_forwarded_to_ncbi(self):
+        put_params = self._run_blast_capture_put(entrez_query="txid9606[ORGN]")
+        self.assertEqual(put_params.get("ENTREZ_QUERY"), ["txid9606[ORGN]"])
+
+    def test_cli_entrez_query_forwarded_to_blast(self):
+        import sys
+        from unittest.mock import patch
+
+        from gget.main import main
+
+        argv = ["gget", "blast", "ATGCTAGCTAGCTAGC", "--entrez_query", "txid9606[ORGN]"]
+        with (
+            patch.object(sys, "argv", argv),
+            patch("gget.main.blast", return_value=None) as mock_blast,
+        ):
+            main()
+        mock_blast.assert_called_once()
+        self.assertEqual(mock_blast.call_args.kwargs["entrez_query"], "txid9606[ORGN]")
