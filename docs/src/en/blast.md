@@ -17,7 +17,7 @@ Nucleotide or amino acid sequence, or path to FASTA or .txt file.
 Default: 'blastn' for nucleotide sequences; 'blastp' for amino acid sequences.
 
 `-db` `--database`\
-'nt', 'nr', 'refseq_rna', 'refseq_protein', 'swissprot', 'pdbaa', or 'pdbnt'.\
+'nt', 'core_nt', 'nr', 'refseq_rna', 'refseq_protein', 'swissprot', 'pdbaa', or 'pdbnt'.\
 Default: 'nt' for nucleotide sequences; 'nr' for amino acid sequences.\
 [More info on BLAST databases](https://ncbi.github.io/blast-cloud/blastdb/available-blastdbs.html)
 

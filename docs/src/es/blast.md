@@ -17,7 +17,7 @@ Secuencia de nucleótidos o aminoácidos, o una ruta a un archivo tipo FASTA o .
 Por defecto: 'blastn' para secuencias de nucleótidos; 'blastp' para secuencias de aminoácidos.
 
 `-db` `--database`\
-'nt', 'nr', 'refseq_rna', 'refseq_protein', 'swissprot', 'pdbaa', o 'pdbnt'.\
+'nt', 'core_nt', 'nr', 'refseq_rna', 'refseq_protein', 'swissprot', 'pdbaa', o 'pdbnt'.\
 Por defecto: 'nt' para secuencias de nucleótidos; 'nr' para secuencias de aminoácidos.\
 [Más información sobre los bases de datos BLAST](https://ncbi.github.io/blast-cloud/blastdb/available-blastdbs.html)
 
