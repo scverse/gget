@@ -7012,101 +7012,117 @@ def _genbank_xml_to_csv(xml_path: str, csv_path: str, chunk_size: int | None = N
     if chunk_size is None:
         chunk_size = GENBANK_XML_CHUNK_SIZE
 
-    qualifier_names = set()
+    base_columns = [
+        "accession",
+        "Feature_key",
+        "Feature_location",
+        "Interval_from",
+        "Interval_to",
+        "Interval_accession",
+        "order",
+        "sequence",
+    ]
+    base_column_set = set(base_columns)
+
+    # Pass 1: collect every qualifier name in the file so all chunks share a single,
+    # deterministic CSV header and column order.
+    qualifier_names: set[str] = set()
+    for _event, elem in ET.iterparse(xml_path, events=("end",)):
+        local_tag = _local_name(elem.tag)
+        if local_tag == "GBQualifier_name":
+            name = (elem.text or "").strip()
+            if name and name not in base_column_set:
+                qualifier_names.add(name)
+        elif local_tag == "GBSeq":
+            elem.clear()
+
+    extra_columns = sorted(qualifier_names)
+    columns = base_columns + extra_columns
+
     rows = []
     header_written = False
 
-    csv_file = open(csv_path, "w", newline="", encoding="utf-8")
+    with open(csv_path, "w", newline="", encoding="utf-8") as csv_file:
+        # Pass 2: stream-parse XML and write aligned chunks
+        for _event, elem in ET.iterparse(xml_path, events=("end",)):
+            if _local_name(elem.tag) == "GBSeq":
+                accession = (elem.findtext(".//GBSeq_accession-version") or "").strip()
+                sequence = (elem.findtext(".//GBSeq_sequence") or "").strip()
+                features = elem.findall(".//GBFeature")
 
-    # Stream-parse XML
-    for _event, elem in ET.iterparse(xml_path, events=("end",)):
-        if _local_name(elem.tag) == "GBSeq":
-            # # Skip protein sequences (AA type) - we only want nucleotide sequences
-            # moltype_elem = elem.findtext(".//GBSeq_moltype", "").strip()
-            # if moltype_elem == "AA":
-            #     logger.debug("Skipping protein sequence (AA type) in XML to CSV conversion")
-            #     elem.clear()
-            #     continue
+                seq_rows = []  # rows for this GBSeq
 
-            accession = elem.findtext(".//GBSeq_accession-version", "").strip()
-            sequence = elem.findtext(".//GBSeq_sequence", "").strip()
-            features = elem.findall(".//GBFeature")
+                for feature in features:
+                    feature_key = (feature.findtext("GBFeature_key") or "").strip()
+                    feature_location = (feature.findtext("GBFeature_location") or "").strip()
+                    feature_operator = (feature.findtext("GBFeature_operator") or "").strip()
 
-            seq_rows = []  # rows for this GBSeq
+                    intervals = feature.findall(".//GBInterval")
+                    quals = feature.findall(".//GBQualifier")
 
-            for feature in features:
-                feature_key = feature.findtext("GBFeature_key", "").strip()
-                feature_location = feature.findtext("GBFeature_location", "").strip()
-                feature_operator = feature.findtext("GBFeature_operator", "").strip()
+                    qualifiers = {}
+                    for q in quals:
+                        name = (q.findtext("GBQualifier_name") or "").strip()
+                        value = (q.findtext("GBQualifier_value") or "").strip()
+                        if name:
+                            qualifiers[name] = value
 
-                intervals = feature.findall(".//GBInterval")
-                quals = feature.findall(".//GBQualifier")
+                    if not intervals:
+                        intervals = [None]
 
-                qualifiers = {}
-                for q in quals:
-                    name = q.findtext("GBQualifier_name", "").strip()
-                    value = q.findtext("GBQualifier_value", "").strip()
-                    if name:
-                        qualifiers[name] = value
-                        qualifier_names.add(name)
+                    for interval in intervals:
+                        interval_from = (interval.findtext("GBInterval_from") if interval is not None else "") or ""
+                        interval_to = (interval.findtext("GBInterval_to") if interval is not None else "") or ""
+                        interval_acc = (interval.findtext("GBInterval_accession") if interval is not None else "") or ""
 
-                if not intervals:
-                    intervals = [None]
+                        interval_from = interval_from.strip()
+                        interval_to = interval_to.strip()
+                        interval_acc = interval_acc.strip()
 
-                for interval in intervals:
-                    interval_from = (interval.findtext("GBInterval_from") if interval is not None else "") or ""
-                    interval_to = (interval.findtext("GBInterval_to") if interval is not None else "") or ""
-                    interval_acc = (interval.findtext("GBInterval_accession") if interval is not None else "") or ""
+                        order_flag = feature_operator if feature_operator.startswith("order(") else ""
 
-                    interval_from = interval_from.strip()
-                    interval_to = interval_to.strip()
-                    interval_acc = interval_acc.strip()
+                        row = {
+                            "accession": accession,
+                            "Feature_key": feature_key,
+                            "Feature_location": feature_location,
+                            "Interval_from": interval_from,
+                            "Interval_to": interval_to,
+                            "Interval_accession": interval_acc,
+                            "order": order_flag,
+                            "sequence": "",  # leave blank for now
+                        }
 
-                    order_flag = feature_operator if feature_operator.startswith("order(") else ""
+                        for qn in extra_columns:
+                            row[qn] = qualifiers.get(qn, "")
 
-                    row = {
-                        "accession": accession,
-                        "Feature_key": feature_key,
-                        "Feature_location": feature_location,
-                        "Interval_from": interval_from,
-                        "Interval_to": interval_to,
-                        "Interval_accession": interval_acc,
-                        "order": order_flag,
-                        "sequence": "",  # leave blank for now
-                    }
+                        seq_rows.append(row)
 
-                    for qn in qualifier_names:
-                        row[qn] = qualifiers.get(qn, "")
+                # Add sequence only to the last row for this GBSeq
+                if seq_rows:
+                    seq_rows[-1]["sequence"] = sequence
 
-                    seq_rows.append(row)
+                rows.extend(seq_rows)
 
-            # Add sequence only to the last row for this GBSeq
-            if seq_rows:
-                seq_rows[-1]["sequence"] = sequence
+                # Write chunk
+                if len(rows) >= chunk_size:
+                    df = pd.DataFrame(rows, columns=columns)
+                    if not header_written:
+                        df.to_csv(csv_file, index=False)
+                        header_written = True
+                    else:
+                        df.to_csv(csv_file, index=False, header=False)
+                    rows.clear()
 
-            rows.extend(seq_rows)
+                elem.clear()
 
-            # Write chunk
-            if len(rows) >= chunk_size:
-                df = pd.DataFrame(rows)
-                if not header_written:
-                    df.to_csv(csv_file, index=False)
-                    header_written = True
-                else:
-                    df.to_csv(csv_file, index=False, header=False)
-                rows.clear()
+        # Write remaining rows
+        if rows:
+            df = pd.DataFrame(rows, columns=columns)
+            if not header_written:
+                df.to_csv(csv_file, index=False)
+            else:
+                df.to_csv(csv_file, index=False, header=False)
 
-            elem.clear()
-
-    # Write remaining rows
-    if rows:
-        df = pd.DataFrame(rows)
-        if not header_written:
-            df.to_csv(csv_file, index=False)
-        else:
-            df.to_csv(csv_file, index=False, header=False)
-
-    csv_file.close()
     logger.debug(f"✅ Finished writing {csv_path}")
 
 
